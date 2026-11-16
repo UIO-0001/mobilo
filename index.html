@@ -2070,6 +2070,8 @@ async function submitForm() {
     });
 
     if (res.ok) {
+      // Copie pour « Vos demandes » de l'espace client (Agence UIO) : sans attendre, sans jamais bloquer.
+      try { navigator.sendBeacon('https://uio-backend.onrender.com/demandes/formulaire', JSON.stringify({ c: 'mobilo', ...payload })); } catch (e) {}
       // Afficher étape succès
       document.getElementById('successTitle').textContent = currentLang === 'fr' ? 'Demande envoyée !' : 'Request sent!';
       document.getElementById('successSub').innerHTML = currentLang === 'fr'
