@@ -14,7 +14,7 @@
 <meta property="og:site_name" content="Mobilo">
 <meta property="og:title" content="Désencombrement Gatineau Ottawa | Mobilo">
 <meta property="og:description" content="Désencombrement résidentiel et commercial, enlèvement de meubles et débris à Gatineau et Ottawa. Bilingue, 7j/7. ☎ (438) 873-8605">
-<meta property="og:image" content="https://themobilo.com/mobilo-img1.png">
+<meta property="og:image" content="https://themobilo.com/mobilo-og.jpg">
 <meta property="og:locale" content="fr_CA">
 
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -180,13 +180,19 @@ footer{padding:1.4rem 2rem;border-top:1px solid var(--line);background:var(--whi
   function gtag(){dataLayer.push(arguments);}
   gtag("js", new Date());
   gtag("config", "G-BMEDW6XCYP");
+  // Clics « Appeler » et « Courriel » : comptés comme événements dans Google Analytics (Agence UIO)
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+    if (!a) return;
+    gtag('event', a.getAttribute('href').indexOf('tel:') === 0 ? 'clic_appel' : 'clic_courriel', { page_location: location.href, transport_type: 'beacon' });
+  }, true);
 </script>
 </head>
 <body>
 <div id="scroll-progress"></div>
 <div id="splash">
   <div class="splash-logo">
-<img src="logosansbackround.png" alt="Mobilo Moving" style="width:120px;height:120px;object-fit:contain">
+<img src="logosansbackround.webp" alt="Mobilo Moving" style="width:120px;height:120px;object-fit:contain">
     <div class="splash-wordmark">Mobilo Moving</div>
     <div class="splash-bar"><div class="splash-bar-inner"></div></div>
   </div>
@@ -639,13 +645,13 @@ window.addEventListener('load',()=>{
 <div class="photo-section">
   <div class="section-label reveal" data-fr="Nos réalisations" data-en="Our work">Nos réalisations</div>
   <div class="photo-grid photo-grid-top reveal">
-    <img src="Junk_removal_2.jpeg" alt="Garage encombré avant désencombrement" class="photo-item">
-    <img src="Junk_removal_3.jpeg" alt="Garage vidé après désencombrement" class="photo-item">
-    <img src="Junk_removal_4.jpeg" alt="Trailer rempli de débris de désencombrement" class="photo-item">
+    <img src="Junk_removal_2.webp" loading="lazy" decoding="async" alt="Garage encombré avant désencombrement" class="photo-item">
+    <img src="Junk_removal_3.webp" loading="lazy" decoding="async" alt="Garage vidé après désencombrement" class="photo-item">
+    <img src="Junk_removal_4.webp" loading="lazy" decoding="async" alt="Trailer rempli de débris de désencombrement" class="photo-item">
   </div>
   <div class="photo-grid reveal">
-    <img src="Junk_removal_1.jpeg" alt="Camion chargé de meubles et encombrants" class="photo-item">
-    <img src="Junk_removal_5.jpeg" alt="Pickup et trailer chargés de sacs lors d'un désencombrement" class="photo-item">
+    <img src="Junk_removal_1.webp" loading="lazy" decoding="async" alt="Camion chargé de meubles et encombrants" class="photo-item">
+    <img src="Junk_removal_5.webp" loading="lazy" decoding="async" alt="Pickup et trailer chargés de sacs lors d'un désencombrement" class="photo-item">
   </div>
   <p class="photo-caption reveal" data-fr="Désencombrement résidentiel — Gatineau · Outaouais" data-en="Residential junk removal — Gatineau · Outaouais">Désencombrement résidentiel — Gatineau · Outaouais</p>
 </div>
