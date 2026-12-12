@@ -153,7 +153,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" href="favicon-192.png">
 <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/mobilo.css?v=1e50ed61">
+<link rel="stylesheet" href="assets/mobilo.css?v=3463eaf9">
 <script>
 /* Langue : ?lang=en ou ?lang=fr dans l'adresse, sinon le dernier choix du visiteur, sinon la langue du navigateur. */
 (function (d) {
@@ -898,7 +898,7 @@
               <p class="addr__t" data-en="Moving from">Départ</p>
               <div class="f">
                 <label for="f-dep"><span data-en="Starting address">Adresse de départ</span> <span class="req" aria-hidden="true">*</span></label>
-                <input class="input" id="f-dep" name="Adresse départ" autocomplete="street-address" data-requis placeholder="123, rue Principale, Gatineau" aria-describedby="err-dep">
+                <input class="input" id="f-dep" name="Adresse départ" autocomplete="street-address" data-requis placeholder="123, rue Principale" aria-describedby="err-dep">
                 <p class="err" id="err-dep" hidden><svg class="ico"><use href="#i-alert"/></svg><span data-en="Enter the starting address.">Écrivez l’adresse de départ.</span></p>
               </div>
               <div class="row2">
@@ -912,7 +912,7 @@
               <p class="addr__t" data-en="Moving to">Destination</p>
               <div class="f">
                 <label for="f-dest"><span data-en="Destination address">Adresse de destination</span> <span class="req" aria-hidden="true">*</span></label>
-                <input class="input" id="f-dest" name="Adresse destination" data-requis placeholder="456, avenue des Pins, Ottawa" aria-describedby="err-dest">
+                <input class="input" id="f-dest" name="Adresse destination" data-requis placeholder="456, avenue des Pins" aria-describedby="err-dest">
                 <p class="err" id="err-dest" hidden><svg class="ico"><use href="#i-alert"/></svg><span data-en="Enter the destination address.">Écrivez l’adresse de destination.</span></p>
               </div>
               <div class="row2">
@@ -925,9 +925,9 @@
             <div class="addr">
               <div class="row2">
                 <div class="f"><label for="f-boites" data-en="Number of boxes">Nombre de boîtes</label>
-                  <select class="input" id="f-boites" name="Nombre de boîtes"><option value="Non précisé" data-en="Not sure yet">Je ne sais pas encore</option><option value="Moins de 10 boîtes" data-en="Fewer than 10 boxes">Moins de 10 boîtes</option><option value="10–25 boîtes" data-en="10–25 boxes">10–25 boîtes</option><option value="25–50 boîtes" data-en="25–50 boxes">25–50 boîtes</option><option value="50+ boîtes" data-en="50+ boxes">50 boîtes ou plus</option></select></div>
+                  <select class="input" id="f-boites" name="Nombre de boîtes"><option value="Non précisé" data-en="Not sure yet">Je ne sais pas</option><option value="Moins de 10 boîtes" data-en="Fewer than 10 boxes">Moins de 10 boîtes</option><option value="10–25 boîtes" data-en="10–25 boxes">10–25 boîtes</option><option value="25–50 boîtes" data-en="25–50 boxes">25–50 boîtes</option><option value="50+ boîtes" data-en="50+ boxes">50 boîtes ou plus</option></select></div>
                 <div class="f"><label for="f-meubles"><span data-en="Main furniture">Meubles principaux</span> <span class="opt" data-en="(optional)">(optionnel)</span></label>
-                  <input class="input" id="f-meubles" name="Meubles principaux" placeholder="Sofa, lit double, réfrigérateur…" data-en-placeholder="Sofa, double bed, fridge…"></div>
+                  <input class="input" id="f-meubles" name="Meubles principaux" placeholder="Sofa, lit, réfrigérateur…" data-en-placeholder="Sofa, bed, fridge…"></div>
               </div>
             </div>
           </fieldset>
@@ -936,7 +936,7 @@
             <p class="svc-group__t" data-en="For a junk removal">Pour un désencombrement</p>
             <div class="f">
               <label for="f-ram"><span data-en="Pickup address">Adresse de ramassage</span> <span class="req" aria-hidden="true">*</span></label>
-              <input class="input" id="f-ram" name="Adresse ramassage" autocomplete="street-address" data-requis placeholder="123, rue Principale, Gatineau" aria-describedby="err-ram">
+              <input class="input" id="f-ram" name="Adresse ramassage" autocomplete="street-address" data-requis placeholder="123, rue Principale" aria-describedby="err-ram">
               <p class="err" id="err-ram" hidden><svg class="ico"><use href="#i-alert"/></svg><span data-en="Enter the pickup address.">Écrivez l’adresse de ramassage.</span></p>
             </div>
             <div class="f">
@@ -950,18 +950,18 @@
             <p class="svc-group__t" data-en="For a small delivery">Pour une petite livraison</p>
             <div class="f">
               <label for="f-pick"><span data-en="Where do we pick up the item?">Où aller chercher l’article&#8239;?</span> <span class="req" aria-hidden="true">*</span></label>
-              <input class="input" id="f-pick" name="Ramassage chez" data-requis placeholder="IKEA Gloucester, vendeur Marketplace au 456, avenue des Pins…" data-en-placeholder="IKEA Gloucester, Marketplace seller at 456 Pine Avenue…" aria-describedby="err-pick">
+              <input class="input" id="f-pick" name="Ramassage chez" data-requis placeholder="IKEA, Marketplace…" data-en-placeholder="IKEA, Marketplace seller…" aria-describedby="err-pick">
               <p class="err" id="err-pick" hidden><svg class="ico"><use href="#i-alert"/></svg><span data-en="Tell us where to pick up the item.">Écrivez où aller chercher l’article.</span></p>
             </div>
             <div class="f">
               <label for="f-item"><span data-en="What are we delivering?">Quoi livrer&#8239;?</span> <span class="req" aria-hidden="true">*</span></label>
-              <input class="input" id="f-item" name="Item à livrer" data-requis placeholder="Bibliothèque IKEA BILLY, sofa Marketplace…" data-en-placeholder="IKEA BILLY bookcase, Marketplace sofa…" aria-describedby="err-item">
+              <input class="input" id="f-item" name="Item à livrer" data-requis placeholder="Bibliothèque, sofa…" data-en-placeholder="Bookcase, sofa…" aria-describedby="err-item">
               <p class="err" id="err-item" hidden><svg class="ico"><use href="#i-alert"/></svg><span data-en="Tell us what to deliver.">Dites-nous ce qu’il faut livrer.</span></p>
             </div>
             <div class="row2">
               <div class="f">
                 <label for="f-livr"><span data-en="Delivery address">Adresse de livraison</span> <span class="req" aria-hidden="true">*</span></label>
-                <input class="input" id="f-livr" name="Adresse livraison" autocomplete="street-address" data-requis placeholder="123, rue Principale, Gatineau" aria-describedby="err-livr">
+                <input class="input" id="f-livr" name="Adresse livraison" autocomplete="street-address" data-requis placeholder="123, rue Principale" aria-describedby="err-livr">
                 <p class="err" id="err-livr" hidden><svg class="ico"><use href="#i-alert"/></svg><span data-en="Enter the delivery address.">Écrivez l’adresse de livraison.</span></p>
               </div>
               <div class="f"><label for="f-livr-etage" data-en="Delivery floor">Étage de livraison</label>
@@ -976,7 +976,7 @@
           <div class="row2">
             <div class="f"><label for="f-date" data-en="Preferred date">Date souhaitée</label><input class="input num" id="f-date" name="Date souhaitée" type="date"></div>
             <div class="f"><label for="f-heure" data-en="Time">Heure</label>
-              <select class="input" id="f-heure" name="Heure"><option value="Flexible" selected>Flexible</option><option value="Matin (7h–10h)" data-en="Morning (7 to 10 a.m.)">Matin (7&nbsp;h à 10&nbsp;h)</option><option value="Avant-midi (10h–12h)" data-en="Late morning (10 a.m. to noon)">Avant-midi (10&nbsp;h à 12&nbsp;h)</option><option value="Après-midi (12h–17h)" data-en="Afternoon (noon to 5 p.m.)">Après-midi (12&nbsp;h à 17&nbsp;h)</option><option value="Soir (17h–20h)" data-en="Evening (5 to 8 p.m.)">Soir (17&nbsp;h à 20&nbsp;h)</option></select></div>
+              <select class="input" id="f-heure" name="Heure"><option value="Flexible" selected>Flexible</option><option value="Matin (7h–10h)" data-en="7 to 10 a.m.">7&nbsp;h à 10&nbsp;h</option><option value="Avant-midi (10h–12h)" data-en="10 a.m. to noon">10&nbsp;h à 12&nbsp;h</option><option value="Après-midi (12h–17h)" data-en="Noon to 5 p.m.">12&nbsp;h à 17&nbsp;h</option><option value="Soir (17h–20h)" data-en="5 to 8 p.m.">17&nbsp;h à 20&nbsp;h</option></select></div>
           </div>
           <div class="f"><label for="f-notes"><span>Notes</span> <span class="opt" data-en="(optional)">(optionnel)</span></label><textarea class="input" id="f-notes" name="Notes" placeholder="Accès difficile, objets fragiles, animaux…" data-en-placeholder="Difficult access, fragile items, pets…"></textarea></div>
         </fieldset>

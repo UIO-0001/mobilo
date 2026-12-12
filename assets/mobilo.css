@@ -205,10 +205,12 @@ input,textarea{caret-color:var(--green)}
 .stars{display:flex;gap:2px}
 .stars .ico{width:17px;height:17px}
 .avis__q{font-size:1.0625rem;line-height:1.42;font-weight:500;letter-spacing:-.005em;text-wrap:pretty}
-@media (min-width:1700px){.avis__q{font-size:1.25rem}}
+/* la grande taille seulement quand l’encadré est assez haut (sinon le nom et le lien sortent par le bas) */
+@media (min-width:1700px) and (min-height:940px){.avis__q{font-size:1.25rem}}
 .avis__who{margin-top:auto;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 14px;font-size:.9375rem}
 .avis__who cite{font-style:normal;font-weight:600}
 @container (max-width:262px){.avis__q .q2{display:none}}
+@container (max-width:300px){:lang(en) .avis__q{font-size:1rem}}
 /* les prix, écrits en clair */
 .tile--prix{display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:clamp(10px,1.1vw,14px) clamp(18px,1.8vw,24px) clamp(16px,1.6vw,20px);color:#fff;background:var(--night-2);box-shadow:inset 0 0 0 1px var(--line-night)}
 .prices{margin:0;display:grid}
@@ -230,6 +232,12 @@ input,textarea{caret-color:var(--green)}
   .tile--b{grid-column:7/span 3}
   .tile--avis{grid-column:10/span 3;grid-row:1;min-height:0}
   .tile--prix{grid-column:10/span 3;grid-row:2;min-height:0}
+}
+/* de 1024 à 1279 px, trois colonnes sur douze sont trop étroites pour les prix : les encadrés en prennent quatre */
+@media (min-width:1024px) and (max-width:1279px){
+  .tile--a{grid-column:1/span 5}
+  .tile--b{grid-column:6/span 3}
+  .tile--avis,.tile--prix{grid-column:9/span 4}
 }
 @media (prefers-reduced-motion:no-preference){
   .hero__title .w{animation:rise .9s var(--ease) both}
@@ -673,7 +681,7 @@ html:not(.js) .est__price{white-space:normal}
 .coord small{font-size:.9375rem;color:var(--ink-3)}
 .coord a{justify-self:start;font-size:1.1875rem;font-weight:600;letter-spacing:-.015em;overflow-wrap:anywhere;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:transparent;transition:text-decoration-color .2s}
 .coord a:hover{text-decoration-color:currentColor}
-.formbox{background:#fff;border-radius:var(--r-panel);padding:clamp(18px,3.2vw,40px);box-shadow:inset 0 0 0 1px var(--line-2)}
+.formbox{container:devis/inline-size;background:#fff;border-radius:var(--r-panel);padding:clamp(18px,3.2vw,40px);box-shadow:inset 0 0 0 1px var(--line-2)}
 /* la progression : le camion avance d’une étape à l’autre */
 .etapes{--n:0;--mk-h:clamp(24px,5cqi,30px);--w:calc(378 / 155.4 * var(--mk-h));margin-bottom:28px}
 .etapes-box{container-type:inline-size}
@@ -715,9 +723,11 @@ input[type="date"].input{-webkit-appearance:none;appearance:none;min-width:0}
 .choice label:has(input:checked)::before{box-shadow:inset 0 0 0 5.5px var(--green)}
 .choice label:has(input:focus-visible){outline:3px solid var(--green);outline-offset:2px}
 .choice[aria-invalid="true"] label{box-shadow:inset 0 0 0 2px var(--danger)}
-@media (min-width:640px){.choice{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media (max-width:479px){.row2{grid-template-columns:1fr}}
+/* Les cases et les rangées suivent la largeur du formulaire (sur ordinateur, il partage la ligne avec le texte) :
+   trois cases côte à côte seulement si « Désencombrement » y tient (628 px), deux champs côte à côte à partir de 460 px */
+@container devis (min-width:640px){.choice{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.row2{display:grid;grid-template-columns:minmax(0,1fr);gap:18px 12px}
+@container devis (min-width:460px){.row2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .addr{display:grid;gap:14px;padding-top:18px;border-top:1px solid var(--line-2)}
 .addr__t{font-weight:650;letter-spacing:-.01em;font-size:1.0625rem}
 .svc-group{border:0;padding:0;margin:0;min-width:0;display:grid;gap:18px}
