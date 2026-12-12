@@ -28,6 +28,7 @@ Les pages vont alors dans `site/` et le cadre à onglets (`_src/apercu/cadre.htm
 | les couleurs, les coins, les espacements | `assets/mobilo.css` (les réglages généraux sont au tout début) |
 | les prix de l'estimateur | `assets/mobilo.js`, section « Estimateur », et les prix écrits dans les pages |
 | les photos | `img/` |
+| la remorque en 3D | `_src/remorque3d/` (voir plus bas) |
 | le cadre à onglets de l'aperçu | `_src/apercu/cadre.html` |
 
 Dans un gabarit : `{{> nom cle="valeur"}}` inclut `_src/gabarits/nom.html`, `{{cle}}` écrit une valeur, `{{#si cle}}…{{/si cle}}` et `{{#sauf cle}}…{{/sauf cle}}` gardent ou retirent un bloc.
@@ -42,6 +43,16 @@ Le français est écrit dans la page. L'anglais est dans l'attribut `data-en` du
 - Une copie va dans « Vos demandes » de l'espace client (Agence UIO). Elle ne bloque jamais l'envoi.
 - Les noms des champs et leur ordre sont ceux que Mobilo reçoit depuis le début : ne pas les changer (`demande()` dans `assets/mobilo.js`).
 - Pour essayer le formulaire sans rien envoyer, utiliser la copie de démonstration (`--apercu`).
+
+## La remorque en 3D (désencombrement)
+
+L'estimateur de désencombrement montre la vraie remorque de Mobilo en 3D (noire, grillage, plancher de bois, bannière MOBILO). Elle est faite avec three.js dans `_src/remorque3d/remorque3d.js` et devient un seul fichier, `assets/remorque3d.js`. Pour la changer, il faut Node.js :
+
+    cd _src/remorque3d
+    npm ci
+    node construire.mjs
+
+`assets/mobilo.js` ne charge ce fichier que lorsque l'estimateur de désencombrement est à l'écran (jamais sur un appareil sans WebGL ni en mode économie de données). En attendant, ou s'il ne peut pas se charger, le dessin de la remorque reste. Les objets de chaque niveau (« 1 meuble » à « Pleine ») sont dans `construireCharge()`.
 
 ## Mise en ligne
 

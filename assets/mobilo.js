@@ -426,6 +426,7 @@
       if (!animate) { void getComputedStyle(rigEl).getPropertyValue('--f'); void rigEl.offsetWidth; rigEl.style.transition = ''; }
       rigEl.dataset.level = String(L);
       if (L >= 0) ODO.set(tagNum, TAG()[L], animate ? (prev >= 0 ? 'prev' : 'blank') : null);
+      if (Rig3D) Rig3D.niveau(L, animate);
       if (!animate || prev === L) return;
       const up = L > prev;
       if (reduce.matches) {
@@ -479,6 +480,42 @@
     };
     return { go, get level() { return level; }, relabel() { if (level >= 0) ODO.set(tagNum, TAG()[level], null); } };
   })() : null;
+
+  /* ---------- La remorque en 3D (assets/remorque3d.js, environ 150 Ko compressés) ----------
+     Chargée seulement quand l’estimateur de désencombrement arrive à l’écran, jamais sans WebGL ni avec
+     « économie de données ». En attendant (ou sans 3D), le dessin reste ; l’étiquette du niveau ne change pas. */
+  const Rig3D = (() => {
+    if (!rigEl || !('IntersectionObserver' in window)) return null;
+    const cx = navigator.connection;
+    if (cx && cx.saveData) return null;
+    try {
+      const essai = document.createElement('canvas');
+      const gl = essai.getContext('webgl2') || essai.getContext('webgl');
+      if (!gl) return null;
+      const perdre = gl.getExtension('WEBGL_lose_context');
+      if (perdre) perdre.loseContext();
+    } catch (_) { return null; }
+    let ctrl = null, demande = false;
+    const brancher = () => {
+      const R3 = window.MobiloRemorque3D;
+      if (!R3) return;
+      R3.monter(rigEl, { niveau: Rig.level, reduit: reduce.matches, perdu: () => { ctrl = null; rigEl.classList.remove('is-3d'); } })
+        .then(c => { if (!c) return; ctrl = c; requestAnimationFrame(() => rigEl.classList.add('is-3d')); })
+        .catch(() => {});
+    };
+    const io = new IntersectionObserver(es => {
+      if (demande || !es.some(e => e.isIntersecting)) return;
+      demande = true;
+      io.disconnect();
+      const s = document.createElement('script');
+      s.src = 'assets/remorque3d.js';
+      s.async = true;
+      s.onload = brancher;
+      document.head.appendChild(s);
+    }, { rootMargin: '300px 0px' });
+    io.observe(rigEl);
+    return { niveau: (L, anime) => { if (ctrl) ctrl.niveau(L, anime); } };
+  })();
 
   /* ---------- Estimateur ----------
      Les formules sont celles de Mobilo (à changer ici seulement s'ils changent leurs prix) :
@@ -632,6 +669,7 @@
     const steps = $$('.step', f);
     const etapes = $('[data-etapes]', f);
     const noms = $$('.etapes__noms li', f);
+    const points = $$('.etapes__voie i', f);
     const now = $('[data-step-now]', f);
     const back = $('[data-back]', f);
     const next = $('[data-next]', f);
@@ -661,6 +699,7 @@
       });
       etapes.style.setProperty('--n', n);
       noms.forEach((li, i) => li.classList.toggle('is-on', i === n));
+      points.forEach((p, i) => { p.classList.toggle('is-on', i === n); p.classList.toggle('is-fait', i <= n); });
       back.hidden = n === 0;
       fail.hidden = true;
       libelles();
@@ -807,9 +846,8 @@
   }
 
   /* ---------- Le camion du logo ----------
-     Dans le titre, il s’en va quand on descend. Sur la ligne entre deux sections et sur la ligne des villes,
-     il traverse au rythme du défilement. */
-  const trajets = $$('[data-trajet], .carte__route');
+     Dans le titre, il s’en va quand on descend. Sur la carte des zones, il traverse au rythme du défilement. */
+  const trajets = $$('.carte__route');
   let heroMk = $('.speed .mk');
   let camRaf = 0;
   const rouler = () => {
@@ -859,7 +897,7 @@
      Ce qui est déjà à l'écran à l'arrivée est montré tel quel. Rien de caché sans ce script ni avec moins de mouvement. */
   const RV = [
     ['bloc', '.formbox, .est, .tarifs, .svc__spec, .end__actions, .end__contact'],
-    ['photo', '.gallery > li, .svc__photo'],
+    ['photo', '.gallery > li, .svc__photo, .about__photo'],
     ['liste', '.points > li, .facts > div, .carte__cote li, .review, .faq__item, .coord > li, .inclus > li, .pour > li, .duo__plus .checks > li, .tarifs-note > li'],
     ['titre', 'main .h2, main .svc__title, .gallery-head h3, .carte__cote h3, .duo__plus h3, .end__title'],
     ['texte', 'main .lead, .about__text > p:not(.lead), .duo__intro > p:not(.lead), .duo__plus > p, .zones__loin, .rating, .gallery-cap, .svc__desc, .end__sub']

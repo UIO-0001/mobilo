@@ -1,0 +1,13 @@
+{
+  "name": "mobilo-remorque3d",
+  "private": true,
+  "description": "La remorque de Mobilo en 3D (estimateur de désencombrement) : construit assets/remorque3d.js",
+  "type": "module",
+  "scripts": {
+    "construire": "node construire.mjs"
+  },
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.187.0"
+  }
+}

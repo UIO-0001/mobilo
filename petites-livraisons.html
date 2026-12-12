@@ -25,7 +25,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" href="favicon-192.png">
 <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/mobilo.css?v=2648ad19">
+<link rel="stylesheet" href="assets/mobilo.css?v=dd4822ff">
 <script>
 /* Langue : ?lang=en ou ?lang=fr dans l'adresse, sinon le dernier choix du visiteur, sinon la langue du navigateur. */
 (function (d) {
@@ -38,7 +38,7 @@
   if (l === 'en') { h.classList.add('en-attente'); setTimeout(function () { h.classList.remove('en-attente'); }, 1500); }
 })(document);
 </script>
-<script src="assets/mobilo.js?v=f4e76f4f" defer></script>
+<script src="assets/mobilo.js?v=91275d69" defer></script>
 </head>
 <body>
 
@@ -192,7 +192,6 @@
   </div>
 </section>
 
-<div class="trajet" data-trajet aria-hidden="true"><div class="wrap"><div class="trajet__in"><span class="trajet__v trajet__v--de" data-en="At the seller’s">Chez le vendeur</span><span class="trajet__v trajet__v--a" data-en="Your place">Chez vous</span><span class="mk"><i></i><i></i><i></i><i></i><svg><use href="#i-camion"/></svg></span></div></div></div>
 
 <!-- ============ Estimateur ============ -->
 <section class="sec blanc" id="calculator" aria-labelledby="prix-title">
@@ -255,7 +254,7 @@
 
         <div class="etapes-box" aria-hidden="true">
           <div class="etapes" data-etapes>
-            <div class="etapes__voie"><span class="etapes__fait"></span><span class="mk"><i></i><i></i><i></i><i></i><svg><use href="#i-camion"/></svg></span></div>
+            <div class="etapes__voie"><span class="etapes__fait"></span><i class="is-on is-fait"></i><i></i><i></i></div>
             <ol class="etapes__noms"><li class="is-on" data-en="Contact">Coordonnées</li><li data-en="Details">Détails</li><li>Date</li></ol>
           </div>
         </div>
