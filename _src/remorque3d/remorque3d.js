@@ -732,6 +732,13 @@ export async function monter(rig, opts = {}) {
     if (reduit) return;
     animer({ duree: 520, pas: p => { caisse.position.y = -Math.sin(p * Math.PI) * 0.07 * (1 - p * 0.4); } , fin: () => { caisse.position.y = 0; } });
   };
+  /* Chaque objet a un état : absent, attend (son tour de tomber n'est pas venu : il reste caché),
+     tombe, la, part. Tous tombent de la même hauteur, dans l'ordre de la liste (ceux du dessous
+     d'abord) : un objet posé sur un autre reste donc toujours au-dessus de lui pendant la chute.
+     Le départ ne dépasse jamais le haut du cadre (le dessus de l'armoire). */
+  const CHUTE = 2.1, PAS = 55, DUREE = 430;
+  const PLAFOND = PONT + 6.1;
+  charge.forEach(c => { c.etat = 'absent'; });
   const niveau = (L, anime) => {
     if (L === niveauActuel) return;
     const avant = niveauActuel;
@@ -741,29 +748,39 @@ export async function monter(rig, opts = {}) {
     charge.forEach(c => {
       const veut = c.l <= L;
       if (veut) {
-        if (c.g.visible && !c.part) return;               // déjà là (ou en train de tomber)
+        if (c.etat === 'la' || c.etat === 'tombe' || c.etat === 'attend') return;
         if (c.anim) anims.delete(c.anim);
-        c.part = false;
-        c.g.visible = true;
+        c.anim = null;
         c.g.scale.set(1, 1, 1);
-        if (!bouge) { c.g.position.y = c.y; return; }
-        const delai = k++ * 70, haut = 4.2 + (k % 3) * 0.6;
-        dernier = Math.max(dernier, delai + 430);
-        c.g.position.y = c.y + haut;
-        c.anim = { delai, duree: 430, facile: facile.chute, pas: p => { c.g.position.y = c.y + haut * (1 - p); }, fin: () => {
+        if (!bouge) { c.g.visible = true; c.g.position.y = c.y; c.etat = 'la'; return; }
+        c.g.visible = false;
+        c.g.position.y = c.y;
+        c.etat = 'attend';
+        const delai = k++ * PAS;
+        const haut = Math.max(0.5, Math.min(CHUTE, PLAFOND - c.haut - c.y));
+        dernier = Math.max(dernier, delai + DUREE);
+        c.anim = { delai, duree: DUREE, pas: q => {
+          if (c.etat === 'attend') { c.etat = 'tombe'; c.g.visible = true; }
+          const s = q < 0.3 ? 0.6 + 0.4 * facile.sortie(q / 0.3) : 1;   // il apparaît petit, puis prend sa taille
+          c.g.scale.set(s, s, s);
+          c.g.position.y = c.y + haut * (1 - facile.chute(q));
+        }, fin: () => {
           c.g.position.y = c.y;
-          c.anim = { duree: 240, pas: p => { const s = Math.sin(p * Math.PI); c.g.scale.set(1 + s * 0.05, 1 - s * 0.1, 1 + s * 0.05); }, fin: () => c.g.scale.set(1, 1, 1) };
+          c.g.scale.set(1, 1, 1);
+          c.etat = 'la';
+          c.anim = { duree: 220, pas: p => { const s = Math.sin(p * Math.PI); c.g.scale.set(1 + s * 0.035, 1 - s * 0.07, 1 + s * 0.035); }, fin: () => { c.g.scale.set(1, 1, 1); c.anim = null; } };
           animer(c.anim);
         } };
         animer(c.anim);
       } else {
-        if (!c.g.visible || c.part) return;                // déjà parti (ou en train de partir)
+        if (c.etat === 'absent' || c.etat === 'part') return;
         if (c.anim) anims.delete(c.anim);
-        if (!bouge) { c.g.visible = false; c.g.position.y = c.y; c.g.scale.set(1, 1, 1); return; }
-        c.part = true;
+        c.anim = null;
+        if (!bouge || c.etat === 'attend') { c.g.visible = false; c.g.position.y = c.y; c.g.scale.set(1, 1, 1); c.etat = 'absent'; return; }
+        c.etat = 'part';
         const y0 = c.g.position.y, s0 = c.g.scale.x;
         const delai = (j++ % 8) * 30;
-        c.anim = { delai, duree: 320, facile: facile.entree, pas: p => { c.g.position.y = y0 + p * 2.4; const s = Math.max(0.001, s0 * (1 - p)); c.g.scale.set(s, s, s); }, fin: () => { c.g.visible = false; c.part = false; c.g.position.y = c.y; c.g.scale.set(1, 1, 1); } };
+        c.anim = { delai, duree: 300, facile: facile.entree, pas: p => { c.g.position.y = y0 + p * 1.2; const s = Math.max(0.001, s0 * (1 - p)); c.g.scale.set(s, s, s); }, fin: () => { c.g.visible = false; c.etat = 'absent'; c.anim = null; c.g.position.y = c.y; c.g.scale.set(1, 1, 1); } };
         animer(c.anim);
       }
     });
