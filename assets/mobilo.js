@@ -829,4 +829,122 @@
     Lang.suivre(() => { heroMk = $('.speed .mk'); rouler(); });
     rouler();
   }
+
+  /* ---------- Le logo au survol ----------
+     Le camion du logo sort à droite et revient par la gauche, une fois par survol et jusqu'au bout.
+     Sur un écran tactile, il le fait une seule fois par visite, peu après l'arrivée. */
+  const logos = $$('svg.logo');
+  const jouerLogo = svg => {
+    if (!svg || reduce.matches || svg.__joue) return;
+    svg.__joue = true;
+    svg.classList.remove('is-joue');
+    void svg.getBoundingClientRect();
+    svg.classList.add('is-joue');
+    setTimeout(() => { svg.classList.remove('is-joue'); svg.__joue = false; }, 1250);
+  };
+  logos.forEach(svg => {
+    const a = svg.closest('a');
+    if (!a) return;
+    a.addEventListener('pointerenter', () => jouerLogo(svg));
+    a.addEventListener('focus', () => { let v = true; try { v = a.matches(':focus-visible'); } catch (_) {} if (v) jouerLogo(svg); });
+  });
+  if (logos.length && matchMedia('(hover: none)').matches) {
+    let vu = false;
+    try { vu = sessionStorage.getItem('mobilo-logo') === '1'; sessionStorage.setItem('mobilo-logo', '1'); } catch (_) {}
+    if (!vu) setTimeout(() => jouerLogo(logos[0]), 1600);
+  }
+
+  /* ---------- Apparitions au défilement ----------
+     Tout passe du flou au net (« mise au point ») : les titres mot par mot, les photos et le reste par petits groupes.
+     Ce qui est déjà à l'écran à l'arrivée est montré tel quel. Rien de caché sans ce script ni avec moins de mouvement. */
+  const RV = [
+    ['bloc', '.formbox, .est, .tarifs, .svc__spec, .end__actions, .end__contact'],
+    ['photo', '.gallery > li, .svc__photo'],
+    ['liste', '.points > li, .facts > div, .carte__cote li, .review, .faq__item, .coord > li, .inclus > li, .pour > li, .duo__plus .checks > li, .tarifs-note > li'],
+    ['titre', 'main .h2, main .svc__title, .gallery-head h3, .carte__cote h3, .duo__plus h3, .end__title'],
+    ['texte', 'main .lead, .about__text > p:not(.lead), .duo__intro > p:not(.lead), .duo__plus > p, .zones__loin, .rating, .gallery-cap, .svc__desc, .end__sub']
+  ];
+  const RV_HORS = '.hero, .nav, .menu, .callbar, .done, [hidden]';
+  const RV_DUREE = { titre: 1300, texte: 1250, liste: 1250, bloc: 1250, photo: 1700 };
+  const avant = (a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
+  // un titre est coupé en mots (<span class="rv-m"><span class="rv-mi">) le temps de l'apparition, puis remis tel quel ;
+  // chaque mot a son rang (--w) : il se met au point 45 ms après le précédent
+  const fendre = el => {
+    el.__rvHTML = el.innerHTML;
+    let n = 0;
+    const textes = [];
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    while (w.nextNode()) textes.push(w.currentNode);
+    textes.forEach(tn => {
+      if (!tn.nodeValue.trim()) return;
+      const frag = document.createDocumentFragment();
+      tn.nodeValue.split(/([ \t\n]+)/).forEach(p => {
+        if (!p) return;
+        if (/^[ \t\n]+$/.test(p)) { frag.appendChild(document.createTextNode(p)); return; }
+        const m = document.createElement('span');
+        const i = document.createElement('span');
+        m.className = 'rv-m'; i.className = 'rv-mi'; i.textContent = p;
+        m.style.setProperty('--w', Math.min(n++, 16));
+        m.appendChild(i); frag.appendChild(m);
+      });
+      tn.parentNode.replaceChild(frag, tn);
+    });
+    el.__rvN = Math.min(n, 17);
+  };
+  const rvFinir = el => {
+    el.classList.add('rv-ok', 'rv-fin');
+    if (el.__rvHTML !== undefined) {
+      if (el.querySelector('.rv-m')) el.innerHTML = el.__rvHTML;
+      if (typeof el.__fr === 'string' && el.__fr.indexOf('rv-m') > -1) el.__fr = el.__rvHTML;
+      delete el.__rvHTML;
+    }
+  };
+  if (!reduce.matches && 'IntersectionObserver' in window) {
+    const vitrine = el => !!el.closest('.svc.is-show');
+    RV.forEach(([role, sel]) => $$(sel).forEach(el => {
+      if (!el.dataset.rv && !el.closest(RV_HORS) && !vitrine(el)) el.dataset.rv = role;
+    }));
+    // jamais une cible dans une autre : la plus grande gagne
+    $$('[data-rv]').sort(avant).forEach(el => { if (el.parentElement && el.parentElement.closest('[data-rv]')) el.removeAttribute('data-rv'); });
+    const cibles = $$('[data-rv]');
+    cibles.forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth) el.classList.add('rv-ok', 'rv-fin');
+      else if (el.dataset.rv === 'titre') fendre(el);
+    });
+    root.classList.add('rv');
+    const ouvrir = lot => {
+      lot.sort(avant).forEach((el, k) => el.style.setProperty('--rv-d', Math.min(k, 6) * 80 + 'ms'));
+      void document.body.offsetWidth;
+      lot.forEach((el, k) => {
+        el.classList.add('rv-ok');
+        // un titre dure le temps de son dernier mot
+        const t = RV_DUREE[el.dataset.rv] + (el.dataset.rv === 'titre' ? (el.__rvN || 0) * 45 : 0);
+        el.__rvT = setTimeout(() => rvFinir(el), Math.min(k, 6) * 80 + t + 150);
+      });
+    };
+    // une rangée qui défile de côté (avis, galerie au téléphone) s'ouvre en entier dès qu'elle arrive :
+    // ce qui est encore hors de l'écran est prêt quand on la fait glisser
+    const rangee = el => {
+      const r = el.closest('.avis__scroller, .gallery');
+      return r && r.scrollWidth > r.clientWidth + 4 ? r : null;
+    };
+    const rvIO = new IntersectionObserver(es => {
+      const lot = es.filter(e => e.isIntersecting).map(e => e.target);
+      lot.slice().forEach(el => {
+        const r = rangee(el);
+        if (r) $$('[data-rv]', r).forEach(x => { if (!x.classList.contains('rv-ok') && lot.indexOf(x) < 0) lot.push(x); });
+      });
+      lot.forEach(el => rvIO.unobserve(el));
+      if (lot.length) ouvrir(lot);
+    }, { rootMargin: '0px 0px -9% 0px', threshold: 0 });
+    cibles.filter(el => !el.classList.contains('rv-ok')).forEach(el => rvIO.observe(el));
+    // la vitrine des services s'allume selon la taille de l'écran : ses cibles sont alors montrées telles quelles
+    const svcEl = $('.svc');
+    if (svcEl && 'MutationObserver' in window) new MutationObserver(() => {
+      if (svcEl.classList.contains('is-show')) $$('[data-rv]', svcEl).forEach(el => { rvIO.unobserve(el); rvFinir(el); });
+    }).observe(svcEl, { attributes: true, attributeFilter: ['class'] });
+    // une autre langue remplace le texte des titres : ceux encore coupés sont montrés tels quels
+    Lang.suivre(() => $$('[data-rv]').forEach(el => { if (el.__rvHTML !== undefined) { rvIO.unobserve(el); clearTimeout(el.__rvT); rvFinir(el); } }));
+  }
 })();
