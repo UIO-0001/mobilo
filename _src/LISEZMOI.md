@@ -8,7 +8,7 @@ Les quatre pages à la racine du dépôt (`index.html`, `demenagements.html`, `d
 
 Python 3 suffit, rien à installer. Le script vérifie chaque page (un seul titre `h1`, aucun lien vers une section qui n'existe pas, aucun `id` en double, le formulaire envoie au bon endroit) et s'arrête avec un message clair s'il trouve un problème.
 
-Pour une copie de démonstration qui n'envoie rien (aucune demande, aucune statistique ; le clavardage y est une copie muette, `_src/apercu/clavardage-apercu.js`, pour voir le petit camion sans rien envoyer) :
+Pour une copie de démonstration qui n'envoie rien (aucune demande, aucune statistique ; le clavardage y est une copie muette, `_src/apercu/clavardage-apercu.js`, pour voir le carton du clavardage sans rien envoyer) :
 
     python3 _src/construire.py --apercu /tmp/apercu-mobilo
 
@@ -30,7 +30,7 @@ Les pages vont alors dans `site/` et le cadre à onglets (`_src/apercu/cadre.htm
 | les photos | `img/` |
 | la remorque en 3D | `_src/remorque3d/` (voir plus bas) |
 | le cadre à onglets de l'aperçu | `_src/apercu/cadre.html` |
-| le petit camion du clavardage (dessin, bulles, arrivée) | `assets/mobilo.js`, section « Le petit camion du clavardage », et `assets/mobilo.css`, section « Le clavardage de l’agence » |
+| le carton du clavardage (poses, bulles, arrivée) | `assets/mobilo.js`, section « Le carton du clavardage », et `assets/mobilo.css`, section « Le clavardage de l’agence » ; ses images : `_src/carton/` (voir plus bas) |
 
 Dans un gabarit : `{{> nom cle="valeur"}}` inclut `_src/gabarits/nom.html`, `{{cle}}` écrit une valeur, `{{#si cle}}…{{/si cle}}` et `{{#sauf cle}}…{{/sauf cle}}` gardent ou retirent un bloc.
 
@@ -54,6 +54,16 @@ L'estimateur de désencombrement montre la vraie remorque de Mobilo en 3D (noire
     node construire.mjs
 
 `assets/mobilo.js` ne charge ce fichier que lorsque l'estimateur de désencombrement est à l'écran (jamais sur un appareil sans WebGL ni en mode économie de données). En attendant, ou s'il ne peut pas se charger, le dessin de la remorque reste. Les objets de chaque niveau (« 1 meuble » à « Pleine ») sont dans `construireCharge()`.
+
+## Le carton du clavardage
+
+Le bouton du clavardage (celui de l'Agence UIO, partagé par ses clients) prend l'habit d'un carton Mobilo rangé dans le coin de l'écran, dont les yeux dépassent. Ses 15 poses (fermé, les rabats qui s'ouvrent, les yeux, le clin d'œil, grand ouvert) sont des images faites d'avance, côte à côte dans `img/carton-clavardage.webp` : la page n'a aucune 3D à calculer. Le modèle est dans `_src/carton/carton.js` (three.js, le même que la remorque) ; pour refaire les images, il faut Node.js, Playwright (avec Chromium) et Python avec Pillow :
+
+    cd _src/remorque3d && npm ci && cd ../carton
+    node rendre.mjs            # écrit img/carton-clavardage.webp
+    node rendre.mjs --essai    # planche de contrôle dans /tmp/carton-essai.png
+
+Les poses et leur ordre sont dans `IMAGES` (`_src/carton/rendre.mjs`) ; `assets/mobilo.js` s'attend à ce même ordre (`AXE`). Le rendu s'arrête si une pose touche le bord de sa case.
 
 ## Mise en ligne
 

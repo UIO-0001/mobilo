@@ -892,117 +892,178 @@
     if (!vu) setTimeout(() => jouerLogo(logos[0]), 1600);
   }
 
-  /* ---------- Le petit camion du clavardage ----------
+  /* ---------- Le carton du clavardage ----------
      Le clavardage de l'Agence UIO (chatbot.js, partagé par ses clients) ajoute son bouton #uio-btn. Le site garde ce
-     bouton et tout ce qu'il fait (ouvrir, fermer, clavier) et ne change que son habit : un petit camion Mobilo.
-     Il arrive en roulant le long du bas de l'écran (une fois par visite), se gare au coin, roule quand on descend,
-     recule quand on remonte, et dit un mot dans une bulle : à son arrivée, puis une fois près du formulaire.
-     Sans clavardage (bloqué, serveur muet), rien ne s'affiche. Moins de mouvement : il est simplement là. */
-  const Camion = (() => {
+     bouton et tout ce qu'il fait (ouvrir, fermer, clavier) et ne change que son habit : un carton de déménagement Mobilo
+     rangé dans le coin, dont les yeux dépassent. Il reste à sa place : il cligne des yeux de temps en temps, regarde sa
+     bulle quand il parle (à son arrivée, puis une fois près du formulaire) et s'ouvre en grand quand la fenêtre est ouverte.
+     Ses 15 poses sont des images faites d'avance (img/carton-clavardage.webp, une bande de 15 cases ; source et rendu dans
+     _src/carton/) : aucune 3D dans la page. Sans clavardage (bloqué, serveur muet) ou sans l'image, rien ne change.
+     Moins de mouvement : il est là, les yeux ouverts, et change de pose sans transition ni clin d'œil. */
+  const Carton = (() => {
     const MOTS = {
-      fr: { ouvrir: 'Clavarder avec Mobilo', fermer: 'Fermer le clavardage', salut: 'Une question ? Écrivez-moi ici, je réponds tout de suite.', devis: 'Besoin d’aide pour votre devis ? Demandez-moi.' },
+      fr: { ouvrir: 'Clavarder avec Mobilo', fermer: 'Fermer le clavardage', salut: 'Une question ? Écrivez-moi ici, je réponds tout de suite.', devis: 'Besoin d’aide pour votre devis ? Demandez-moi.' },
       en: { ouvrir: 'Chat with Mobilo', fermer: 'Close chat', salut: 'Got a question? Write to me here, I answer right away.', devis: 'Need help with your quote? Just ask me.' }
     };
     const mot = k => MOTS[Lang.cur === 'en' ? 'en' : 'fr'][k];
-    const CABINE = 'M59.5 50V26a3 3 0 0 1 3-3H75a3 3 0 0 1 2.5 1.35L87.4 38.2a3 3 0 0 1 .6 1.8V47a3 3 0 0 1-3 3Z';
-    const roue = x => `<g transform="translate(${x} 53)"><g class="cc__roue"><circle r="7.5"/><circle class="cc__jante" r="3.4"/><rect class="cc__rayon" x="-.9" y="-3.3" width="1.8" height="2.7" rx=".9"/></g></g>`;
-    const DESSIN = '<svg class="cc" viewBox="0 0 92 62" aria-hidden="true" focusable="false">' +
-      '<g class="cc__traits"><path d="M-14 22H-1"/><path d="M-19 31H-3"/><path d="M-12 40H-1"/></g>' +
-      '<g class="cc__contour"><circle cx="21" cy="53" r="7.5"/><circle cx="72" cy="53" r="7.5"/></g>' +
-      '<g class="cc__corps"><g class="cc__contour"><rect x="4" y="16" width="54" height="34" rx="3"/><path d="' + CABINE + '"/><rect x="4" y="47" width="84" height="5" rx="2.5"/></g>' +
-      '<rect class="cc__caisse" x="4" y="16" width="54" height="34" rx="3"/><g class="cc__logo" transform="translate(7.35 21.26) scale(.0992)"></g>' +
-      '<path class="cc__cabine" d="' + CABINE + '"/><path class="cc__vitre" d="M63.5 27.5h11.3l7.2 10.3H63.5Z"/>' +
-      '<rect class="cc__phare" x="84.6" y="41" width="3.4" height="3.6" rx="1"/><rect class="cc__chassis" x="4" y="47" width="84" height="5" rx="2.5"/></g>' +
-      roue(21) + roue(72) +
-      '<g class="cc__parole"><path class="cc__bulle" d="M64 1h20a4 4 0 0 1 4 4v5a4 4 0 0 1-4 4H71l-4.5 4.2V14H64a4 4 0 0 1-4-4V5a4 4 0 0 1 4-4Z"/>' +
-      '<g class="cc__points"><circle cx="67.8" cy="7.5" r="1.7"/><circle cx="74" cy="7.5" r="1.7"/><circle cx="80.2" cy="7.5" r="1.7"/></g>' +
-      '<path class="cc__x" d="M71 4.5l6 6M77 4.5l-6 6"/></g></svg>';
+    const IMAGE = 'img/carton-clavardage.webp', CASES = 15, PAS = 42;
+    // les poses : 0 fermé ; 1 à 4 les rabats du fond s'ouvrent et les yeux montent ; 5 les yeux dépassent du rabat avant
+    // (il vous regarde) ; 6 il regarde sa bulle ; 7 il cligne ; 8 à 12 le rabat avant s'ouvre ; 13 grand ouvert (il
+    // regarde la fenêtre) ; 14 il cligne. Pour aller d'une pose à l'autre, il passe par celles du milieu, le long de AXE.
+    const AXE = [0, 1, 2, 3, 4, 5, 8, 9, 10, 11, 12, 13];
+    const SUR_AXE = { 6: 5, 7: 5, 14: 13 };
+    const place = i => AXE.indexOf(i in SUR_AXE ? SUR_AXE[i] : i);
+    const MOT = '<svg class="ct-mot" viewBox="0 0 26 21" aria-hidden="true" focusable="false">' +
+      '<path class="ct-mot__fond" d="M4 1h18a3.5 3.5 0 0 1 3.5 3.5v7A3.5 3.5 0 0 1 22 15H11l-4.6 4.2V15H4A3.5 3.5 0 0 1 .5 11.5v-7A3.5 3.5 0 0 1 4 1Z"/>' +
+      '<g class="ct-mot__points"><circle cx="7.6" cy="8" r="1.8"/><circle cx="13" cy="8" r="1.8"/><circle cx="18.4" cy="8" r="1.8"/></g></svg>';
     const memoire = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (_) {} return null; };
-    let btn = null, bulle = null, bulleT = 0, arretT = 0, yAvant = scrollY, enRoute = false;
+    let btn = null, image = null, bulle = null, bulleT = 0, cas = -1, marche = 0, clinT = 0, versBulle = false;
     const ouvert = () => !!btn && btn.getAttribute('aria-expanded') === 'true';
+    const pret = () => !!btn && !btn.classList.contains('ct-attend');
     const etiquette = () => { if (btn) btn.setAttribute('aria-label', mot(ouvert() ? 'fermer' : 'ouvrir')); };
-    const taire = () => { clearTimeout(bulleT); if (bulle) bulle.classList.remove('is-vue'); if (btn) btn.classList.remove('is-parle'); };
-    const dire = (cle, ms) => {
-      if (!btn || ouvert() || btn.classList.contains('cc-attend')) return;
+    const montrer = i => { if (i === cas) return; cas = i; image.style.backgroundPosition = (i * 100 / (CASES - 1)).toFixed(4) + '% 0'; };
+    const pose = () => ouvert() ? 13 : (versBulle ? 6 : 5);
+    // d'une pose à une autre, une case toutes les 42 ms (moins de mouvement : tout de suite)
+    const aller = (fin, puis) => {
+      cancelAnimationFrame(marche);
+      marche = 0;
+      const a = place(cas), b = place(fin);
+      if (reduce.matches || document.hidden || a < 0 || b < 0 || a === b) { montrer(fin); if (puis) puis(); return; }
+      const sens = b > a ? 1 : -1, n = Math.abs(b - a);
+      let t0 = 0;
+      const pas = t => {
+        if (!t0) t0 = t;
+        const k = Math.min(n, 1 + Math.floor((t - t0) / PAS));
+        if (k < n) { montrer(AXE[a + sens * k]); marche = requestAnimationFrame(pas); return; }
+        marche = 0;
+        montrer(fin);
+        if (puis) puis();
+      };
+      marche = requestAnimationFrame(pas);
+    };
+    // un clin d'œil de 120 ms, seulement quand il est posé (jamais pendant qu'il s'ouvre ou se ferme)
+    const cligner = () => {
+      if (reduce.matches || marche || !pret() || !(cas === 5 || cas === 6 || cas === 13)) return;
+      montrer(cas === 13 ? 14 : 7);
+      setTimeout(() => { if (cas === 7 || cas === 14) montrer(pose()); }, 120);
+    };
+    const clins = () => { clearTimeout(clinT); clinT = setTimeout(() => { if (!document.hidden) cligner(); clins(); }, 3400 + Math.random() * 4200); };
+    const regarder = v => { versBulle = v; if (!marche && !ouvert() && (cas === 5 || cas === 6)) montrer(pose()); };
+    // Ses mots ne cachent jamais un bouton, un lien ni un champ de la page : un mot attend (15 s au plus) un arrêt du
+    // défilement où la bulle tombe sur une place libre, et la bulle s'en va dès que la page bouge sous elle.
+    const INTERACTIF = 'a[href],button,input,select,textarea,label,summary,[role="button"],[role="slider"],[role="tab"],[tabindex]:not([tabindex="-1"])';
+    let envie = null, defileT = 0, bulleY = 0;
+    const libre = () => {
+      const q = bulle.getBoundingClientRect(), y0 = q.top - 6, h = q.height + 12;
+      for (let i = 0; i < 6; i++) for (let j = 0; j < 4; j++) {
+        const n = document.elementFromPoint(q.left + q.width * (i + 0.5) / 6, y0 + h * (j + 0.5) / 4);
+        if (n && n !== bulle && !btn.contains(n) && n.closest(INTERACTIF)) return false;
+      }
+      return true;
+    };
+    const ecrire = cle => {
       if (!bulle) {
         bulle = document.createElement('div');
-        bulle.className = 'cc-bulle';
+        bulle.className = 'ct-bulle';
         bulle.setAttribute('aria-hidden', 'true');
         bulle.addEventListener('click', () => { taire(); if (window.UIOChat && window.UIOChat.open) window.UIOChat.open(); else btn.click(); });
         document.body.appendChild(bulle);
       }
       bulle.__cle = cle;
       bulle.textContent = mot(cle);
+    };
+    const taire = () => { clearTimeout(bulleT); if (bulle) bulle.classList.remove('is-vue'); if (btn) btn.classList.remove('is-parle', 'is-dit'); regarder(false); };
+    const occupe = () => !pret() || ouvert() || defileT || btn.classList.contains('is-parle') || (bulle && bulle.classList.contains('is-vue'));
+    const tenter = () => {
+      if (!envie || occupe()) return;
+      if (Date.now() > envie.fin) { envie = null; return; }
+      ecrire(envie.cle);
+      if (!libre()) return;
+      const e = envie;
+      envie = null;
       btn.classList.add('is-parle');                    // les points de la petite bulle « écrivent » d'abord
       clearTimeout(bulleT);
       bulleT = setTimeout(() => {
-        if (ouvert()) return taire();
         btn.classList.remove('is-parle');
+        if (ouvert()) return;
+        if (defileT || !libre()) { envie = e; return; }   // la page a bougé entre-temps : il attend encore
+        btn.classList.add('is-dit');                     // la petite bulle s'efface, la grande prend sa place
         bulle.classList.add('is-vue');
-        bulleT = setTimeout(taire, ms || 6000);
+        bulleY = scrollY;
+        regarder(true);
+        bulleT = setTimeout(taire, e.ms);
       }, reduce.matches ? 0 : 700);
     };
-    // en défilant : il roule vers l'avant quand on descend, recule quand on remonte, s'arrête avec la page
+    const dire = (cle, ms) => { envie = { cle, ms, fin: Date.now() + 15000 }; tenter(); };
     const defile = () => {
-      if (!btn || enRoute || reduce.matches) return;
-      const y = scrollY, d = y - yAvant;
-      yAvant = y;
-      if (Math.abs(d) < 2) return;
-      const sens = d > 0 ? 'is-roule' : 'is-recule';
-      if (!btn.classList.contains(sens)) { btn.classList.remove('is-roule', 'is-recule'); btn.classList.add(sens); }
-      clearTimeout(arretT);
-      arretT = setTimeout(() => btn.classList.remove('is-roule', 'is-recule'), 170);
+      if (bulle && bulle.classList.contains('is-vue') && Math.abs(scrollY - bulleY) > 40) taire();
+      clearTimeout(defileT);
+      defileT = setTimeout(() => { defileT = 0; tenter(); }, 350);
     };
-    // l'arrivée : du bord gauche jusqu'au coin, freine, puis dit bonjour
+    // l'arrivée (une fois par visite) : le carton fermé apparaît au coin, ouvre ses rabats du fond, puis dit bonjour
     const arriver = () => {
       if (document.hidden) { document.addEventListener('visibilitychange', arriver, { once: true }); return; }
-      btn.classList.remove('cc-attend');
-      if (ouvert() || reduce.matches || !btn.animate) return;
-      const r = btn.getBoundingClientRect();
-      const dx = -Math.round(r.right + 30);
-      const duree = clamp(Math.abs(dx) * 1.1, 950, 1750);
-      enRoute = true;
-      btn.classList.add('is-roule');
-      btn.animate([{ transform: `translate3d(${dx}px,0,0)` }, { transform: 'translate3d(0,0,0)' }], { duration: duree, easing: 'cubic-bezier(.22,.6,.28,1)' });
-      setTimeout(() => { btn.classList.remove('is-roule'); btn.classList.add('is-frein'); }, duree * 0.8);
-      setTimeout(() => { btn.classList.remove('is-frein'); enRoute = false; yAvant = scrollY; dire('salut', 6500); }, duree + 450);
+      btn.classList.remove('ct-attend');
+      if (ouvert() || reduce.matches || !btn.animate) { montrer(pose()); if (!ouvert()) setTimeout(() => dire('salut', 6500), 400); return; }
+      montrer(0);
+      btn.animate([{ opacity: 0, transform: 'translate3d(0,10px,0)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.22,.6,.28,1)' });
+      setTimeout(() => aller(pose(), () => setTimeout(() => dire('salut', 6500), 300)), 700);
     };
     const habiller = b => {
-      if (b.__camion) return;
-      b.__camion = true;
-      btn = b;
-      root.classList.add('camion-chat');
-      b.innerHTML = DESSIN;
-      const logo = $('svg.logo'), cadre = $('.cc__logo', b);
-      if (logo && cadre) ['.logo__mk', '.logo__mot'].forEach(s => { const n = $(s, logo); if (n) cadre.appendChild(n.cloneNode(true)); });
-      b.classList.toggle('is-ouvert', ouvert());
-      etiquette();
-      new MutationObserver(() => {
-        const o = ouvert();
-        b.classList.toggle('is-ouvert', o);
+      if (b.__carton) return;
+      b.__carton = true;
+      const src = new URL(IMAGE, document.baseURI).href;
+      const premiere = memoire('mobilo-carton') !== '1';
+      memoire('mobilo-carton', '1');
+      b.classList.add('ct-attend');                     // le rond du clavardage ne fait pas d'éclair avant le carton
+      let fini = false;
+      const renoncer = () => { if (fini) return; fini = true; b.classList.remove('ct-attend'); };
+      setTimeout(renoncer, 10000);
+      const img = new Image();
+      img.src = src;
+      (img.decode ? img.decode() : new Promise((ok, ko) => { img.onload = ok; img.onerror = ko; })).then(() => {
+        if (fini) return;
+        fini = true;
+        btn = b;
+        root.classList.add('carton-chat');
+        b.innerHTML = '<span class="ct" aria-hidden="true"></span>' + MOT;
+        image = $('.ct', b);
+        image.style.backgroundImage = 'url("' + src + '")';
+        b.classList.toggle('is-ouvert', ouvert());
         etiquette();
-        if (o) { taire(); memoire('mobilo-camion-ouvert', '1'); }
-      }).observe(b, { attributes: true, attributeFilter: ['aria-expanded'] });
-      Lang.suivre(() => { etiquette(); if (bulle && bulle.__cle) bulle.textContent = mot(bulle.__cle); });
-      addEventListener('scroll', defile, { passive: true });
-      // une seule arrivée par visite, et pas si la fenêtre était restée ouverte d'une page à l'autre
-      if (memoire('mobilo-camion') !== '1' && !ouvert()) {
-        if (reduce.matches) setTimeout(() => dire('salut', 6500), 2600);
-        else { b.classList.add('cc-attend'); setTimeout(arriver, 2600); }
-      }
-      memoire('mobilo-camion', '1');
-      // près du formulaire : une seule fois par visite, si le clavardage n'a pas encore servi
-      const form = $('.formbox');
-      if (form && 'IntersectionObserver' in window) {
-        const io = new IntersectionObserver(es => {
-          if (!es.some(e => e.isIntersecting)) return;
-          io.disconnect();
-          if (memoire('mobilo-camion-devis') === '1' || memoire('mobilo-camion-ouvert') === '1') return;
-          memoire('mobilo-camion-devis', '1');
-          setTimeout(() => dire('devis', 5500), 900);
-        }, { threshold: 0.35 });
-        io.observe(form);
-      }
+        new MutationObserver(() => {
+          const o = ouvert();
+          if (o === b.classList.contains('is-ouvert')) return;
+          b.classList.toggle('is-ouvert', o);
+          etiquette();
+          if (o) { envie = null; taire(); memoire('mobilo-carton-ouvert', '1'); }
+          if (pret()) aller(pose());
+        }).observe(b, { attributes: true, attributeFilter: ['aria-expanded'] });
+        Lang.suivre(() => { etiquette(); if (bulle && bulle.__cle) bulle.textContent = mot(bulle.__cle); });
+        if (matchMedia('(hover: hover)').matches) b.addEventListener('pointerenter', cligner);
+        addEventListener('scroll', defile, { passive: true });
+        clins();
+        // une seule arrivée par visite, et pas si la fenêtre était restée ouverte d'une page à l'autre ;
+        // moins de mouvement : il est déjà là, et dit bonjour au même moment
+        if (premiere && !ouvert() && !reduce.matches) setTimeout(arriver, 2600);
+        else {
+          b.classList.remove('ct-attend');
+          montrer(pose());
+          if (premiere && !ouvert()) setTimeout(() => dire('salut', 6500), 2600);
+        }
+        // près du formulaire : une seule fois par visite, si le clavardage n'a pas encore servi
+        const form = $('.formbox');
+        if (form && 'IntersectionObserver' in window) {
+          const io = new IntersectionObserver(es => {
+            if (!es.some(e => e.isIntersecting)) return;
+            io.disconnect();
+            if (memoire('mobilo-carton-devis') === '1' || memoire('mobilo-carton-ouvert') === '1') return;
+            memoire('mobilo-carton-devis', '1');
+            setTimeout(() => dire('devis', 5500), 900);
+          }, { threshold: 0.35 });
+          io.observe(form);
+        }
+      }).catch(renoncer);
     };
     const attendre = () => {
       const b = document.getElementById('uio-btn');
@@ -1013,7 +1074,7 @@
     };
     return { attendre };
   })();
-  Camion.attendre();
+  Carton.attendre();
 
   /* ---------- Apparitions au défilement ----------
      Tout passe du flou au net (« mise au point ») : les titres mot par mot, les photos et le reste par petits groupes.

@@ -1,6 +1,6 @@
 /* Aperçu seulement, jamais sur le vrai site (construire.py --apercu le copie dans assets/).
    Une copie muette du clavardage de l'Agence UIO : mêmes éléments que chatbot.js (#uio-btn, #uio-box, #uio-close,
-   window.UIOChat), même allure et même accueil que la fiche de Mobilo, pour voir le petit camion et la fenêtre.
+   window.UIOChat), même allure et même accueil que la fiche de Mobilo, pour voir le carton et la fenêtre.
    Rien ne part : une question reçoit une note qui dit que c'est un aperçu. */
 (function () {
   'use strict';

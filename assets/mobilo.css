@@ -789,69 +789,50 @@ input[type="date"].input{-webkit-appearance:none;appearance:none;min-width:0}
   #uio-btn{bottom:calc(76px + env(safe-area-inset-bottom))!important}
   #uio-box{bottom:calc(138px + env(safe-area-inset-bottom))!important;max-height:calc(100vh - 160px)!important}
 }
-/* Le petit camion (mobilo.js ajoute .camion-chat quand le bouton du clavardage existe ; le bouton reste le sien) */
-.camion-chat #uio-btn{right:18px;bottom:18px;width:86px;height:58px;padding:0;border-radius:var(--r-btn);background:transparent;box-shadow:none;transition:none;transform:none;overflow:visible;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.camion-chat #uio-btn:hover{transform:none}
-.camion-chat #uio-btn:focus-visible{outline:2px solid var(--night);outline-offset:3px;box-shadow:0 0 0 7px #fff}
-.camion-chat #uio-btn.cc-attend{visibility:hidden}
-.camion-chat #uio-box{bottom:90px}
+/* Le carton du clavardage (mobilo.js ajoute .carton-chat quand le bouton du clavardage existe et que ses images sont prêtes ;
+   le bouton reste le sien). Le bouton couvre le carton fermé ; l'image déborde au-dessus (rabats, yeux) sans rien capter. */
+#uio-btn.ct-attend{visibility:hidden}
+.carton-chat #uio-btn{right:16px;bottom:14px;width:66px;height:60px;padding:0;border-radius:var(--r-btn);background:transparent;box-shadow:none;transition:none;transform:none;overflow:visible;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.carton-chat #uio-btn:hover{transform:none}
+.carton-chat #uio-btn:focus-visible{outline:2px solid var(--night);outline-offset:3px;box-shadow:0 0 0 7px #fff}
+/* son ombre au sol */
+.carton-chat #uio-btn::before{content:"";position:absolute;left:-2px;right:-6px;bottom:-4px;height:15px;border-radius:50%;background:radial-gradient(closest-side,rgba(11,22,15,.3),rgba(11,22,15,.12) 55%,rgba(11,22,15,0));pointer-events:none}
+.carton-chat #uio-box{bottom:104px;max-height:calc(100vh - 128px)}
+/* les 15 poses côte à côte dans une seule image (240 px chacune) ; mobilo.js choisit la case */
+.ct{position:absolute;left:-12px;bottom:-2px;width:90px;height:90px;background:0 0/1500% 100% no-repeat;pointer-events:none}
+/* la petite bulle qui dit que c'est le clavardage (cachée pendant que la grande parle et quand la fenêtre est ouverte) */
+.ct-mot{position:absolute;left:-14px;top:-16px;width:26px;height:21px;overflow:visible;pointer-events:none;filter:drop-shadow(0 1px 2px rgba(11,22,15,.35));transition:opacity .2s var(--ease),transform .25s var(--ease)}
+.ct-mot__fond{fill:#fff}
+.ct-mot__points{fill:var(--green)}
+.ct-mot circle{transform-box:fill-box;transform-origin:50% 50%}
+#uio-btn.is-dit .ct-mot,#uio-btn.is-ouvert .ct-mot{opacity:0;transform:translate3d(0,3px,0) scale(.9)}
 @media (max-width:759px){
-  .camion-chat #uio-btn{right:12px;width:74px;height:50px}
-  .camion-chat #uio-box{bottom:calc(136px + env(safe-area-inset-bottom))!important}
+  .carton-chat #uio-btn{right:12px;width:58px;height:52px}
+  .carton-chat #uio-box{bottom:calc(152px + env(safe-area-inset-bottom))!important;max-height:calc(100vh - 176px)!important}
+  .ct{left:-10px;width:78px;height:78px}
+  .ct-mot{left:-13px;top:-15px}
 }
-.cc{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 4px rgba(11,22,15,.32))}
-.cc__contour{fill:#fff;stroke:#fff;stroke-width:4;stroke-linejoin:round}
-.cc__caisse{fill:var(--night)}
-.cc__logo .logo__mk{fill:var(--lime)}
-.cc__logo .logo__mot{fill:#fff}
-.cc__cabine{fill:var(--green)}
-.cc__vitre{fill:#D5E6D8}
-.cc__phare{fill:#E9F7C9}
-.cc__chassis,.cc__roue,.cc__rayon{fill:var(--night-ink)}
-.cc__jante{fill:var(--line-2)}
-.cc__roue{transform-box:fill-box;transform-origin:50% 50%}
-.cc__corps{transform-box:fill-box;transform-origin:88% 100%}
-.cc__traits{fill:none;stroke:var(--lime);stroke-width:3.2;stroke-linecap:round;opacity:0;transition:opacity .2s}
-.cc__traits path{transform-box:fill-box;transform-origin:100% 50%}
-.cc__bulle{fill:#fff}
-.cc__points{fill:var(--green);transition:opacity .2s}
-.cc__points circle{transform-box:fill-box;transform-origin:50% 50%}
-.cc__x{fill:none;stroke:var(--night);stroke-width:2;stroke-linecap:round;opacity:0;transition:opacity .2s}
-#uio-btn.is-ouvert .cc__points{opacity:0}
-#uio-btn.is-ouvert .cc__x{opacity:1}
-/* la bulle qui parle, au-dessus du camion */
-.cc-bulle{position:fixed;z-index:2147483000;right:18px;bottom:88px;max-width:min(248px,calc(100vw - 36px));padding:11px 14px;border-radius:var(--r-card);background:#fff;color:var(--ink);font-size:.9375rem;font-weight:600;line-height:1.35;letter-spacing:-.005em;text-wrap:pretty;box-shadow:var(--shadow-float),0 14px 30px -14px rgba(15,27,19,.4);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .25s var(--ease),transform .35s var(--ease),visibility 0s .35s}
-.cc-bulle::after{content:"";position:absolute;right:13px;bottom:-5px;width:10px;height:10px;background:#fff;transform:rotate(45deg);border-radius:0 0 2px 0}
-.cc-bulle.is-vue{opacity:1;visibility:visible;transform:none;transition:opacity .25s var(--ease),transform .35s var(--ease),visibility 0s}
+/* la bulle qui parle, au-dessus du carton */
+.ct-bulle{position:fixed;z-index:2147483000;right:16px;bottom:104px;max-width:min(248px,calc(100vw - 32px));padding:11px 14px;border-radius:var(--r-card);background:#fff;color:var(--ink);font-size:.9375rem;font-weight:600;line-height:1.35;letter-spacing:-.005em;text-wrap:pretty;box-shadow:var(--shadow-float),0 14px 30px -14px rgba(15,27,19,.4);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .25s var(--ease),transform .35s var(--ease),visibility 0s .35s}
+.ct-bulle::after{content:"";position:absolute;right:28px;bottom:-5px;width:10px;height:10px;background:#fff;transform:rotate(45deg);border-radius:0 0 2px 0}
+.ct-bulle.is-vue{opacity:1;visibility:visible;transform:none;transition:opacity .25s var(--ease),transform .35s var(--ease),visibility 0s}
 @media (max-width:759px){
-  .cc-bulle{right:12px;bottom:calc(136px + env(safe-area-inset-bottom));font-size:.875rem}
-  .cc-bulle::after{right:10px}
+  .ct-bulle{right:12px;bottom:calc(154px + env(safe-area-inset-bottom));font-size:.875rem}
+  .ct-bulle::after{right:24px}
 }
 @media (prefers-reduced-motion:no-preference){
-  #uio-btn.is-roule .cc__traits{opacity:1}
-  #uio-btn.is-roule .cc__traits path{animation:ccTrait .34s ease-in-out infinite alternate}
-  #uio-btn.is-roule .cc__traits path:nth-child(2){animation-delay:-.12s}
-  #uio-btn.is-roule .cc__traits path:nth-child(3){animation-delay:-.23s}
-  #uio-btn.is-roule .cc__roue{animation:ccTourne .42s linear infinite}
-  #uio-btn.is-recule .cc__roue{animation:ccTourne .5s linear infinite reverse}
-  #uio-btn.is-roule .cc__corps,#uio-btn.is-recule .cc__corps{animation:ccBond .18s ease-in-out infinite alternate}
-  #uio-btn.is-frein .cc__corps{animation:ccFrein .5s cubic-bezier(.3,0,.3,1)}
-  #uio-btn.is-parle .cc__points circle{animation:ccPoint .7s ease-in-out infinite}
-  #uio-btn.is-parle .cc__points circle:nth-child(2){animation-delay:.12s}
-  #uio-btn.is-parle .cc__points circle:nth-child(3){animation-delay:.24s}
-  @keyframes ccTrait{from{transform:scaleX(.5)}to{transform:scaleX(1)}}
-  @keyframes ccTourne{to{transform:rotate(360deg)}}
-  @keyframes ccBond{to{transform:translateY(-.9px)}}
-  @keyframes ccFrein{0%{transform:none}35%{transform:rotate(3deg)}70%{transform:rotate(-1deg)}100%{transform:none}}
-  @keyframes ccPoint{0%,60%,100%{transform:none}30%{transform:translateY(-1.8px)}}
+  #uio-btn.is-parle .ct-mot circle{animation:ctPoint .7s ease-in-out infinite}
+  #uio-btn.is-parle .ct-mot circle:nth-child(2){animation-delay:.12s}
+  #uio-btn.is-parle .ct-mot circle:nth-child(3){animation-delay:.24s}
+  @keyframes ctPoint{0%,60%,100%{transform:none}30%{transform:translateY(-1.8px)}}
 }
 @media (prefers-reduced-motion:no-preference) and (hover:hover){
-  #uio-btn:hover .cc__points circle{animation:ccPoint .7s ease-in-out infinite}
-  #uio-btn:hover .cc__points circle:nth-child(2){animation-delay:.12s}
-  #uio-btn:hover .cc__points circle:nth-child(3){animation-delay:.24s}
+  #uio-btn:hover .ct-mot circle{animation:ctPoint .7s ease-in-out infinite}
+  #uio-btn:hover .ct-mot circle:nth-child(2){animation-delay:.12s}
+  #uio-btn:hover .ct-mot circle:nth-child(3){animation-delay:.24s}
 }
-@media (prefers-reduced-motion:reduce){.cc-bulle,.cc-bulle.is-vue{transform:none}}
-@media print{#uio-btn,#uio-box,.cc-bulle{display:none!important}}
+@media (prefers-reduced-motion:reduce){.ct-bulle,.ct-bulle.is-vue,.ct-mot{transform:none!important;transition:opacity .2s}}
+@media print{#uio-btn,#uio-box,.ct-bulle{display:none!important}}
 
 /* ============ Langue : la page reste cachée le temps de passer à l’anglais (pas d’éclair de français) ============ */
 .en-attente body{visibility:hidden}
