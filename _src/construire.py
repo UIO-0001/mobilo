@@ -111,7 +111,9 @@ def verifier(nom, html, apercu):
     if apercu:
         for interdit in ('formspree', 'onrender.com', 'googletagmanager', 'G-BMEDW6XCYP'):
             assert interdit not in html, '%s : un aperçu ne doit pas contenir « %s »' % (nom, interdit)
+        assert 'assets/clavardage-apercu.js' in html, nom + ' : copie muette du clavardage absente de l’aperçu'
     else:
+        assert 'clavardage-apercu' not in html, nom + ' : la copie muette du clavardage est pour l’aperçu seulement'
         assert html.count('data-envoi="%s"' % FORMSPREE) == 1, nom + ' : adresse du formulaire absente'
         assert 'data-copie="https://uio-backend.onrender.com/demandes/formulaire"' in html, nom + ' : copie espace client absente'
         assert "gtag('config', 'G-BMEDW6XCYP')" in html, nom + ' : Google Analytics absent'
@@ -177,6 +179,8 @@ def main():
             shutil.copytree(os.path.join(RACINE, dossier), cible)
         for fichier in ('favicon.ico', 'favicon-192.png'):
             shutil.copy(os.path.join(RACINE, fichier), os.path.join(sortie, fichier))
+        # la copie muette du clavardage (le vrai, chatbot.js, n'est pas dans l'aperçu)
+        shutil.copy(os.path.join(SRC, 'apercu', 'clavardage-apercu.js'), os.path.join(sortie, 'assets', 'clavardage-apercu.js'))
         police_dans_la_feuille(os.path.join(sortie, 'assets'))
         if onglets:
             cadre = lire(SRC, 'apercu', 'cadre.html')

@@ -8,7 +8,7 @@ Les quatre pages à la racine du dépôt (`index.html`, `demenagements.html`, `d
 
 Python 3 suffit, rien à installer. Le script vérifie chaque page (un seul titre `h1`, aucun lien vers une section qui n'existe pas, aucun `id` en double, le formulaire envoie au bon endroit) et s'arrête avec un message clair s'il trouve un problème.
 
-Pour une copie de démonstration qui n'envoie rien (aucune demande, aucune statistique, pas de clavardage) :
+Pour une copie de démonstration qui n'envoie rien (aucune demande, aucune statistique ; le clavardage y est une copie muette, `_src/apercu/clavardage-apercu.js`, pour voir le petit camion sans rien envoyer) :
 
     python3 _src/construire.py --apercu /tmp/apercu-mobilo
 
@@ -30,6 +30,7 @@ Les pages vont alors dans `site/` et le cadre à onglets (`_src/apercu/cadre.htm
 | les photos | `img/` |
 | la remorque en 3D | `_src/remorque3d/` (voir plus bas) |
 | le cadre à onglets de l'aperçu | `_src/apercu/cadre.html` |
+| le petit camion du clavardage (dessin, bulles, arrivée) | `assets/mobilo.js`, section « Le petit camion du clavardage », et `assets/mobilo.css`, section « Le clavardage de l’agence » |
 
 Dans un gabarit : `{{> nom cle="valeur"}}` inclut `_src/gabarits/nom.html`, `{{cle}}` écrit une valeur, `{{#si cle}}…{{/si cle}}` et `{{#sauf cle}}…{{/sauf cle}}` gardent ou retirent un bloc.
 

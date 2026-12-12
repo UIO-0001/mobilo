@@ -40,7 +40,9 @@
   <a class="btn btn--ghost" href="tel:4388738605"><svg class="ico"><use href="#i-phone"/></svg><span data-en="Call">Appeler</span></a>
   <a class="btn btn--primary" href="#contact" data-en="Free quote">Devis gratuit</a>
 </div>
-{{#sauf apercu}}
+{{#si apercu}}<!-- Aperçu : une copie muette du clavardage, pour voir le petit camion (rien ne part) -->
+<script src="assets/clavardage-apercu.js" defer></script>
+{{/si apercu}}{{#sauf apercu}}
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BMEDW6XCYP"></script>
 <script>
