@@ -1,0 +1,136 @@
+<!doctype html>
+<!-- Cadre à onglets de l'aperçu : il montre les 4 pages de la copie de démonstration (dossier site/) dans un seul lien.
+     Écrit par « python3 _src/construire.py --apercu DOSSIER --onglets ». Il ne fait pas partie du site en ligne. -->
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobilo : nouveau site (aperçu complet)</title>
+<meta name="claude:search" content="Aperçu du nouveau site du déménageur Mobilo : les quatre pages (accueil, déménagements, désencombrement, petites livraisons) dans des onglets, en français et en anglais, avec une vue ordinateur et une vue téléphone. Fond vert nuit, photos de l’équipe, estimateur de prix avec une remorque à remplir. C’est une maquette de site web, une démo : le formulaire de devis n’envoie rien.">
+<meta name="robots" content="noindex">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;overflow:hidden;background:#E4E9E3;color:#0F1B13;font:500 .8125rem/1.2 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #2C6035;outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.barre{flex:none;display:flex;align-items:stretch;gap:20px;min-height:46px;padding:0 14px;background:#F7F9F6;border-bottom:1px solid #CFD8D1}
+.barre__nom{display:flex;align-items:center;gap:7px;margin:0;white-space:nowrap;color:#4B5A50}
+.barre__nom strong{font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#2C6035}
+
+.onglets{display:flex;align-items:stretch;gap:2px;min-width:0}
+.onglets button{position:relative;display:inline-flex;align-items:center;padding:0 12px;border:0;background:none;color:#4B5A50;white-space:nowrap;cursor:pointer}
+.onglets button:hover{color:#0F1B13}
+.onglets button[aria-current]{color:#0F1B13;font-weight:600}
+.onglets button[aria-current]::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:#2C6035}
+
+.choix{display:none;align-items:center;flex:1;min-width:0}
+.choix select{width:100%;height:34px;padding:0 10px;border:1px solid #BCC8BF;border-radius:8px;background:#fff;font-size:1rem}
+
+.vue{display:flex;align-items:center;gap:2px;margin-left:auto}
+.vue button{height:30px;padding:0 11px;border:1px solid transparent;border-radius:8px;background:none;color:#4B5A50;cursor:pointer}
+.vue button:hover{color:#0F1B13}
+.vue button[aria-pressed="true"]{border-color:#BCC8BF;background:#fff;color:#0F1B13;font-weight:600}
+
+.scene{flex:1;min-height:0;display:flex;justify-content:center;align-items:stretch}
+.scene iframe{display:block;flex:1;width:100%;min-width:0;height:100%;border:0;background:#16301F}
+/* Vue téléphone : la page dans un écran de 390 sur 844, centré */
+[data-vue="tel"] .scene{align-items:center;padding:14px}
+[data-vue="tel"] .scene iframe{flex:none;width:390px;height:min(844px,100%);border:1px solid #AEBBB1;border-radius:14px}
+
+@media (max-width:819px){
+  .vue{display:none}
+  [data-vue="tel"] .scene{align-items:stretch;padding:0}
+  [data-vue="tel"] .scene iframe{flex:1;width:100%;height:100%;border:0;border-radius:0}
+}
+@media (max-width:699px){
+  .barre{gap:12px;padding:0 10px}
+  .barre__nom span{display:none}
+  .onglets{display:none}
+  .choix{display:flex}
+}
+</style>
+</head>
+<body data-vue="ordi">
+<header class="barre">
+  <p class="barre__nom"><strong>Mobilo</strong> <span>aperçu du nouveau site</span></p>
+  <nav class="onglets" aria-label="Pages de l’aperçu">
+    <button type="button" data-page="index" aria-current="page">Accueil</button>
+    <button type="button" data-page="demenagements">Déménagements</button>
+    <button type="button" data-page="desencombrement">Désencombrement</button>
+    <button type="button" data-page="petites-livraisons">Petites livraisons</button>
+  </nav>
+  <label class="choix">
+    <span class="sr">Page à voir</span>
+    <select data-choix>
+      <option value="index">Accueil</option>
+      <option value="demenagements">Déménagements</option>
+      <option value="desencombrement">Désencombrement</option>
+      <option value="petites-livraisons">Petites livraisons</option>
+    </select>
+  </label>
+  <div class="vue" role="group" aria-label="Taille de l’écran">
+    <button type="button" data-vue-choix="ordi" aria-pressed="true">Ordinateur</button>
+    <button type="button" data-vue-choix="tel" aria-pressed="false">Téléphone</button>
+  </div>
+</header>
+<main class="scene">
+  <iframe id="cadre" src="site/index.html" title="Page d’accueil du nouveau site de Mobilo"></iframe>
+</main>
+<script>
+/* Les onglets changent la page montrée dans le cadre. Une page ouverte par un lien du site dit son nom au cadre
+   (message « mobiloApercu »), pour que l'onglet suive. L'adresse garde un #nom simple : #accueil, #demenagements… */
+(function () {
+  var cadre = document.getElementById('cadre');
+  var ANCRES = { index: 'accueil', demenagements: 'demenagements', desencombrement: 'desencombrement', 'petites-livraisons': 'petites-livraisons' };
+  var TITRES = { index: 'Page d’accueil', demenagements: 'Page Déménagements', desencombrement: 'Page Désencombrement', 'petites-livraisons': 'Page Petites livraisons' };
+  var courante = 'index';
+  var tous = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
+  var pageDe = function (ancre) { for (var p in ANCRES) if (ANCRES[p] === ancre) return p; return null; };
+
+  var marquer = function (page) {
+    courante = page;
+    tous('[data-page]').forEach(function (b) {
+      if (b.getAttribute('data-page') === page) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
+    var choix = document.querySelector('[data-choix]');
+    if (choix) choix.value = page;
+    cadre.title = TITRES[page] + ' du nouveau site de Mobilo';
+    try { if (location.hash !== '#' + ANCRES[page]) location.hash = ANCRES[page]; } catch (e) {}
+  };
+  var montrer = function (page) {
+    if (!TITRES[page]) return;
+    marquer(page);
+    cadre.src = 'site/' + page + '.html';
+  };
+
+  tous('[data-page]').forEach(function (b) {
+    b.addEventListener('click', function () { montrer(b.getAttribute('data-page')); });
+  });
+  var choix = document.querySelector('[data-choix]');
+  if (choix) choix.addEventListener('change', function () { montrer(choix.value); });
+
+  tous('[data-vue-choix]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var vue = b.getAttribute('data-vue-choix');
+      document.body.setAttribute('data-vue', vue);
+      tous('[data-vue-choix]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    });
+  });
+
+  window.addEventListener('message', function (e) {
+    if (e.source !== cadre.contentWindow || !e.data || typeof e.data.mobiloApercu !== 'string') return;
+    if (TITRES[e.data.mobiloApercu] && e.data.mobiloApercu !== courante) marquer(e.data.mobiloApercu);
+  });
+  window.addEventListener('hashchange', function () {
+    var page = pageDe(location.hash.slice(1));
+    if (page && page !== courante) montrer(page);
+  });
+  var depart = pageDe(location.hash.slice(1));
+  if (depart && depart !== 'index') montrer(depart);
+})();
+</script>
+</body>
+</html>

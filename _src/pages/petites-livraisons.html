@@ -1,0 +1,117 @@
+acc: index.html
+est_prix: 140&nbsp;$
+apercu_desc: Aperçu du nouveau site du déménageur Mobilo, page Petites livraisons : tarifs pour 1, 2 ou 3 articles (140 $, 160 $, 175 $, 25 km inclus), ce qui est inclus, pour quels achats c’est parfait (Marketplace, IKEA), estimateur de prix selon la distance et formulaire de devis en trois étapes. Version de démonstration : le formulaire n’envoie rien.
+---
+{{> tete}}
+
+{{> barre}}
+
+<main id="main">
+
+<!-- ============ Haut de page ============ -->
+<section class="hero on-night" id="hero" aria-labelledby="hero-title" data-dark>
+  <div class="wrap">
+    <div class="hero__head">
+      <nav aria-label="Fil d’Ariane" data-en-aria-label="Breadcrumb">
+        <ol class="fil">
+          <li><a href="index.html" data-en="Home">Accueil</a></li>
+          <li><a href="index.html#services">Services</a></li>
+          <li aria-current="page" data-en="Small deliveries">Petites livraisons</li>
+        </ol>
+      </nav>
+      <h1 class="hero__title" id="hero-title" style="--tw:6.15" data-en-style="--tw:5.8" data-en="<span class='l l1'><span class='w'>Small</span><span class='speed' aria-hidden='true'><span class='mk'><i></i><i></i><i></i><i></i><svg><use href='#i-camion'/></svg></span></span></span> <span class='l l2'><span class='w'>deliveries</span></span>"><span class="l l1"><span class="w">Petites</span><span class="speed" aria-hidden="true"><span class="mk"><i></i><i></i><i></i><i></i><svg><use href="#i-camion"/></svg></span></span></span> <span class="l l2"><span class="w">livraisons</span></span></h1>
+      <div class="hero__row">
+        <p class="hero__sub" data-en="Marketplace, IKEA, bulky purchases: we pick them up and deliver them wherever you want.">Marketplace, IKEA, achats encombrants&nbsp;: on va les chercher et on les livre là où vous voulez.</p>
+        <div class="hero__cta" data-cta-watch>
+          <a class="btn btn--lime" href="#contact" data-en="Free quote">Devis gratuit</a>
+          <a class="btn btn--line" href="tel:4388738605"><svg class="ico"><use href="#i-phone"/></svg><span><span data-en="Call">Appeler</span> <span class="num">(438)&nbsp;873-8605</span></span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="bento bento--page">
+      <figure class="tile tile--photo tile--a" style="--d:0">
+        <div class="px" data-px="18"><img src="img/livraison-pickup.webp" width="1064" height="1400" alt="Une boîte de camionnette chargée de meubles emballés et d’un matelas, prête à livrer." data-en-alt="A pickup bed loaded with wrapped furniture and a mattress, ready for delivery." fetchpriority="high" style="object-position:50% 42%"></div>
+        <figcaption class="cap"><svg class="ico"><use href="#i-pin"/></svg><span><span data-en="Furniture delivery">Livraison de meubles</span><span class="cap__plus">&nbsp;· Gatineau&nbsp;· Ottawa</span></span></figcaption>
+      </figure>
+      <div class="tile tile--tarif" style="--d:1">
+        <p class="t-k" data-en="Small delivery, 25&nbsp;km included">Petite livraison, 25&nbsp;km inclus</p>
+        <p class="t-p num" data-en="<small class='from'>From</small>$140"><small class="from">Dès</small>140&nbsp;$</p>
+        <dl class="prices num">
+          <div><dt data-en="1 item">1 article</dt><dd data-en="$140">140&nbsp;$</dd></div>
+          <div><dt data-en="2 items">2 articles</dt><dd data-en="$160">160&nbsp;$</dd></div>
+          <div><dt data-en="3 items">3 articles</dt><dd data-en="$175">175&nbsp;$</dd></div>
+          <div><dt data-en="Beyond 25&nbsp;km">Au-delà de 25&nbsp;km</dt><dd data-en="$2 per km">2&nbsp;$ par km</dd></div>
+        </dl>
+        <a class="tl tl--w" href="#calculator" data-en="Estimate my delivery">Calculer ma livraison</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Tarifs ============ -->
+<section class="sec blanc" id="tarifs" aria-labelledby="tarifs-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2" id="tarifs-title" data-en="Our prices.">Nos tarifs.</h2>
+      <p class="lead" data-en="Each price includes 25&nbsp;km of delivery. Beyond that, it’s $2 per kilometre.">Chaque prix comprend 25&nbsp;km de livraison. Au-delà, c’est 2&nbsp;$ par kilomètre.</p>
+    </div>
+    <ul class="liste-prix num">
+      <li><b data-en="1 item">1 article</b><span data-en="Perfect for a Marketplace or IKEA purchase.">Idéal pour un achat Marketplace ou IKEA.</span><strong data-en="$140">140&nbsp;$</strong></li>
+      <li><b data-en="2 items">2 articles</b><span data-en="Two items carried in a single trip.">Deux articles transportés en une seule visite.</span><strong data-en="$160">160&nbsp;$</strong></li>
+      <li><b data-en="3 items">3 articles</b><span data-en="Up to three items in a single delivery.">Jusqu’à trois articles en une seule livraison.</span><strong data-en="$175">175&nbsp;$</strong></li>
+    </ul>
+    <ul class="checks tarifs-note">
+      <li><svg class="ico"><use href="#i-check"/></svg><span data-en="25&nbsp;km of delivery included, then $2 per km">25&nbsp;km de livraison inclus, puis 2&nbsp;$ par km</span></li>
+      <li><svg class="ico"><use href="#i-check"/></svg><span data-en="Items protected (blankets, straps)">Protection des articles (couvertures, sangles)</span></li>
+      <li><svg class="ico"><use href="#i-check"/></svg><span data-en="Pickup directly from the seller">Ramassage directement chez le vendeur</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ Ce qui est inclus, parfait pour ============ -->
+<section class="sec brume" id="inclus" aria-labelledby="inclus-title">
+  <div class="wrap duo duo--plus">
+    <div class="duo__intro">
+      <h2 class="h2" id="inclus-title" data-en="What’s included.">Ce qui est inclus.</h2>
+      <p class="lead" data-en="We pick the item up from the seller and bring it into your home.">On va chercher l’article chez le vendeur et on vous le livre à la maison.</p>
+    </div>
+    <ul class="rows inclus duo__liste">
+      <li><svg class="ico"><use href="#i-check"/></svg><strong data-en="25&nbsp;km of delivery included">25&nbsp;km de livraison inclus</strong><span data-en="Covers the greater Gatineau-Ottawa area.">Couvre la grande région de Gatineau-Ottawa.</span></li>
+      <li><svg class="ico"><use href="#i-check"/></svg><strong data-en="Item protection">Protection des articles</strong><span data-en="Blankets and straps to prevent any damage.">Des couvertures et des sangles pour éviter tout dommage.</span></li>
+      <li><svg class="ico"><use href="#i-check"/></svg><strong data-en="Pickup at the seller’s">Ramassage sur place</strong><span data-en="We go pick up the item from the seller for you.">On va chercher l’article chez le vendeur pour vous.</span></li>
+      <li><svg class="ico"><use href="#i-check"/></svg><strong data-en="We can pay the seller">Paiement au vendeur possible</strong><span data-en="We can pay for you on Marketplace, and you pay us back by Interac.">On peut payer pour vous sur Marketplace, et vous nous remboursez par Interac.</span></li>
+      <li><svg class="ico"><use href="#i-check"/></svg><strong data-en="Bilingual service">Service bilingue</strong><span data-en="In French or in English, whichever you prefer.">En français ou en anglais, selon votre préférence.</span></li>
+    </ul>
+    <div class="parfait duo__plus">
+      <h3 id="pour-title" data-en="Perfect for">Parfait pour</h3>
+      <ul class="pour" aria-labelledby="pour-title">
+        <li>Facebook Marketplace</li>
+        <li data-en="IKEA and stores">IKEA et magasins</li>
+        <li data-en="Bulky furniture">Meubles encombrants</li>
+        <li data-en="Sports equipment">Équipement sportif</li>
+        <li data-en="Heavy electronics">Électronique lourd</li>
+        <li data-en="Urgent delivery">Livraison urgente</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+{{> trajet de="Chez le vendeur" de_en="At the seller’s" a="Chez vous" a_en="Your place"}}
+
+<!-- ============ Estimateur ============ -->
+<section class="sec blanc" id="calculator" aria-labelledby="prix-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2" id="prix-title" data-en="Calculate your delivery.">Calculez votre livraison.</h2>
+      <p class="lead" data-en="Choose the number of items and the distance: the price shows right away.">Choisissez le nombre d’articles et la distance&nbsp;: le prix s’affiche tout de suite.</p>
+    </div>
+    {{> estimateur type_fixe="liv"}}
+  </div>
+</section>
+
+{{> devis service_defaut="liv"}}
+
+</main>
+
+{{> pied fin_titre="Un achat à livrer&#8239;?" fin_titre_en="Need a delivery?" fin_sub="On s’en occupe. Appelez-nous ou écrivez-nous." fin_sub_en="We’ll take care of it. Call us or write to us."}}

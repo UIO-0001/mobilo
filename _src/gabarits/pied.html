@@ -1,0 +1,61 @@
+<!-- ============ Fin de page ============ -->
+<footer class="end on-night" id="cta" aria-labelledby="end-title" data-dark>
+  <div class="wrap">
+    <div class="end__grid">
+      <div>
+        <h2 class="end__title" id="end-title" data-en="{{fin_titre_en}}">{{fin_titre}}</h2>
+        <p class="end__sub" data-en="{{fin_sub_en}}">{{fin_sub}}</p>
+        <div class="end__actions" data-cta-watch>
+          <a class="btn btn--line" href="tel:4388738605"><svg class="ico"><use href="#i-phone"/></svg><span data-en="Call now">Appeler maintenant</span></a>
+          <a class="btn btn--lime" href="#contact" data-en="Free quote">Devis gratuit</a>
+        </div>
+      </div>
+      <ul class="end__contact">
+        <li><span class="end__k" data-en="Phone">Téléphone</span><a class="end__v num" href="tel:4388738605">(438)&nbsp;873-8605</a></li>
+        <li><span class="end__k" data-en="Email">Courriel</span><a class="end__v" href="mailto:mobilomoving.co@gmail.com">mobilomoving.co@gmail.com</a></li>
+        <li><span class="end__k">Instagram</span><a class="end__v" href="https://instagram.com/mobilo.co" target="_blank" rel="noopener">@mobilo.co</a></li>
+      </ul>
+    </div>
+    <nav class="end__pages" aria-label="Pages du site" data-en-aria-label="Site pages">
+      <ul class="end__nav">
+        <li><a href="{{acc}}#hero" data-en="Home">Accueil</a></li>
+        <li><a href="demenagements.html" data-en="Moving">Déménagements</a></li>
+        <li><a href="desencombrement.html" data-en="Junk removal">Désencombrement</a></li>
+        <li><a href="petites-livraisons.html" data-en="Small deliveries">Petites livraisons</a></li>
+        <li><a href="{{acc}}#zones" data-en="Service areas">Zones desservies</a></li>
+        <li><a href="{{acc}}#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <div class="end__foot">
+      <a class="end__brand" href="{{acc}}#hero" aria-label="Mobilo, {{#si page=index}}retour en haut de la page{{/si page=index}}{{#sauf page=index}}retour à l’accueil{{/sauf page=index}}" data-en-aria-label="Mobilo, {{#si page=index}}back to top{{/si page=index}}{{#sauf page=index}}back to the home page{{/sauf page=index}}">
+        <span class="brand" aria-hidden="true"><img src="img/logo-mobilo.webp" alt="" width="300" height="176" loading="lazy"></span>
+        <small data-en="Moving &amp; Junk Removal">Déménagement &amp; Désencombrement</small>
+      </a>
+      <p class="end__copy">© {{annee}} Mobilo Moving&nbsp;· Gatineau&nbsp;· Ottawa&nbsp;· Outaouais&nbsp;· <span data-en="Website by">Site par</span> <a href="https://agenceuio.ca" target="_blank" rel="noopener">Agence UIO</a></p>
+    </div>
+  </div>
+</footer>
+
+<div class="callbar" data-callbar>
+  <a class="btn btn--ghost" href="tel:4388738605"><svg class="ico"><use href="#i-phone"/></svg><span data-en="Call">Appeler</span></a>
+  <a class="btn btn--primary" href="#contact" data-en="Free quote">Devis gratuit</a>
+</div>
+{{#sauf apercu}}
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BMEDW6XCYP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BMEDW6XCYP');
+  // Clics « Appeler » et « Courriel » : comptés comme événements dans Google Analytics (Agence UIO)
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+    if (!a) return;
+    gtag('event', a.getAttribute('href').indexOf('tel:') === 0 ? 'clic_appel' : 'clic_courriel', { page_location: location.href, transport_type: 'beacon' });
+  }, true);
+</script>
+<script src="https://uio-backend.onrender.com/chatbot.js?client=mobilo" defer></script>
+{{/sauf apercu}}
+</body>
+</html>

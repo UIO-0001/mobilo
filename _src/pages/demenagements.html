@@ -1,0 +1,153 @@
+acc: index.html
+est_prix: 445&nbsp;$ – 795&nbsp;$
+apercu_desc: Aperçu du nouveau site du déménageur Mobilo, page Déménagements : tarif local à 120 $ l’heure et longue distance sur demande, ce qui est inclus, comment réserver, estimateur de prix selon le logement et la distance, photos de l’équipe et formulaire de devis en trois étapes. Version de démonstration : le formulaire n’envoie rien.
+---
+{{> tete}}
+
+{{> barre}}
+
+<main id="main">
+
+<!-- ============ Haut de page ============ -->
+<section class="hero on-night" id="hero" aria-labelledby="hero-title" data-dark>
+  <div class="wrap">
+    <div class="hero__head">
+      <nav aria-label="Fil d’Ariane" data-en-aria-label="Breadcrumb">
+        <ol class="fil">
+          <li><a href="index.html" data-en="Home">Accueil</a></li>
+          <li><a href="index.html#services">Services</a></li>
+          <li aria-current="page" data-en="Moving">Déménagements</li>
+        </ol>
+      </nav>
+      <h1 class="hero__title hero__title--mot" id="hero-title" style="--tw:9.2" data-en-style="--tw:4.1" data-en="<span class='l l1'><span class='w'>Moving</span><span class='speed' aria-hidden='true'><span class='mk'><i></i><i></i><i></i><i></i><svg><use href='#i-camion'/></svg></span></span></span>"><span class="l l1"><span class="w">Déménagements</span><span class="speed" aria-hidden="true"><span class="mk"><i></i><i></i><i></i><i></i><svg><use href="#i-camion"/></svg></span></span></span></h1>
+      <div class="hero__row">
+        <p class="hero__sub" data-en="Residential, commercial or long distance: we handle everything, with care and efficiency.">Résidentiel, commercial ou longue distance&nbsp;: on s’occupe de tout, avec soin et efficacité.</p>
+        <div class="hero__cta" data-cta-watch>
+          <a class="btn btn--lime" href="#contact" data-en="Free quote">Devis gratuit</a>
+          <a class="btn btn--line" href="tel:4388738605"><svg class="ico"><use href="#i-phone"/></svg><span><span data-en="Call">Appeler</span> <span class="num">(438)&nbsp;873-8605</span></span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="bento bento--page">
+      <figure class="tile tile--photo tile--a" style="--d:0">
+        <div class="px" data-px="18"><img src="img/demenagement-maison.webp" width="791" height="1400" alt="L’équipe sort un meuble du garage d’une maison moderne." data-en-alt="The team carries a piece of furniture out of the garage of a modern house." fetchpriority="high" style="object-position:50% 52%"></div>
+        <figcaption class="cap"><svg class="ico"><use href="#i-pin"/></svg><span><span data-en="Residential move">Déménagement résidentiel</span><span class="cap__plus">&nbsp;· Gatineau&nbsp;· Outaouais</span></span></figcaption>
+      </figure>
+      <div class="tile tile--tarif" style="--d:1">
+        <p class="t-k" data-en="Local move">Déménagement local</p>
+        <p class="t-p num" data-en="$120<small>/&nbsp;hour</small>">120&nbsp;$<small>/&nbsp;heure</small></p>
+        <dl class="prices num">
+          <div><dt data-en="Team">Équipe</dt><dd data-en="2&nbsp;movers and the truck">2&nbsp;déménageurs et le camion</dd></div>
+          <div><dt>Minimum</dt><dd data-en="2&nbsp;hours">2&nbsp;heures</dd></div>
+          <div><dt data-en="Furniture protection">Protection des meubles</dt><dd data-en="included">incluse</dd></div>
+          <div><dt data-en="Schedule">Horaire</dt><dd data-en="7&nbsp;days a week">7&nbsp;jours sur&nbsp;7</dd></div>
+          <div><dt data-en="Over 100&nbsp;km">Plus de 100&nbsp;km</dt><dd data-en="on request">sur demande</dd></div>
+        </dl>
+        <a class="tl tl--w" href="#calculator" data-en="Estimate my move">Calculer mon déménagement</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Tarifs ============ -->
+<section class="sec brume" id="tarifs" aria-labelledby="tarifs-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2" id="tarifs-title" data-en="Two rates, depending on the distance.">Deux tarifs, selon la distance.</h2>
+      <p class="lead" data-en="The hourly rate includes both movers and the truck. Beyond 100&nbsp;km, we prepare an all-inclusive price for you.">Le tarif à l’heure comprend les deux déménageurs et le camion. Au-delà de 100&nbsp;km, on vous prépare un prix tout compris.</p>
+    </div>
+    <div class="tarifs">
+      <article class="tarif" aria-labelledby="tarif-local">
+        <div>
+          <h3 class="tarif__t" id="tarif-local">Local</h3>
+          <p class="tarif__d" data-en="A move under 100&nbsp;km">Déménagement de moins de 100&nbsp;km</p>
+        </div>
+        <div>
+          <p class="tarif__p num" data-en="$120<small>/&nbsp;hour</small>">120&nbsp;$<small>/&nbsp;heure</small></p>
+          <p class="tarif__n" data-en="2&nbsp;movers · 2-hour minimum">2&nbsp;employés · Minimum 2&nbsp;heures</p>
+        </div>
+        <ul class="checks">
+          <li><svg class="ico"><use href="#i-check"/></svg><span data-en="2&nbsp;professional movers">2&nbsp;déménageurs professionnels</span></li>
+          <li><svg class="ico"><use href="#i-check"/></svg><span data-en="Truck included">Camion inclus</span></li>
+          <li><svg class="ico"><use href="#i-check"/></svg><span data-en="Furniture protection">Protection des meubles</span></li>
+          <li><svg class="ico"><use href="#i-check"/></svg><span data-en="Available 7&nbsp;days a week">Disponible 7&nbsp;jours sur&nbsp;7</span></li>
+        </ul>
+      </article>
+      <article class="tarif" aria-labelledby="tarif-longue">
+        <div>
+          <h3 class="tarif__t" id="tarif-longue" data-en="Long distance">Longue distance</h3>
+          <p class="tarif__d" data-en="A move over 100&nbsp;km">Déménagement de plus de 100&nbsp;km</p>
+        </div>
+        <div>
+          <p class="tarif__p" data-en="On request">Sur demande</p>
+          <p class="tarif__n"><span data-en="Free personalized estimate.">Estimation personnalisée gratuite.</span> <a class="tl num" href="tel:4388738605" data-en="Call us at (438)&nbsp;873-8605">Appelez-nous au (438)&nbsp;873-8605</a></p>
+        </div>
+        <ul class="checks">
+          <li><svg class="ico"><use href="#i-check"/></svg><span data-en="Free detailed quote">Devis détaillé gratuit</span></li>
+          <li><svg class="ico"><use href="#i-check"/></svg><span data-en="All-inclusive price, no surprises">Prix tout compris, sans surprise</span></li>
+          <li><svg class="ico"><use href="#i-check"/></svg><span data-en="Experienced team">Équipe expérimentée</span></li>
+          <li><svg class="ico"><use href="#i-check"/></svg><span data-en="Gatineau, Ottawa and beyond">Gatineau, Ottawa et plus loin</span></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Ce qui est inclus, comment réserver ============ -->
+<section class="sec blanc" id="inclus" aria-labelledby="inclus-title">
+  <div class="wrap duo duo--plus">
+    <div class="duo__intro">
+      <h2 class="h2" id="inclus-title" data-en="What’s included.">Ce qui est inclus.</h2>
+      <p class="lead" data-en="From the first box to the last piece of furniture put back together.">De la première boîte au dernier meuble remonté.</p>
+    </div>
+    <ul class="rows inclus duo__liste">
+      <li><svg class="ico"><use href="#i-check"/></svg><strong data-en="Secure transport">Transport sécurisé</strong><span data-en="Your furniture is wrapped and protected in our truck.">Vos meubles sont emballés et protégés dans notre camion.</span></li>
+      <li><svg class="ico"><use href="#i-check"/></svg><strong data-en="Loading and unloading">Chargement et déchargement</strong><span data-en="The team handles everything, from start to finish.">L’équipe s’occupe de tout, du départ à l’arrivée.</span></li>
+      <li><svg class="ico"><use href="#i-check"/></svg><strong data-en="Furniture disassembly and reassembly">Démontage et remontage des meubles</strong><span data-en="Beds, wardrobes, tables: we take them apart and put them back together.">Lits, armoires, tables&nbsp;: on démonte et on remonte.</span></li>
+      <li><svg class="ico"><use href="#i-check"/></svg><strong data-en="Bilingual service">Service bilingue</strong><span data-en="In French or in English, whichever you prefer.">En français ou en anglais, selon votre préférence.</span></li>
+      <li><svg class="ico"><use href="#i-check"/></svg><strong data-en="No hidden fees">Aucuns frais cachés</strong><span data-en="The agreed price is the final price.">Le prix convenu est le prix final.</span></li>
+    </ul>
+    <div class="reserver duo__plus">
+      <h3 data-en="How to book">Comment réserver</h3>
+      <p data-en="For a full estimate or to book a date, call us at <a class='tl num' href='tel:4388738605'>(438)&nbsp;873-8605</a> or fill out the form. We reply within 24&nbsp;hours, no commitment.">Pour une estimation complète ou pour réserver une date, appelez-nous au <a class="tl num" href="tel:4388738605">(438)&nbsp;873-8605</a> ou remplissez le formulaire. On vous répond en 24&nbsp;h, sans engagement.</p>
+      <a class="btn btn--primary" href="#contact" data-en="Book a date">Réserver une date</a>
+    </div>
+  </div>
+</section>
+
+{{> trajet de="Ancienne adresse" de_en="Old address" a="Nouvelle adresse" a_en="New address"}}
+
+<!-- ============ Estimateur ============ -->
+<section class="sec brume" id="calculator" aria-labelledby="prix-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2" id="prix-title" data-en="Calculate your move.">Calculez votre déménagement.</h2>
+      <p class="lead" data-en="Choose the size of your home and the distance: the price shows right away.">Choisissez la taille du logement et la distance&nbsp;: le prix s’affiche tout de suite.</p>
+    </div>
+    {{> estimateur type_fixe="dem"}}
+  </div>
+</section>
+
+<!-- ============ En action ============ -->
+<section class="sec blanc" id="galerie" aria-labelledby="gal-title">
+  <div class="wrap">
+    <div class="sec-head sec-head--row">
+      <h2 class="h2" id="gal-title" data-en="In action.">En action.</h2>
+      <a class="go" href="https://instagram.com/mobilo.co" target="_blank" rel="noopener" data-en="@mobilo.co on Instagram">@mobilo.co sur Instagram</a>
+    </div>
+    <ul class="gallery gallery--4">
+      <li><div class="px" data-px="14"><img src="img/equipe-maison.webp" width="787" height="1400" loading="lazy" alt="Deux déménageurs de Mobilo transportent un meuble emballé devant une maison neuve." data-en-alt="Two Mobilo movers carry a wrapped piece of furniture in front of a new house." style="object-position:56% 62%"></div></li>
+      <li><div class="px" data-px="14"><img src="img/equipe-camion.webp" width="791" height="1400" loading="lazy" alt="Un déménageur de Mobilo, pouce levé, dans un camion chargé de boîtes et de matelas." data-en-alt="A Mobilo mover giving a thumbs-up in a truck loaded with boxes and mattresses." style="object-position:50% 70%"></div></li>
+      <li><div class="px" data-px="14"><img src="img/camion-boites.webp" width="1055" height="1400" loading="lazy" alt="Boîtes et meubles emballés, bien empilés dans le camion." data-en-alt="Boxes and wrapped furniture neatly stacked in the truck."></div></li>
+      <li><div class="px" data-px="14"><img src="img/camion-arriere.webp" width="791" height="1400" loading="lazy" alt="Un membre de l’équipe charge un camion de déménagement." data-en-alt="A team member loads a moving truck." style="object-position:60% 50%"></div></li>
+    </ul>
+    <p class="gallery-cap" data-en="Residential move&nbsp;· Gatineau&nbsp;· Outaouais">Déménagement résidentiel&nbsp;· Gatineau&nbsp;· Outaouais</p>
+  </div>
+</section>
+
+{{> devis service_defaut="dem"}}
+
+</main>
+
+{{> pied fin_titre="Prêt à déménager&#8239;?" fin_titre_en="Ready to move?" fin_sub="On s’occupe de tout. Appelez-nous ou remplissez le formulaire." fin_sub_en="We handle everything. Call us or fill out the form."}}

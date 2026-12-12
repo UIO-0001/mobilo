@@ -1,0 +1,58 @@
+<header class="nav{{#sauf page=index}} nav--long{{/sauf page=index}}" data-nav>
+  <div class="wrap nav__in">
+    <a class="brand" href="{{acc}}#hero" aria-label="Mobilo, {{#si page=index}}retour en haut de la page{{/si page=index}}{{#sauf page=index}}retour à l’accueil{{/sauf page=index}}" data-en-aria-label="Mobilo, {{#si page=index}}back to top{{/si page=index}}{{#sauf page=index}}back to the home page{{/sauf page=index}}">
+      <img src="img/logo-mobilo.webp" alt="" width="300" height="176">
+    </a>
+{{#si page=index}}    <ul class="nav__links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#calculator" data-en="Pricing">Prix</a></li>
+      <li><a href="#about" data-en="About">À propos</a></li>
+      <li><a href="#zones" data-en="Areas">Zones</a></li>
+      <li><a href="#reviews" data-en="Reviews">Avis</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+{{/si page=index}}{{#sauf page=index}}    <ul class="nav__links">
+      <li><a href="index.html" data-en="Home">Accueil</a></li>
+      <li><a href="demenagements.html"{{#si page=demenagements}} class="is-current" aria-current="page"{{/si page=demenagements}} data-en="Moving">Déménagements</a></li>
+      <li><a href="desencombrement.html"{{#si page=desencombrement}} class="is-current" aria-current="page"{{/si page=desencombrement}} data-en="Junk removal">Désencombrement</a></li>
+      <li><a href="petites-livraisons.html"{{#si page=petites-livraisons}} class="is-current" aria-current="page"{{/si page=petites-livraisons}} data-en="Small deliveries">Petites livraisons</a></li>
+      <li><a href="#calculator" data-en="Pricing">Prix</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+{{/sauf page=index}}    <div class="nav__right">
+      <button class="lang" type="button" data-lang lang="en" aria-label="English version">EN</button>
+      <a class="nav__tel" href="tel:4388738605" aria-label="Appeler le (438) 873-8605" data-en-aria-label="Call (438) 873-8605"><svg class="ico"><use href="#i-phone"/></svg><span class="num">(438)&nbsp;873-8605</span></a>
+      <a class="btn btn--lime btn--sm nav__cta" href="#contact" data-en="Free quote">Devis gratuit</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">
+        <svg class="ico i-open"><use href="#i-menu"/></svg><svg class="ico i-close"><use href="#i-close"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="menu on-night" id="menu" hidden>
+  <nav aria-label="Menu">
+{{#si page=index}}    <ul>
+      <li><a href="#services"><span>Services</span><svg class="ico"><use href="#i-chev-r"/></svg></a></li>
+      <li><a href="#calculator"><span data-en="Pricing">Prix</span><svg class="ico"><use href="#i-chev-r"/></svg></a></li>
+      <li><a href="#about"><span data-en="About">À propos</span><svg class="ico"><use href="#i-chev-r"/></svg></a></li>
+      <li><a href="#zones"><span data-en="Areas">Zones</span><svg class="ico"><use href="#i-chev-r"/></svg></a></li>
+      <li><a href="#reviews"><span data-en="Reviews">Avis</span><svg class="ico"><use href="#i-chev-r"/></svg></a></li>
+      <li><a href="#faq"><span>FAQ</span><svg class="ico"><use href="#i-chev-r"/></svg></a></li>
+      <li><a href="#contact"><span>Contact</span><svg class="ico"><use href="#i-chev-r"/></svg></a></li>
+    </ul>
+{{/si page=index}}{{#sauf page=index}}    <ul>
+      <li><a href="index.html"><span data-en="Home">Accueil</span><svg class="ico"><use href="#i-chev-r"/></svg></a></li>
+      <li><a href="demenagements.html"{{#si page=demenagements}} aria-current="page"{{/si page=demenagements}}><span data-en="Moving">Déménagements</span><svg class="ico"><use href="#i-chev-r"/></svg></a></li>
+      <li><a href="desencombrement.html"{{#si page=desencombrement}} aria-current="page"{{/si page=desencombrement}}><span data-en="Junk removal">Désencombrement</span><svg class="ico"><use href="#i-chev-r"/></svg></a></li>
+      <li><a href="petites-livraisons.html"{{#si page=petites-livraisons}} aria-current="page"{{/si page=petites-livraisons}}><span data-en="Small deliveries">Petites livraisons</span><svg class="ico"><use href="#i-chev-r"/></svg></a></li>
+      <li><a href="#calculator"><span data-en="Pricing">Prix</span><svg class="ico"><use href="#i-chev-r"/></svg></a></li>
+      <li><a href="#contact"><span>Contact</span><svg class="ico"><use href="#i-chev-r"/></svg></a></li>
+    </ul>
+{{/sauf page=index}}  </nav>
+  <div class="menu__cta">
+    <a class="btn btn--line" href="tel:4388738605"><svg class="ico"><use href="#i-phone"/></svg><span data-en="Call">Appeler</span></a>
+    <a class="btn btn--lime" href="#contact" data-en="Free quote">Devis gratuit</a>
+  </div>
+</div>

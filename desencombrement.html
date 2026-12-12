@@ -1,12 +1,16 @@
-<!DOCTYPE html>
-<html lang="fr">
+<!doctype html>
+<!-- Page générée par _src/construire.py à partir de _src/pages/desencombrement.html. Ne pas la modifier ici : changer la source, puis relancer le script (voir _src/LISEZMOI.md). -->
+<html lang="fr-CA" prefix="og: https://ogp.me/ns#">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Désencombrement Gatineau Ottawa | Mobilo — Enlèvement de débris</title>
-<meta name="description" content="Mobilo — service de désencombrement résidentiel et commercial à Gatineau et Ottawa. Enlèvement de meubles, électroménagers et débris de rénovation. Bilingue, 7j/7. ☎ (438) 873-8605">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-en="Junk Removal Gatineau Ottawa | Mobilo — Debris Removal">Désencombrement Gatineau Ottawa | Mobilo — Enlèvement de débris</title>
+<meta name="description" data-en-content="Mobilo — residential and commercial junk removal in Gatineau and Ottawa. Furniture, appliance and renovation debris removal. Bilingual, 7 days a week. ☎ (438) 873-8605" content="Mobilo — service de désencombrement résidentiel et commercial à Gatineau et Ottawa. Enlèvement de meubles, électroménagers et débris de rénovation. Bilingue, 7j/7. ☎ (438) 873-8605">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://themobilo.com/desencombrement.html">
+<link rel="alternate" hreflang="fr-CA" href="https://themobilo.com/desencombrement.html">
+<link rel="alternate" hreflang="en-CA" href="https://themobilo.com/desencombrement.html?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://themobilo.com/desencombrement.html">
 
 <!-- ═══ OPEN GRAPH ═══ -->
 <meta property="og:type" content="website">
@@ -16,170 +20,648 @@
 <meta property="og:description" content="Désencombrement résidentiel et commercial, enlèvement de meubles et débris à Gatineau et Ottawa. Bilingue, 7j/7. ☎ (438) 873-8605">
 <meta property="og:image" content="https://themobilo.com/mobilo-og.jpg">
 <meta property="og:locale" content="fr_CA">
+<meta name="theme-color" content="#16301F">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" href="favicon-192.png">
+<link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/mobilo.css?v=1e50ed61">
+<script>
+/* Langue : ?lang=en ou ?lang=fr dans l'adresse, sinon le dernier choix du visiteur, sinon la langue du navigateur. */
+(function (d) {
+  var h = d.documentElement, l = null;
+  h.classList.add('js');
+  try { l = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+  if (l !== 'en' && l !== 'fr') { l = null; try { l = localStorage.getItem('mobilo-langue'); } catch (e) {} }
+  if (l !== 'en' && l !== 'fr') l = (navigator.language || 'fr').toLowerCase().indexOf('en') === 0 ? 'en' : 'fr';
+  h.setAttribute('data-langue', l);
+  if (l === 'en') { h.classList.add('en-attente'); setTimeout(function () { h.classList.remove('en-attente'); }, 1500); }
+})(document);
+</script>
+<script src="assets/mobilo.js?v=abdfa4cd" defer></script>
+</head>
+<body>
 
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --g1:#1E4D26;--g2:#3A7D44;--g3:#5BA368;--g4:#A8D5B5;--g5:#EAF5ED;
-  --white:#fff;--ink:#0C1A0F;--ink2:#2C3F30;--ink3:#5A7060;
-  --line:rgba(42,96,50,0.12);--linem:rgba(42,96,50,0.25);
-}
-html{scroll-behavior:smooth;overflow-x:hidden}
-body{font-family:'DM Sans',sans-serif;background:#EDF5EF;color:var(--ink);overflow-x:hidden}
-body::before{
-  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
-  background:
-    radial-gradient(ellipse 80% 60% at 10% 10%, rgba(58,125,68,0.12) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 50% at 90% 50%, rgba(91,163,104,0.10) 0%, transparent 55%),
-    radial-gradient(ellipse 70% 40% at 50% 95%, rgba(30,77,38,0.08) 0%, transparent 50%);
-}
-body::after{
-  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
-  background-image:linear-gradient(rgba(42,96,50,0.055) 1px, transparent 1px),linear-gradient(90deg, rgba(42,96,50,0.055) 1px, transparent 1px);
-  background-size:52px 52px;
-}
-nav{
-  position:sticky;top:0;z-index:500;
-  padding:.6rem 2rem;
-  display:flex;justify-content:space-between;align-items:center;
-  background:rgba(10,20,12,.97);backdrop-filter:blur(16px);
-  box-shadow:0 1px 0 rgba(58,125,68,0.25);
-}
-.nav-links{display:flex;gap:2rem;list-style:none}
-.nav-links a{color:rgba(255,255,255,.6);text-decoration:none;font-size:.73rem;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;transition:color .25s}
-.nav-links a:hover{color:#fff}
-@media(max-width:680px){.nav-links{display:none}}
-.nav-cta{font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.8px;color:#fff;background:var(--g2);text-decoration:none;padding:.5rem 1.1rem;clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);transition:background .25s;white-space:nowrap}
-.nav-cta:hover{background:var(--g3)}
-.lang-btn{font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:1px;color:rgba(255,255,255,.75);background:transparent;border:1px solid rgba(255,255,255,.25);padding:.35rem .7rem;cursor:pointer;transition:all .2s;border-radius:2px}
-.lang-btn:hover{color:#fff;border-color:rgba(255,255,255,.6)}
-.nav-logo{height:46px;width:auto;display:block;object-fit:contain}
-@media(max-width:480px){.nav-logo{height:36px}}
-.nav-right{display:flex;align-items:center;gap:.8rem}
-#scroll-progress{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--g1),var(--g3));z-index:9999;transition:width .1s linear;box-shadow:0 0 8px rgba(58,125,68,0.4)}
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.2 3.5h2.7l1.5 4.1-2 1.4a11.2 11.2 0 0 0 6.6 6.6l1.4-2 4.1 1.5v2.7a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.2 5.7a2 2 0 0 1 2-2.2z"/></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8.5h16M4 15.5h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.75 5.6 6.15.9-4.45 4.33 1.05 6.12L12 16.86l-5.5 2.9 1.05-6.13L3.1 9.3l6.15-.9z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.1v.1h5v-.1c0-.8.4-1.6 1.1-2.1A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-camion" viewBox="175 7 252 155.4"><path fill-rule="evenodd" d="M317.8 161.9C318.8 161.5 319.1 161.1 319.9 158.5C324.4 145.2 338.1 134.9 351.3 134.9C352.6 135 356 135.2 356.6 135.4C361.2 136.6 364.2 138.2 367.1 141.1C371.6 145.6 374 152.9 373.1 159.3C372.8 161 373 161.6 373.9 161.9C374.9 162.3 416.7 162.2 417.7 161.8C421.2 160.4 422.8 158 423.9 151.8C424.1 150.9 424.4 149.6 424.6 148.9C424.7 148.2 425 147.1 425.1 146.4C425.5 144.2 426.1 141.6 426.4 140.6C427.7 135.2 426.7 132.8 422.8 131.8C420.7 131.2 420.6 130.8 421.3 127.5C421.4 126.8 421.7 125.3 421.9 124C422.2 122.8 422.4 121.6 422.5 121.4C422.6 121.1 423.3 118.1 423.9 114.9C424.1 113.8 424.4 112.3 424.6 111.6C424.7 110.8 425 109.5 425.1 108.6C425.3 107.7 425.5 106.4 425.6 105.8C425.8 104.7 425.7 104.1 425.3 102.2C425.2 101.7 425.1 101 425.1 100.5C425.1 98 423.6 93.6 421.5 90.1C421.1 89.4 420.4 88.1 420 87.3C419.7 86.6 419 85.3 418.5 84.6C418.1 83.9 417.4 82.5 416.9 81.6C416.5 80.8 415.8 79.5 415.4 78.9C415.1 78.2 414.4 77.1 414 76.3C413.6 75.5 412.9 74.2 412.4 73.4C412 72.6 411.4 71.5 411.1 71C410.8 70.4 410.3 69.5 410 69C409.7 68.5 409 67.2 408.5 66.3C408 65.3 407.3 64 406.9 63.4C406.6 62.7 406 61.7 405.7 61.1C405.4 60.5 404.8 59.4 404.3 58.7C403.9 57.9 403.2 56.7 402.8 55.9C402.4 55.1 401.8 53.9 401.3 53.2C400.9 52.4 400.2 51.1 399.7 50.2C399.3 49.3 398.6 48.1 398.3 47.6C397.9 47 397.3 45.9 396.9 45.1C396.5 44.3 395.9 43.3 395.7 43C395.5 42.6 394.9 41.6 394.4 40.7C394 39.8 393.4 38.7 393.1 38.2C392.8 37.7 392.2 36.8 391.9 36.1C389.1 31.2 384.6 28 379.6 27.3C378.7 27.2 377.7 27.1 377.3 27C375.3 26.7 319.1 26.9 317.3 27.2C310.7 28.4 308.4 31.4 306.4 41.2C305.9 43.8 305.3 46.6 305.1 47.5C304.9 48.3 304.4 50.5 304.1 52.4C303.7 54.3 303.2 56.5 303 57.4C302.8 58.3 302.3 60.6 301.9 62.6C301.5 64.5 301.1 66.5 301 67C300.9 67.5 300.3 70.1 299.8 72.7C299.3 75.3 298.7 78.3 298.4 79.3C297.8 81.9 296.9 86.3 295.7 92.3C295.1 95.1 294.5 98.1 294.3 98.8C294.2 99.6 293.8 101.1 293.6 102.1C293.4 103.2 293.1 104.8 292.8 105.6C292.6 106.5 292.3 108.1 292.1 109.3C291.1 114.2 290.8 115.5 290.4 117.6C290.1 118.8 289.7 120.7 289.5 121.7C289.3 122.7 288.9 124.3 288.7 125.1C288.5 126 288.2 127.6 288 128.6C287.3 132.4 286.9 134.5 286.4 136.6C285.7 139.5 285.2 142.1 284.9 143.8C284.8 144.5 284.5 145.5 284.4 146.1C284.1 147.1 283.7 149.3 283.1 152.4C282 157.6 284.3 161.3 288.9 162C289.9 162.2 317.4 162.1 317.8 161.9ZM321.6 94.4C319.5 93.9 317.9 91.2 318.4 88.9C318.7 87.1 319.2 84.9 319.5 83.5C319.8 82 320.3 80 321.1 75.5C321.3 74.5 321.6 73.2 321.7 72.7C321.9 72.1 322.2 70.7 322.4 69.5C323.2 65.7 323.8 62.8 323.9 62.2C324 61.8 324.2 60.7 324.4 59.8C324.9 57.9 325.5 54.7 326.1 51.7C327.6 43.6 329.1 40.8 332.6 39.9C333.8 39.5 373.9 39.5 375 39.8C378.2 40.8 381 43.5 383.2 47.8C383.7 48.8 384.5 50.2 384.8 50.8C385.2 51.4 385.9 52.7 386.4 53.6C386.8 54.5 387.5 55.8 387.9 56.4C388.2 57 389 58.3 389.5 59.2C390 60.2 390.7 61.6 391.1 62.3C391.5 62.9 392.1 64 392.4 64.6C392.8 65.3 393.4 66.4 393.8 67.2C394.3 67.9 394.9 69.1 395.3 69.9C395.7 70.7 396.4 71.9 396.8 72.7C397.3 73.4 397.8 74.4 398.1 75C398.4 75.5 398.9 76.5 399.3 77.1C405.2 86.7 405 92.7 398.9 94.3C397.9 94.5 322.7 94.6 321.6 94.4ZM175 7H301.5L295 35.4H238.5L219 17.1H175ZM175 46.1H293.8L287.4 75H225.4L205.6 56.4H175ZM175 85.9H285.5L279.2 114.8H211.2L191.8 96.1H175ZM175 125H276.9L270.4 154.4H198.2L177.9 135.8H175Z"/></symbol>
+  <symbol id="i-grip" viewBox="0 0 24 24"><path d="M9.5 7.5L5 12l4.5 4.5M14.5 7.5L19 12l-4.5 4.5"/></symbol>
+  <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.8v5M12 16.3v.1"/></symbol>
+</svg>
 
-.srv-hero{min-height:52vh;display:flex;align-items:flex-end;padding:5rem 2rem 3rem;position:relative;z-index:5;background:linear-gradient(135deg, rgba(30,77,38,0.92) 0%, rgba(58,125,68,0.88) 100%);overflow:hidden}
-.srv-hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 40px,rgba(255,255,255,.025) 40px,rgba(255,255,255,.025) 41px)}
-.srv-hero::after{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);background-size:52px 52px}
-.srv-hero-inner{position:relative;z-index:2;max-width:680px}
-.srv-eyebrow{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:.8rem;display:flex;align-items:center;gap:.8rem}
-.srv-eyebrow::before{content:'';width:22px;height:1px;background:rgba(255,255,255,.4)}
-.srv-h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(3.2rem,8vw,7rem);line-height:.88;letter-spacing:-1px;color:#fff;margin-bottom:1rem}
-.srv-h1 em{font-style:normal;color:var(--g4)}
-.srv-sub{font-size:.92rem;color:rgba(255,255,255,.65);font-weight:300;line-height:1.75;max-width:480px;margin-bottom:1.8rem}
-.btn-white{display:inline-flex;align-items:center;gap:.6rem;font-family:'DM Mono',monospace;font-size:.72rem;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;color:var(--g1);background:#fff;padding:.8rem 1.6rem;clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);transition:background .25s,transform .2s;border:none;cursor:pointer}
-.btn-white:hover{background:var(--g5);transform:translateX(3px)}
-.btn-outline-white{display:inline-flex;align-items:center;gap:.6rem;font-family:'DM Mono',monospace;font-size:.72rem;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;color:#fff;background:transparent;padding:.8rem 1.6rem;clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);outline:2px solid rgba(255,255,255,.5);outline-offset:-2px;transition:background .25s;border:none;cursor:pointer}
-.btn-outline-white:hover{background:rgba(255,255,255,.1)}
-.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+<a class="skip" href="#main" data-en="Skip to content">Aller au contenu</a>
 
-.page-content{position:relative;z-index:5;padding:4rem 2rem;max-width:860px;margin:0 auto}
-.section-label{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:3px;text-transform:uppercase;color:var(--g2);margin-bottom:2rem;display:flex;align-items:center;gap:.8rem}
-.section-label::before{content:'';width:22px;height:1px;background:var(--g2)}
+<header class="nav nav--long" data-nav>
+  <div class="wrap nav__in">
+    <a class="brand" href="index.html#hero" aria-label="Mobilo, retour à l’accueil" data-en-aria-label="Mobilo, back to the home page">
+      <img src="img/logo-mobilo.webp" alt="" width="300" height="176">
+    </a>
+    <ul class="nav__links">
+      <li><a href="index.html" data-en="Home">Accueil</a></li>
+      <li><a href="demenagements.html" data-en="Moving">Déménagements</a></li>
+      <li><a href="desencombrement.html" class="is-current" aria-current="page" data-en="Junk removal">Désencombrement</a></li>
+      <li><a href="petites-livraisons.html" data-en="Small deliveries">Petites livraisons</a></li>
+      <li><a href="#calculator" data-en="Pricing">Prix</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav__right">
+      <button class="lang" type="button" data-lang lang="en" aria-label="English version">EN</button>
+      <a class="nav__tel" href="tel:4388738605" aria-label="Appeler le (438) 873-8605" data-en-aria-label="Call (438) 873-8605"><svg class="ico"><use href="#i-phone"/></svg><span class="num">(438)&nbsp;873-8605</span></a>
+      <a class="btn btn--lime btn--sm nav__cta" href="#contact" data-en="Free quote">Devis gratuit</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">
+        <svg class="ico i-open"><use href="#i-menu"/></svg><svg class="ico i-close"><use href="#i-close"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
 
-/* ALERT TIP */
-.tip-box{background:rgba(168,213,181,0.25);border:1px solid var(--g3);border-left:4px solid var(--g2);padding:1.5rem 1.8rem;margin-bottom:3rem}
-.tip-box h3{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:.5px;color:var(--g1);margin-bottom:.6rem}
-.tip-box p{font-size:.82rem;color:var(--ink2);line-height:1.8;font-weight:300}
-.tip-box strong{color:var(--g1);font-weight:500}
+<div class="menu on-night" id="menu" hidden>
+  <nav aria-label="Menu">
+    <ul>
+      <li><a href="index.html"><span data-en="Home">Accueil</span><svg class="ico"><use href="#i-chev-r"/></svg></a></li>
+      <li><a href="demenagements.html"><span data-en="Moving">Déménagements</span><svg class="ico"><use href="#i-chev-r"/></svg></a></li>
+      <li><a href="desencombrement.html" aria-current="page"><span data-en="Junk removal">Désencombrement</span><svg class="ico"><use href="#i-chev-r"/></svg></a></li>
+      <li><a href="petites-livraisons.html"><span data-en="Small deliveries">Petites livraisons</span><svg class="ico"><use href="#i-chev-r"/></svg></a></li>
+      <li><a href="#calculator"><span data-en="Pricing">Prix</span><svg class="ico"><use href="#i-chev-r"/></svg></a></li>
+      <li><a href="#contact"><span>Contact</span><svg class="ico"><use href="#i-chev-r"/></svg></a></li>
+    </ul>
+  </nav>
+  <div class="menu__cta">
+    <a class="btn btn--line" href="tel:4388738605"><svg class="ico"><use href="#i-phone"/></svg><span data-en="Call">Appeler</span></a>
+    <a class="btn btn--lime" href="#contact" data-en="Free quote">Devis gratuit</a>
+  </div>
+</div>
 
-/* PRICING CARDS */
-.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:3rem}
-@media(max-width:700px){.pricing-grid{grid-template-columns:1fr}}
-.price-card{background:var(--white);border:1px solid var(--linem);padding:1.8rem 1.5rem;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
-.price-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(30,77,38,0.12)}
-.price-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--g2)}
-.price-tag-label{font-family:'DM Mono',monospace;font-size:.5rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--ink3);margin-bottom:.4rem}
-.price-tag-name{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.5px;color:var(--ink);line-height:1;margin-bottom:.3rem}
-.price-tag-sub{font-size:.68rem;color:var(--ink3);font-weight:300;margin-bottom:1.2rem;line-height:1.5}
-.price-amount{font-family:'Bebas Neue',sans-serif;font-size:2.3rem;color:var(--g2);line-height:1;letter-spacing:-1px;margin-bottom:.2rem}
-.price-amount span{font-size:.85rem;letter-spacing:0;color:var(--ink3)}
-.price-note{font-size:.62rem;color:var(--ink3);font-weight:300;margin-bottom:1.2rem;line-height:1.6;border-top:1px solid var(--line);padding-top:.8rem}
-.price-features{display:flex;flex-direction:column;gap:.35rem}
-.pf{display:flex;align-items:center;gap:.6rem;font-size:.73rem;color:var(--ink2)}
-.pf-icon{color:var(--g2);font-size:.75rem;flex-shrink:0}
+<main id="main">
 
-/* CHECKLIST */
-.checklist{display:flex;flex-direction:column;gap:.5rem;margin-bottom:3rem}
-.cl-item{display:flex;align-items:flex-start;gap:.9rem;padding:.8rem 1rem;background:var(--white);border:1px solid var(--linem);transition:background .25s}
-.cl-item:hover{background:var(--g5)}
-.cl-icon{color:var(--g2);flex-shrink:0;margin-top:.05rem}
-.cl-text{font-size:.82rem;color:var(--ink2);line-height:1.6}
-.cl-text strong{font-weight:500;color:var(--ink)}
+<!-- ============ Haut de page ============ -->
+<section class="hero on-night" id="hero" aria-labelledby="hero-title" data-dark>
+  <div class="wrap">
+    <div class="hero__head">
+      <nav aria-label="Fil d’Ariane" data-en-aria-label="Breadcrumb">
+        <ol class="fil">
+          <li><a href="index.html" data-en="Home">Accueil</a></li>
+          <li><a href="index.html#services">Services</a></li>
+          <li aria-current="page" data-en="Junk removal">Désencombrement</li>
+        </ol>
+      </nav>
+      <h1 class="hero__title hero__title--mot" id="hero-title" style="--tw:10.7" data-en-style="--tw:7.9" data-en="<span class='l l1'><span class='w'>Junk removal</span><span class='speed' aria-hidden='true'><span class='mk'><i></i><i></i><i></i><i></i><svg><use href='#i-camion'/></svg></span></span></span>"><span class="l l1"><span class="w">Désencombrement</span><span class="speed" aria-hidden="true"><span class="mk"><i></i><i></i><i></i><i></i><svg><use href="#i-camion"/></svg></span></span></span></h1>
+      <div class="hero__row">
+        <p class="hero__sub" data-en="Furniture, appliances, renovation debris: we come and pick it up, and we take care of the rest.">Meubles, électros, débris de rénovation&nbsp;: on vient ramasser et on s’occupe du reste.</p>
+        <div class="hero__cta" data-cta-watch>
+          <a class="btn btn--lime" href="#contact" data-en="Free quote">Devis gratuit</a>
+          <a class="btn btn--line" href="tel:4388738605"><svg class="ico"><use href="#i-phone"/></svg><span><span data-en="Call">Appeler</span> <span class="num">(438)&nbsp;873-8605</span></span></a>
+        </div>
+      </div>
+    </div>
 
-.cta-band{background:var(--g1);padding:3.5rem 2rem;text-align:center;position:relative;overflow:hidden;margin-top:2rem}
-.cta-band::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 40px,rgba(255,255,255,.018) 40px,rgba(255,255,255,.018) 41px)}
-.cta-band h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.2rem,6vw,4.5rem);color:#fff;letter-spacing:-1px;line-height:.92;margin-bottom:.8rem;position:relative;z-index:1}
-.cta-band p{font-size:.85rem;color:rgba(255,255,255,.55);font-weight:300;margin-bottom:1.5rem;position:relative;z-index:1}
-.cta-band-btns{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;position:relative;z-index:1}
+    <div class="bento bento--page">
+      <figure class="tile tile--photo tile--a tile--ba" style="--d:0">
+        <div class="ba" data-ba style="--ba:50">
+          <img src="img/debarras-garage-vide.webp" width="1057" height="1400" draggable="false" fetchpriority="high" alt="Après : le garage vidé, plancher dégagé et tablettes vides." data-en-alt="After: the garage emptied, floor cleared and shelves empty.">
+          <div class="ba__top"><img src="img/debarras-avant.webp" width="1055" height="1400" draggable="false" alt="Avant : le garage encombré de meubles, d’équipement et de boîtes." data-en-alt="Before: the garage cluttered with furniture, equipment and boxes."></div>
+          <span class="ba__tag ba__tag--l" aria-hidden="true" data-en="Before">Avant</span>
+          <span class="ba__tag ba__tag--r" aria-hidden="true" data-en="After">Après</span>
+          <span class="ba__line" aria-hidden="true"><span class="ba__knob"><svg class="ico"><use href="#i-grip"/></svg></span></span>
+          <input class="ba__range" type="range" min="0" max="100" step="1" value="50" aria-label="Comparer avant et après : glissez vers la gauche pour voir l’après" data-en-aria-label="Compare before and after: slide left to see the after">
+        </div>
+      </figure>
+      <div class="tile tile--tarif" style="--d:1">
+        <p class="t-k" data-en="Price based on the volume in the trailer">Prix selon le volume dans la remorque</p>
+        <p class="t-p num" data-en="<small class='from'>From</small>$100"><small class="from">Dès</small>100&nbsp;$</p>
+        <dl class="prices num">
+          <div><dt data-en="1 item">1 meuble</dt><dd data-en="$100">100&nbsp;$</dd></div>
+          <div><dt data-en="¼ trailer">¼ de remorque</dt><dd data-en="$250">250&nbsp;$</dd></div>
+          <div><dt data-en="½ trailer">½ remorque</dt><dd data-en="$450">450&nbsp;$</dd></div>
+          <div><dt data-en="¾ trailer">¾ de remorque</dt><dd data-en="$550">550&nbsp;$</dd></div>
+          <div><dt data-en="Full trailer">Remorque pleine</dt><dd data-en="$640">640&nbsp;$</dd></div>
+        </dl>
+        <a class="tl tl--w" href="#calculator" data-en="Fill the trailer">Remplir la remorque</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-footer{padding:1.4rem 2rem;border-top:1px solid var(--line);background:var(--white);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;position:relative;z-index:10}
-.foot-credit{font-family:'DM Mono',monospace;font-size:.55rem;letter-spacing:1.5px;color:var(--ink3)}
-.foot-credit a{color:var(--g2);text-decoration:none}
+<!-- ============ Ce qu’on peut enlever, astuce écocentre ============ -->
+<section class="sec blanc" id="inclus" aria-labelledby="inclus-title">
+  <div class="wrap duo duo--plus">
+    <div class="duo__intro">
+      <h2 class="h2" id="inclus-title" data-en="What we can take away.">Ce qu’on peut enlever.</h2>
+      <p class="lead" data-en="We pick up, load and leave the place clear.">On ramasse, on charge et on vous laisse la place nette.</p>
+    </div>
+    <ul class="rows inclus duo__liste">
+      <li><svg class="ico"><use href="#i-check"/></svg><strong data-en="Furniture">Meubles</strong><span data-en="Sofas, beds, wardrobes, tables, chairs.">Sofas, lits, armoires, tables, chaises.</span></li>
+      <li><svg class="ico"><use href="#i-check"/></svg><strong data-en="Appliances">Électroménagers</strong><span data-en="Fridges, washers, dryers, microwaves.">Frigos, laveuses, sécheuses, micro-ondes.</span></li>
+      <li><svg class="ico"><use href="#i-check"/></svg><strong data-en="Renovation debris">Débris de rénovation</strong><span data-en="Wood, drywall, ceramic, metal.">Bois, gypse, céramique, métal.</span></li>
+      <li><svg class="ico"><use href="#i-check"/></svg><strong data-en="Marketplace items">Articles Marketplace</strong><span data-en="We can also pick up your Facebook Marketplace purchases.">On peut aussi ramasser vos achats Facebook Marketplace.</span></li>
+      <li><svg class="ico"><use href="#i-check"/></svg><strong data-en="Old equipment">Vieil équipement</strong><span data-en="Electronics, sports gear and other bulky items.">Électronique, équipement sportif et autres objets encombrants.</span></li>
+    </ul>
+    <aside class="astuce duo__plus" aria-labelledby="astuce-title">
+      <svg class="ico"><use href="#i-bulb"/></svg>
+      <h3 id="astuce-title" data-en="A tip for Gatineau residents">Une astuce pour les résidents de Gatineau</h3>
+      <p data-en="You can avoid the high ecocentre fees: if we go there with you and you show your driver’s licence with a Gatineau address, you get 3&nbsp;free drop-offs per year. A good way to save while getting rid of your clutter.">Vous pouvez éviter les frais élevés de l’écocentre&nbsp;: si on vous y accompagne et que vous présentez votre permis de conduire avec une adresse à Gatineau, vous avez droit à 3&nbsp;dépôts gratuits par année. Une bonne façon d’économiser tout en vous débarrassant de vos encombrants.</p>
+      <small data-en="Conditions apply.">Des conditions s’appliquent.</small>
+    </aside>
+  </div>
+</section>
 
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
-.reveal.visible{opacity:1;transform:translateY(0)}
+<div class="trajet" data-trajet aria-hidden="true"><div class="wrap"><div class="trajet__in"><span class="trajet__v trajet__v--de" data-en="Your place">Chez vous</span><span class="trajet__v trajet__v--a" data-en="Ecocentre">Écocentre</span><span class="mk"><i></i><i></i><i></i><i></i><svg><use href="#i-camion"/></svg></span></div></div></div>
 
-/* SPLASH */
-#splash{position:fixed;inset:0;z-index:9999;background:#fff;display:flex;align-items:center;justify-content:center;transition:opacity .4s ease,visibility .4s ease}
-#splash.hidden{opacity:0;visibility:hidden;pointer-events:none}
-.splash-logo{display:flex;flex-direction:column;align-items:center;gap:.6rem;animation:splashPop .5s cubic-bezier(.34,1.56,.64,1) both}
-.splash-logo img{width:72px;height:72px;object-fit:contain}
-.splash-wordmark{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:3px;color:var(--g1)}
-.splash-bar{width:48px;height:2px;background:var(--line);margin-top:.4rem;overflow:hidden;border-radius:2px}
-.splash-bar-inner{height:100%;width:0%;background:linear-gradient(90deg,var(--g1),var(--g3));animation:splashLoad .9s ease forwards .2s}
-@keyframes splashPop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
-@keyframes splashLoad{from{width:0%}to{width:100%}}
+<!-- ============ Estimateur, avec la remorque ============ -->
+<section class="sec brume" id="calculator" aria-labelledby="prix-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2" id="prix-title" data-en="Calculate your junk removal.">Calculez votre désencombrement.</h2>
+      <p class="lead" data-en="The price depends on the volume in the trailer: fill it to see.">Le prix dépend du volume dans la remorque&nbsp;: remplissez-la pour voir.</p>
+    </div>
+    <div class="est on-night" data-est data-type="deb">
+  <form class="est__controls" aria-label="Estimateur de prix" data-en-aria-label="Price estimator" onsubmit="return false">
+    <div class="est__panel" data-panel="deb">
+      <div class="stage">
+        <div class="rig" data-rig style="--f:.5">
+          <svg class="rig__svg" viewBox="0 0 600 256" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D5DBD7"/><stop offset=".5" stop-color="#AFB8B2"/><stop offset="1" stop-color="#838D87"/></linearGradient>
+    <linearGradient id="g-rail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0F3F1"/><stop offset=".55" stop-color="#A4ADA7"/><stop offset="1" stop-color="#6F7973"/></linearGradient>
+    <linearGradient id="g-post" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#CCD3CF"/><stop offset=".5" stop-color="#9EA8A2"/><stop offset="1" stop-color="#717B75"/></linearGradient>
+    <linearGradient id="g-frame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#565F5A"/><stop offset="1" stop-color="#252B28"/></linearGradient>
+    <linearGradient id="g-tire" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#303733"/><stop offset="1" stop-color="#111412"/></linearGradient>
+    <radialGradient id="g-rim" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#EEF2EF"/><stop offset=".55" stop-color="#AAB3AD"/><stop offset="1" stop-color="#69736D"/></radialGradient>
+    <linearGradient id="g-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8172"/><stop offset=".45" stop-color="#D8352B"/><stop offset="1" stop-color="#8A1A12"/></linearGradient>
+    <radialGradient id="g-ground" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".7"/><stop offset=".55" stop-color="#000" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    <linearGradient id="g-kraft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CDAC7B"/><stop offset="1" stop-color="#A07D51"/></linearGradient>
+    <linearGradient id="g-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#96734F"/><stop offset="1" stop-color="#694B34"/></linearGradient>
+    <linearGradient id="g-fab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#62996A"/><stop offset="1" stop-color="#3B6843"/></linearGradient>
+    <linearGradient id="g-bag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4C5750"/><stop offset=".5" stop-color="#2A322D"/><stop offset="1" stop-color="#181D1A"/></linearGradient>
+    <linearGradient id="g-white" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3F5F3"/><stop offset=".6" stop-color="#D9DFDB"/><stop offset="1" stop-color="#B9C1BC"/></linearGradient>
+    <linearGradient id="g-mat" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F5F2EB"/><stop offset="1" stop-color="#D2CCBE"/></linearGradient>
+    <linearGradient id="g-trail" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5BA368"/><stop offset="1" stop-color="#5BA368" stop-opacity="0"/></linearGradient>
+    <linearGradient id="g-floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".045"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <!-- petits traits de vitesse (le logo, à l’envers : la marche touche l’objet) -->
+    <g id="trail"><path d="M0 0H44V1.7H13.2L10.6 4.4H.8Z"/><path d="M2 7.6H40V9.3H15.2L12.6 12H2.8Z"/><path d="M4 15.2H36V16.9H17.2L14.6 19.6H4.8Z"/></g>
+  </defs>
 
-/* ESTIMATEUR */
-.estimator{background:var(--white);border:1px solid var(--linem);padding:2rem;margin-bottom:3rem;position:relative;overflow:hidden}
-.estimator::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--g1),var(--g3))}
-.est-title{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:.5px;color:var(--ink);margin-bottom:.3rem}
-.est-sub{font-size:.72rem;color:var(--ink3);font-weight:300;margin-bottom:1.5rem;line-height:1.6}
-.est-row{display:flex;flex-direction:column;gap:.4rem;margin-bottom:1.2rem}
-.est-label{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:2px;text-transform:uppercase;color:var(--ink3)}
-.est-select{font-family:'DM Sans',sans-serif;font-size:.82rem;color:var(--ink);background:var(--g5);border:1px solid var(--linem);padding:.6rem .9rem;width:100%;outline:none;appearance:none;-webkit-appearance:none;cursor:pointer;transition:border-color .2s}
-.est-select:focus{border-color:var(--g2)}
-.est-result{background:var(--g5);border:1px solid var(--linem);border-left:4px solid var(--g2);padding:1.2rem 1.5rem;margin-top:1rem;display:none}
-.est-result.show{display:block}
-.est-range{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--g2);letter-spacing:-1px;line-height:1}
-.est-breakdown{font-size:.72rem;color:var(--ink3);margin-top:.4rem;line-height:1.7}
-.est-tax-note{font-size:.62rem;color:var(--ink3);font-style:italic;margin-top:.5rem}
+  <!-- sol et ombre portée -->
+  <rect x="-600" y="234" width="1800" height="70" fill="url(#g-floor)"/>
+  <path d="M-600 234.5H1200" stroke="#fff" stroke-opacity=".06"/>
+  <ellipse cx="318" cy="235" rx="262" ry="11" fill="url(#g-ground)"/>
+  <ellipse cx="322" cy="234" rx="32" ry="4.5" fill="url(#g-ground)"/>
+  <ellipse cx="388" cy="234" rx="32" ry="4.5" fill="url(#g-ground)"/>
+  <ellipse cx="99" cy="234" rx="15" ry="3" fill="url(#g-ground)"/>
 
-/* TRUCK ANIMATION */
-.truck-section{background:var(--white);border:1px solid var(--linem);padding:1.8rem;margin-bottom:3rem;overflow:hidden}
-.truck-section-title{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:2px;text-transform:uppercase;color:var(--g2);margin-bottom:1rem;display:flex;align-items:center;gap:.8rem}
-.truck-section-title::before{content:'';width:16px;height:1px;background:var(--g2)}
-.truck-wrap{position:relative;width:100%}
-/* SVG truck canvas */
-#truck-canvas{width:100%;max-width:520px;display:block;margin:0 auto}
-.truck-fill-label{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--ink3);text-align:center;margin-top:.6rem}
-#truck-pct{color:var(--g2);font-weight:500}
+  <!-- jauge alignée sur la caisse -->
+  <g class="gauge">
+    <rect x="156" y="40" width="404" height="4" rx="2" fill="#fff" fill-opacity=".1"/>
+    <rect class="g-fill" x="156" y="40" width="404" height="4" rx="2" fill="#6FD04A"/>
+    <path d="M257 35v14M358 35v14M459 35v14" stroke="#fff" stroke-opacity=".2"/>
+    <path d="M156 36v12M560 36v12" stroke="#fff" stroke-opacity=".14"/>
+    <circle class="g-dot" cx="156" cy="42" r="4.5" fill="#6FD04A" stroke="#132019" stroke-width="2"/>
+  </g>
 
-/* GALERIE PHOTOS */
-.photo-section{position:relative;z-index:5;padding:0 2rem 4rem;max-width:860px;margin:0 auto}
-.photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:.8rem}
-.photo-grid-top{grid-template-columns:1fr 1fr 1fr}
-@media(max-width:600px){.photo-grid,.photo-grid-top{grid-template-columns:1fr 1fr}}
-.photo-item{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border:1px solid var(--linem);transition:transform .3s,box-shadow .3s}
-.photo-item:hover{transform:scale(1.015);box-shadow:0 8px 28px rgba(30,77,38,0.14)}
-.photo-item.tall{aspect-ratio:3/4}
-.photo-caption{font-family:'DM Mono',monospace;font-size:.55rem;letter-spacing:2px;text-transform:uppercase;color:var(--ink3);margin-top:.4rem;text-align:right}
+  <!-- caisse suspendue -->
+  <g class="sprung">
+    <!-- côté opposé, derrière la charge (un peu plus haut : on regarde légèrement d’en haut) -->
+    <rect x="152" y="79" width="414" height="5" rx="2.5" fill="#48514C"/>
+    <rect x="152" y="107" width="414" height="2.5" fill="#39413D"/>
+    <path d="M258.5 82V138M359.5 82V138M460.5 82V138" stroke="#39413D" stroke-width="3"/>
 
-/* -- BOUTON RETOUR -- */
-.back-btn{display:inline-flex;align-items:center;gap:.5rem;font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;color:rgba(255,255,255,.7);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);padding:.5rem 1rem;transition:all .2s;position:relative;z-index:10}
-.back-btn:hover{color:#fff;background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.4)}
-.back-btn-wrap{position:absolute;top:5.5rem;left:2rem;z-index:20}
-@media(max-width:480px){.back-btn-wrap{top:4.8rem;left:1rem}}
-</style>
+    <!-- la charge, de l’avant vers l’arrière -->
+    <g class="load">
+      <g class="it is-in" data-l="0">
+        <rect x="166" y="168" width="4" height="10" rx="1" fill="#3A2B20"/>
+        <rect x="212" y="168" width="4" height="10" rx="1" fill="#3A2B20"/>
+        <rect x="200" y="100" width="22" height="70" rx="9" fill="#3C6944"/>
+        <rect x="160" y="142" width="56" height="28" rx="8" fill="url(#g-fab)"/>
+        <rect x="158" y="124" width="50" height="22" rx="10" fill="url(#g-fab)"/>
+        <path d="M166 127.6H198M206 104H216" stroke="#fff" stroke-opacity=".28" stroke-width="1.4" stroke-linecap="round"/>
+        <use class="tr-trail" href="#trail" x="227" y="110" fill="url(#g-trail)"/>
+      </g>
+      <g class="it is-in" data-l="1">
+        <rect x="163" y="98" width="34" height="26" rx="2" fill="url(#g-kraft)"/>
+        <path d="M163 102.5H197" stroke="#7D5E3A" stroke-opacity=".5"/>
+        <rect x="178" y="98" width="4" height="10" fill="#EAD9B8" fill-opacity=".75"/>
+        <use class="tr-trail" href="#trail" x="201" y="102" fill="url(#g-trail)"/>
+      </g>
+      <g class="it is-in" data-l="1">
+        <rect x="226" y="146" width="28" height="32" rx="2" fill="url(#g-kraft)"/>
+        <rect x="227" y="116" width="26" height="30" rx="2" fill="url(#g-kraft)"/>
+        <path d="M227 120.5H253M226 150.5H254" stroke="#7D5E3A" stroke-opacity=".5"/>
+        <rect x="238" y="116" width="4" height="9" fill="#EAD9B8" fill-opacity=".75"/>
+        <use class="tr-trail" href="#trail" x="258" y="120" fill="url(#g-trail)"/>
+      </g>
+      <g class="it is-in" data-l="2">
+        <rect x="262" y="112" width="56" height="66" rx="3" fill="url(#g-wood)"/>
+        <rect x="260" y="108" width="60" height="6" rx="2" fill="#A98460"/>
+        <path d="M263 134H317M263 156H317" stroke="#4A3423" stroke-opacity=".75"/>
+        <circle cx="290" cy="123" r="2.2" fill="#E6D6B8"/>
+        <path d="M263 109.4H317" stroke="#fff" stroke-opacity=".28"/>
+        <use class="tr-trail" href="#trail" x="322" y="114" fill="url(#g-trail)"/>
+      </g>
+      <g class="it is-in" data-l="2">
+        <rect x="268" y="84" width="36" height="24" rx="2" fill="url(#g-kraft)"/>
+        <path d="M268 88.5H304" stroke="#7D5E3A" stroke-opacity=".5"/>
+        <rect x="284" y="84" width="4" height="9" fill="#EAD9B8" fill-opacity=".75"/>
+        <use class="tr-trail" href="#trail" x="308" y="87" fill="url(#g-trail)"/>
+      </g>
+      <g class="it is-in" data-l="2">
+        <rect x="322" y="146" width="32" height="32" rx="2" fill="url(#g-kraft)"/>
+        <rect x="324" y="118" width="28" height="28" rx="2" fill="url(#g-kraft)"/>
+        <rect x="327" y="98" width="22" height="20" rx="2" fill="url(#g-kraft)"/>
+        <path d="M324 122.5H352M327 102H349" stroke="#7D5E3A" stroke-opacity=".5"/>
+        <rect x="336" y="98" width="4" height="8" fill="#EAD9B8" fill-opacity=".75"/>
+        <use class="tr-trail" href="#trail" x="358" y="103" fill="url(#g-trail)"/>
+      </g>
+      <g class="it" data-l="3">
+        <rect x="362" y="80" width="17" height="98" rx="6" fill="url(#g-mat)"/>
+        <path d="M370.5 88V170" stroke="#B8B0A0" stroke-width="2" stroke-dasharray="1.5 7" stroke-linecap="round"/>
+        <use class="tr-trail" href="#trail" x="383" y="90" fill="url(#g-trail)"/>
+      </g>
+      <g class="it" data-l="3">
+        <rect x="384" y="130" width="42" height="48" rx="2" fill="url(#g-kraft)"/>
+        <path d="M384 134.5H426" stroke="#7D5E3A" stroke-opacity=".5"/>
+        <use class="tr-trail" href="#trail" x="430" y="134" fill="url(#g-trail)"/>
+      </g>
+      <g class="it" data-l="3">
+        <path d="M430 178C428 163 429 146 436 138C441 132 449 131 454 137C459 145 458 163 457 178Z" fill="url(#g-bag)" stroke="#fff" stroke-opacity=".14"/>
+        <path d="M436 147C438 141 442 137.5 447 137.5" stroke="#fff" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+        <use class="tr-trail" href="#trail" x="461" y="140" fill="url(#g-trail)"/>
+      </g>
+      <g class="it" data-l="3">
+        <rect x="380" y="122" width="76" height="7" rx="2" fill="#A98460"/>
+        <rect x="386" y="88" width="4.5" height="34" rx="1.5" fill="url(#g-wood)"/>
+        <rect x="447" y="88" width="4.5" height="34" rx="1.5" fill="url(#g-wood)"/>
+        <path d="M382 123.3H454" stroke="#fff" stroke-opacity=".25"/>
+        <use class="tr-trail" href="#trail" x="461" y="99" fill="url(#g-trail)"/>
+      </g>
+      <g class="it" data-l="4">
+        <path d="M466 178C464 158 465 136 473 124C480 116 491 115 498 120C506 127 509 141 508 158C507 168 507 174 508 178Z" fill="url(#g-bag)" stroke="#fff" stroke-opacity=".14"/>
+        <path d="M484 117.5l-2.5-6 5 2.4 3.5-5 1 8Z" fill="#2A322D"/>
+        <path d="M473 135C476 128 483 123 490 123" stroke="#fff" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+        <use class="tr-trail" href="#trail" x="512" y="126" fill="url(#g-trail)"/>
+      </g>
+      <g class="it" data-l="4">
+        <path d="M466 140L513 88L518.5 92.4L471.5 144.4Z" fill="#B48D64"/>
+        <path d="M466.6 140.4L513.4 88.6" stroke="#fff" stroke-opacity=".3"/>
+        <use class="tr-trail" href="#trail" x="522" y="104" fill="url(#g-trail)"/>
+      </g>
+      <g class="it" data-l="4">
+        <rect x="508" y="84" width="46" height="94" rx="5" fill="url(#g-white)"/>
+        <rect x="547" y="85" width="7" height="92" rx="3.5" fill="#000" fill-opacity=".07"/>
+        <path d="M509 108.5H553" stroke="#7E8883" stroke-opacity=".75"/>
+        <rect x="512.5" y="93" width="3" height="11" rx="1.5" fill="#8E9893"/>
+        <rect x="512.5" y="113" width="3" height="21" rx="1.5" fill="#8E9893"/>
+        <path d="M510.5 85.2H551.5" stroke="#fff" stroke-opacity=".9"/>
+        <use class="tr-trail" href="#trail" x="558" y="95" fill="url(#g-trail)"/>
+      </g>
+    </g>
+
+    <!-- côté proche : tôle, bande verte, montants, ridelles -->
+    <rect x="148" y="140" width="420" height="38" rx="2" fill="url(#g-panel)"/>
+    <path d="M149 140.8H567" stroke="#fff" stroke-opacity=".65"/>
+    <rect x="148" y="157" width="420" height="4" fill="#3A7D44"/>
+    <path d="M148 157.5H568" stroke="#6FB07A" stroke-opacity=".7" stroke-width=".8"/>
+    <path d="M149 170.5H567" stroke="#000" stroke-opacity=".16"/>
+    <rect x="254" y="140" width="6" height="38" fill="#000" fill-opacity=".07"/>
+    <rect x="355" y="140" width="6" height="38" fill="#000" fill-opacity=".07"/>
+    <rect x="456" y="140" width="6" height="38" fill="#000" fill-opacity=".07"/>
+    <rect x="146" y="84" width="9" height="94" rx="2" fill="url(#g-post)"/>
+    <rect x="561" y="84" width="9" height="94" rx="2" fill="url(#g-post)"/>
+    <rect x="255" y="90" width="4" height="50" fill="url(#g-post)"/>
+    <rect x="356" y="90" width="4" height="50" fill="url(#g-post)"/>
+    <rect x="457" y="90" width="4" height="50" fill="url(#g-post)"/>
+    <rect x="150" y="113" width="416" height="3" rx="1.5" fill="url(#g-rail)"/>
+    <rect x="144" y="85" width="428" height="7" rx="3.5" fill="url(#g-rail)"/>
+    <path d="M149 86.3H567" stroke="#fff" stroke-opacity=".8" stroke-linecap="round"/>
+    <!-- feux arrière -->
+    <rect x="543" y="145" width="12" height="5" rx="1.5" fill="url(#g-red)"/>
+    <rect x="568" y="158" width="7" height="13" rx="2" fill="url(#g-red)"/>
+    <path d="M570.2 160.6v4.4" stroke="#fff" stroke-opacity=".6" stroke-width="1.2" stroke-linecap="round"/>
+    <!-- châssis -->
+    <rect x="142" y="178" width="434" height="11" rx="2" fill="url(#g-frame)"/>
+    <path d="M144 178.7H574" stroke="#fff" stroke-opacity=".16"/>
+    <!-- timon et attache -->
+    <path d="M144 180L62 189V196L144 189Z" fill="url(#g-frame)"/>
+    <path d="M144 180.6L64 189.3" stroke="#fff" stroke-opacity=".16"/>
+    <rect x="34" y="185" width="30" height="13" rx="6" fill="#3D4541"/>
+    <rect x="38" y="180" width="18" height="6" rx="3" fill="#5B645F"/>
+    <path d="M40 186.6H58" stroke="#fff" stroke-opacity=".2"/>
+    <path d="M118 191Q90 210 60 198" stroke="#5B645F" stroke-width="1.6" stroke-dasharray="2.4 1.6" fill="none"/>
+    <!-- béquille -->
+    <rect x="95" y="164" width="8" height="48" rx="2" fill="url(#g-post)"/>
+    <path d="M99 164V156H110" stroke="#7D8782" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+    <rect x="94" y="210" width="10" height="6" rx="1.5" fill="#3D4541"/>
+  </g>
+
+  <!-- roulette de béquille -->
+  <circle cx="99" cy="225" r="9" fill="url(#g-tire)"/>
+  <circle cx="99" cy="225" r="3" fill="#7D8782"/>
+
+  <!-- deux roues (essieu double) -->
+  <g transform="translate(322 207)">
+    <circle r="27" fill="url(#g-tire)"/>
+    <circle r="22" fill="none" stroke="#3A423E" stroke-width="1.4"/>
+    <g class="wheel__rot">
+      <circle r="15.5" fill="url(#g-rim)"/>
+      <circle r="15.5" fill="none" stroke="#56605A"/>
+      <g fill="#606A64"><ellipse cy="-11" rx="2.2" ry="3.3" transform="rotate(36)"/><ellipse cy="-11" rx="2.2" ry="3.3" transform="rotate(108)"/><ellipse cy="-11" rx="2.2" ry="3.3" transform="rotate(180)"/><ellipse cy="-11" rx="2.2" ry="3.3" transform="rotate(252)"/><ellipse cy="-11" rx="2.2" ry="3.3" transform="rotate(324)"/></g>
+      <circle r="5.4" fill="#C9D1CC" stroke="#6C7670"/>
+      <g fill="#48514C"><circle cy="-7.8" r="1.5"/><circle cy="-7.8" r="1.5" transform="rotate(72)"/><circle cy="-7.8" r="1.5" transform="rotate(144)"/><circle cy="-7.8" r="1.5" transform="rotate(216)"/><circle cy="-7.8" r="1.5" transform="rotate(288)"/></g>
+    </g>
+    <path d="M-20 -13A24 24 0 0 1 6 -23.3" stroke="#fff" stroke-opacity=".17" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(388 207)">
+    <circle r="27" fill="url(#g-tire)"/>
+    <circle r="22" fill="none" stroke="#3A423E" stroke-width="1.4"/>
+    <g class="wheel__rot">
+      <circle r="15.5" fill="url(#g-rim)"/>
+      <circle r="15.5" fill="none" stroke="#56605A"/>
+      <g fill="#606A64"><ellipse cy="-11" rx="2.2" ry="3.3" transform="rotate(36)"/><ellipse cy="-11" rx="2.2" ry="3.3" transform="rotate(108)"/><ellipse cy="-11" rx="2.2" ry="3.3" transform="rotate(180)"/><ellipse cy="-11" rx="2.2" ry="3.3" transform="rotate(252)"/><ellipse cy="-11" rx="2.2" ry="3.3" transform="rotate(324)"/></g>
+      <circle r="5.4" fill="#C9D1CC" stroke="#6C7670"/>
+      <g fill="#48514C"><circle cy="-7.8" r="1.5"/><circle cy="-7.8" r="1.5" transform="rotate(72)"/><circle cy="-7.8" r="1.5" transform="rotate(144)"/><circle cy="-7.8" r="1.5" transform="rotate(216)"/><circle cy="-7.8" r="1.5" transform="rotate(288)"/></g>
+    </g>
+    <path d="M-20 -13A24 24 0 0 1 6 -23.3" stroke="#fff" stroke-opacity=".17" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- garde-boue (suit la caisse) -->
+  <g class="sprung">
+    <path d="M282 200C282 184 292 173 310 172H400C418 173 428 184 428 200H420C420 188 412 180 400 180H310C298 180 290 188 290 200Z" fill="url(#g-rail)"/>
+    <path d="M291 176C295 174 302 173.3 310 173.3H400C408 173.3 415 174 419 176" stroke="#fff" stroke-opacity=".7" fill="none"/>
+  </g>
+</svg>
+          <span class="rig__tag num" aria-hidden="true"><span data-gauge-num>50&nbsp;%</span></span>
+        </div>
+      </div>
+      <fieldset class="field">
+        <legend data-en="Fill the trailer">Remplissez la remorque</legend>
+        <div class="seg seg--auto" data-seg>
+          <span class="seg__thumb" aria-hidden="true"></span>
+          <label><input type="radio" name="volume" value="0"><span data-en="1 item">1 meuble</span></label>
+          <label><input type="radio" name="volume" value="1" aria-label="Un quart de remorque" data-en-aria-label="A quarter of the trailer"><span>¼</span></label>
+          <label><input type="radio" name="volume" value="2" checked aria-label="Une demi-remorque" data-en-aria-label="Half the trailer"><span>½</span></label>
+          <label><input type="radio" name="volume" value="3" aria-label="Trois quarts de remorque" data-en-aria-label="Three quarters of the trailer"><span>¾</span></label>
+          <label><input type="radio" name="volume" value="4"><span data-en="Full">Pleine</span></label>
+        </div>
+        <p class="rig__dim num" data-en="The trailer is 16&nbsp;ft long, 7&nbsp;ft wide and 4&nbsp;ft high.">La remorque fait 16&nbsp;pi de long, 7&nbsp;pi de large et 4&nbsp;pi de haut.</p>
+      </fieldset>
+    </div>
+
+  </form>
+
+  <div class="est__result on-green">
+    <p class="est__label" data-en="Your estimate">Votre estimation</p>
+    <p class="est__price num" data-price aria-hidden="true">450&nbsp;$</p>
+    <p class="sr" aria-live="polite" data-price-live>450&nbsp;$</p>
+    <dl class="est__calc num" data-calc></dl>
+    <p class="est__fine" data-en="Approximate estimate, taxes not included. Final price confirmed at booking.">Estimation approximative, taxes en sus. Prix final confirmé à la réservation.</p>
+    <a class="btn btn--lime" href="#contact" data-est-cta data-en="Get my real quote">Obtenir mon vrai devis</a>
+  </div>
+</div>
+  </div>
+</section>
+
+<!-- ============ Réalisations ============ -->
+<section class="sec blanc" id="galerie" aria-labelledby="gal-title">
+  <div class="wrap">
+    <div class="sec-head sec-head--row">
+      <h2 class="h2" id="gal-title" data-en="Our work.">Nos réalisations.</h2>
+      <a class="go" href="https://instagram.com/mobilo.co" target="_blank" rel="noopener" data-en="@mobilo.co on Instagram">@mobilo.co sur Instagram</a>
+    </div>
+    <ul class="gallery gallery--3">
+      <li><div class="px" data-px="14"><img src="img/debarras-camion.webp" width="1058" height="1400" loading="lazy" alt="Le camion rempli de boîtes et de sacs lors d’un désencombrement." data-en-alt="The truck full of boxes and bags during a junk removal."></div></li>
+      <li><div class="px" data-px="14"><img src="img/debarras-remorque.webp" width="1061" height="1400" loading="lazy" alt="Une remorque remplie de sacs de déchets, attachés avec des sangles." data-en-alt="A trailer full of garbage bags, secured with straps."></div></li>
+      <li><div class="px" data-px="14"><img src="img/debarras-pickup-remorque.webp" width="792" height="1400" loading="lazy" alt="La camionnette blanche et une remorque devant une maison." data-en-alt="The white pickup and a trailer in front of a house." style="object-position:62% 50%"></div></li>
+    </ul>
+    <p class="gallery-cap" data-en="Residential junk removal&nbsp;· Gatineau&nbsp;· Outaouais">Désencombrement résidentiel&nbsp;· Gatineau&nbsp;· Outaouais</p>
+  </div>
+</section>
+
+<section class="sec devis" id="contact" aria-labelledby="devis-title">
+  <div class="wrap duo">
+    <div class="duo__intro">
+      <h2 class="h2" id="devis-title" data-en="Get your free quote.">Demandez votre devis gratuit.</h2>
+      <p class="lead" data-en="Three short steps. We reply within 24&nbsp;hours, no commitment. No spam.">Trois courtes étapes. Réponse en 24&nbsp;h, sans engagement. Pas de pourriel.</p>
+      <ul class="coord">
+        <li><small data-en="Prefer to call?">Vous préférez appeler&#8239;?</small><a class="num" href="tel:4388738605">(438)&nbsp;873-8605</a></li>
+        <li><small data-en="By email">Par courriel</small><a href="mailto:mobilomoving.co@gmail.com">mobilomoving.co@gmail.com</a></li>
+      </ul>
+    </div>
+
+    <div class="formbox">
+      <form id="devis-form" accept-charset="UTF-8" data-form data-service="deb" action="https://formspree.io/f/mvzdglgk" method="POST" data-envoi="https://formspree.io/f/mvzdglgk" data-copie="https://uio-backend.onrender.com/demandes/formulaire" data-client="mobilo">
+        <input type="hidden" name="_subject" value="Nouvelle demande (site Mobilo)">
+        <div class="piege" aria-hidden="true"><label>Ne pas remplir ce champ <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" data-piege></label></div>
+
+        <div class="etapes-box" aria-hidden="true">
+          <div class="etapes" data-etapes>
+            <div class="etapes__voie"><span class="etapes__fait"></span><span class="mk"><i></i><i></i><i></i><i></i><svg><use href="#i-camion"/></svg></span></div>
+            <ol class="etapes__noms"><li class="is-on" data-en="Contact">Coordonnées</li><li data-en="Details">Détails</li><li>Date</li></ol>
+          </div>
+        </div>
+        <p class="sr" data-step-now aria-live="polite"></p>
+
+        <!-- Étape 1 -->
+        <fieldset class="step" data-step="0">
+          <legend data-en="Your details">Vos coordonnées</legend>
+          <div class="f">
+            <span class="f__l" id="lbl-service"><span data-en="Type of service">Type de service</span> <span class="req" aria-hidden="true">*</span></span>
+            <div class="choice" role="radiogroup" aria-labelledby="lbl-service" aria-describedby="err-service" data-choice>
+              <label><input type="radio" name="Service" value="Déménagement" data-code="dem" required><span data-en="Moving">Déménagement</span></label>
+              <label><input type="radio" name="Service" value="Désencombrement" data-code="deb" checked><span data-en="Junk removal">Désencombrement</span></label>
+              <label><input type="radio" name="Service" value="Petite livraison" data-code="liv"><span data-en="Small delivery">Petite livraison</span></label>
+            </div>
+            <p class="err" id="err-service" hidden><svg class="ico"><use href="#i-alert"/></svg><span data-en="Choose a service.">Choisissez un service.</span></p>
+          </div>
+          <div class="f">
+            <label for="f-nom"><span data-en="Your name">Votre nom</span> <span class="req" aria-hidden="true">*</span></label>
+            <input class="input" id="f-nom" name="Nom" autocomplete="name" required placeholder="Marie Tremblay" aria-describedby="err-nom">
+            <p class="err" id="err-nom" hidden><svg class="ico"><use href="#i-alert"/></svg><span data-en="Enter your name.">Écrivez votre nom.</span></p>
+          </div>
+          <div class="row2">
+            <div class="f">
+              <label for="f-tel"><span data-en="Phone">Téléphone</span> <span class="req" aria-hidden="true">*</span></label>
+              <input class="input num" id="f-tel" name="Téléphone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="(819) 555-0000" aria-describedby="err-tel" data-phone>
+              <p class="err" id="err-tel" hidden><svg class="ico"><use href="#i-alert"/></svg><span data-en="Some digits are missing: we need 10.">Il manque des chiffres&nbsp;: il en faut 10.</span></p>
+            </div>
+            <div class="f">
+              <label for="f-mail"><span data-en="Email">Courriel</span> <span class="opt" data-en="(optional)">(optionnel)</span></label>
+              <input class="input" id="f-mail" name="Courriel" type="email" autocomplete="email" placeholder="marie@exemple.com" data-en-placeholder="marie@example.com" aria-describedby="err-mail" data-email>
+              <p class="err" id="err-mail" hidden><svg class="ico"><use href="#i-alert"/></svg><span data-en="Check the email address.">Vérifiez l’adresse courriel.</span></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Étape 2 -->
+        <fieldset class="step" data-step="1">
+          <legend data-en="The job">Les détails</legend>
+
+          <fieldset class="svc-group" data-group="dem">
+            <p class="svc-group__t" data-en="For a move">Pour un déménagement</p>
+            <div class="addr">
+              <p class="addr__t" data-en="Moving from">Départ</p>
+              <div class="f">
+                <label for="f-dep"><span data-en="Starting address">Adresse de départ</span> <span class="req" aria-hidden="true">*</span></label>
+                <input class="input" id="f-dep" name="Adresse départ" autocomplete="street-address" data-requis placeholder="123, rue Principale, Gatineau" aria-describedby="err-dep">
+                <p class="err" id="err-dep" hidden><svg class="ico"><use href="#i-alert"/></svg><span data-en="Enter the starting address.">Écrivez l’adresse de départ.</span></p>
+              </div>
+              <div class="row2">
+                <div class="f"><label for="f-dep-type" data-en="Type">Type</label>
+                  <select class="input" id="f-dep-type" name="Type départ"><option value="Maison" data-en="House">Maison</option><option value="Appartement" data-en="Apartment">Appartement</option><option value="Bureau" data-en="Office">Bureau</option><option value="Autre" data-en="Other">Autre</option></select></div>
+                <div class="f"><label for="f-dep-etage" data-en="Floor">Étage</label>
+                  <select class="input" id="f-dep-etage" name="Étage départ"><option value="Rez-de-chaussée" data-en="Ground floor">Rez-de-chaussée</option><option value="1er étage" data-en="1st floor">1er étage</option><option value="2e étage" data-en="2nd floor">2e étage</option><option value="3e+" data-en="3rd floor or higher">3e étage ou plus</option></select></div>
+              </div>
+            </div>
+            <div class="addr">
+              <p class="addr__t" data-en="Moving to">Destination</p>
+              <div class="f">
+                <label for="f-dest"><span data-en="Destination address">Adresse de destination</span> <span class="req" aria-hidden="true">*</span></label>
+                <input class="input" id="f-dest" name="Adresse destination" data-requis placeholder="456, avenue des Pins, Ottawa" aria-describedby="err-dest">
+                <p class="err" id="err-dest" hidden><svg class="ico"><use href="#i-alert"/></svg><span data-en="Enter the destination address.">Écrivez l’adresse de destination.</span></p>
+              </div>
+              <div class="row2">
+                <div class="f"><label for="f-dest-type" data-en="Type">Type</label>
+                  <select class="input" id="f-dest-type" name="Type destination"><option value="Maison" data-en="House">Maison</option><option value="Appartement" data-en="Apartment">Appartement</option><option value="Bureau" data-en="Office">Bureau</option><option value="Autre" data-en="Other">Autre</option></select></div>
+                <div class="f"><label for="f-dest-etage" data-en="Floor">Étage</label>
+                  <select class="input" id="f-dest-etage" name="Étage destination"><option value="Rez-de-chaussée" data-en="Ground floor">Rez-de-chaussée</option><option value="1er étage" data-en="1st floor">1er étage</option><option value="2e étage" data-en="2nd floor">2e étage</option><option value="3e+" data-en="3rd floor or higher">3e étage ou plus</option></select></div>
+              </div>
+            </div>
+            <div class="addr">
+              <div class="row2">
+                <div class="f"><label for="f-boites" data-en="Number of boxes">Nombre de boîtes</label>
+                  <select class="input" id="f-boites" name="Nombre de boîtes"><option value="Non précisé" data-en="Not sure yet">Je ne sais pas encore</option><option value="Moins de 10 boîtes" data-en="Fewer than 10 boxes">Moins de 10 boîtes</option><option value="10–25 boîtes" data-en="10–25 boxes">10–25 boîtes</option><option value="25–50 boîtes" data-en="25–50 boxes">25–50 boîtes</option><option value="50+ boîtes" data-en="50+ boxes">50 boîtes ou plus</option></select></div>
+                <div class="f"><label for="f-meubles"><span data-en="Main furniture">Meubles principaux</span> <span class="opt" data-en="(optional)">(optionnel)</span></label>
+                  <input class="input" id="f-meubles" name="Meubles principaux" placeholder="Sofa, lit double, réfrigérateur…" data-en-placeholder="Sofa, double bed, fridge…"></div>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="svc-group" data-group="deb">
+            <p class="svc-group__t" data-en="For a junk removal">Pour un désencombrement</p>
+            <div class="f">
+              <label for="f-ram"><span data-en="Pickup address">Adresse de ramassage</span> <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" id="f-ram" name="Adresse ramassage" autocomplete="street-address" data-requis placeholder="123, rue Principale, Gatineau" aria-describedby="err-ram">
+              <p class="err" id="err-ram" hidden><svg class="ico"><use href="#i-alert"/></svg><span data-en="Enter the pickup address.">Écrivez l’adresse de ramassage.</span></p>
+            </div>
+            <div class="f">
+              <label for="f-quoi"><span data-en="What are we picking up?">Qu’est-ce qu’on vient chercher&#8239;?</span> <span class="req" aria-hidden="true">*</span></label>
+              <textarea class="input" id="f-quoi" name="Items à ramasser" data-requis placeholder="Sofa, réfrigérateur, débris de rénovation, vieux électros…" data-en-placeholder="Sofa, fridge, renovation debris, old appliances…" aria-describedby="err-quoi"></textarea>
+              <p class="err" id="err-quoi" hidden><svg class="ico"><use href="#i-alert"/></svg><span data-en="Tell us in a few words what needs to go.">Décrivez en quelques mots ce qu’il faut ramasser.</span></p>
+            </div>
+          </fieldset>
+
+          <fieldset class="svc-group" data-group="liv">
+            <p class="svc-group__t" data-en="For a small delivery">Pour une petite livraison</p>
+            <div class="f">
+              <label for="f-pick"><span data-en="Where do we pick up the item?">Où aller chercher l’article&#8239;?</span> <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" id="f-pick" name="Ramassage chez" data-requis placeholder="IKEA Gloucester, vendeur Marketplace au 456, avenue des Pins…" data-en-placeholder="IKEA Gloucester, Marketplace seller at 456 Pine Avenue…" aria-describedby="err-pick">
+              <p class="err" id="err-pick" hidden><svg class="ico"><use href="#i-alert"/></svg><span data-en="Tell us where to pick up the item.">Écrivez où aller chercher l’article.</span></p>
+            </div>
+            <div class="f">
+              <label for="f-item"><span data-en="What are we delivering?">Quoi livrer&#8239;?</span> <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" id="f-item" name="Item à livrer" data-requis placeholder="Bibliothèque IKEA BILLY, sofa Marketplace…" data-en-placeholder="IKEA BILLY bookcase, Marketplace sofa…" aria-describedby="err-item">
+              <p class="err" id="err-item" hidden><svg class="ico"><use href="#i-alert"/></svg><span data-en="Tell us what to deliver.">Dites-nous ce qu’il faut livrer.</span></p>
+            </div>
+            <div class="row2">
+              <div class="f">
+                <label for="f-livr"><span data-en="Delivery address">Adresse de livraison</span> <span class="req" aria-hidden="true">*</span></label>
+                <input class="input" id="f-livr" name="Adresse livraison" autocomplete="street-address" data-requis placeholder="123, rue Principale, Gatineau" aria-describedby="err-livr">
+                <p class="err" id="err-livr" hidden><svg class="ico"><use href="#i-alert"/></svg><span data-en="Enter the delivery address.">Écrivez l’adresse de livraison.</span></p>
+              </div>
+              <div class="f"><label for="f-livr-etage" data-en="Delivery floor">Étage de livraison</label>
+                <select class="input" id="f-livr-etage" name="Étage livraison"><option value="Rez-de-chaussée" data-en="Ground floor">Rez-de-chaussée</option><option value="1er étage" data-en="1st floor">1er étage</option><option value="2e étage" data-en="2nd floor">2e étage</option><option value="3e+" data-en="3rd floor or higher">3e étage ou plus</option></select></div>
+            </div>
+          </fieldset>
+        </fieldset>
+
+        <!-- Étape 3 -->
+        <fieldset class="step" data-step="2">
+          <legend data-en="The date">La date</legend>
+          <div class="row2">
+            <div class="f"><label for="f-date" data-en="Preferred date">Date souhaitée</label><input class="input num" id="f-date" name="Date souhaitée" type="date"></div>
+            <div class="f"><label for="f-heure" data-en="Time">Heure</label>
+              <select class="input" id="f-heure" name="Heure"><option value="Flexible" selected>Flexible</option><option value="Matin (7h–10h)" data-en="Morning (7 to 10 a.m.)">Matin (7&nbsp;h à 10&nbsp;h)</option><option value="Avant-midi (10h–12h)" data-en="Late morning (10 a.m. to noon)">Avant-midi (10&nbsp;h à 12&nbsp;h)</option><option value="Après-midi (12h–17h)" data-en="Afternoon (noon to 5 p.m.)">Après-midi (12&nbsp;h à 17&nbsp;h)</option><option value="Soir (17h–20h)" data-en="Evening (5 to 8 p.m.)">Soir (17&nbsp;h à 20&nbsp;h)</option></select></div>
+          </div>
+          <div class="f"><label for="f-notes"><span>Notes</span> <span class="opt" data-en="(optional)">(optionnel)</span></label><textarea class="input" id="f-notes" name="Notes" placeholder="Accès difficile, objets fragiles, animaux…" data-en-placeholder="Difficult access, fragile items, pets…"></textarea></div>
+        </fieldset>
+
+        <div class="form__nav">
+          <button class="btn btn--text" type="button" data-back hidden data-en="Back">Retour</button>
+          <button class="btn btn--primary" type="submit" data-next>Envoyer la demande</button>
+        </div>
+        <p class="form__fail" data-fail role="alert" hidden><span data-en="The request could not be sent. Try again, or call us at">L’envoi n’a pas fonctionné. Réessayez, ou appelez-nous au</span> <a class="num" href="tel:4388738605">(438)&nbsp;873-8605</a>.</p>
+        <p class="form__fine" data-en="We reply within 24&nbsp;hours, no commitment. No spam.">Réponse en 24&nbsp;h, sans engagement. Pas de pourriel.</p>
+      </form>
+
+      <div class="done" data-done hidden tabindex="-1" role="status">
+        <span class="done__check"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <h3 data-en="Request sent!">Demande envoyée&#8239;!</h3>
+        <p data-en="We’ll contact you within 24&nbsp;hours. Thank you for choosing Mobilo.">On vous contacte dans les 24&nbsp;h. Merci de nous faire confiance.</p>
+        <button class="btn btn--ghost" type="button" data-again data-en="Send another request">Faire une autre demande</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ Fin de page ============ -->
+<footer class="end on-night" id="cta" aria-labelledby="end-title" data-dark>
+  <div class="wrap">
+    <div class="end__grid">
+      <div>
+        <h2 class="end__title" id="end-title" data-en="Ready to clear your space?">Prêt à vider&#8239;?</h2>
+        <p class="end__sub" data-en="Call us or fill out the form: the quote is free.">Appelez-nous pour un devis rapide&nbsp;: on s’occupe du reste.</p>
+        <div class="end__actions" data-cta-watch>
+          <a class="btn btn--line" href="tel:4388738605"><svg class="ico"><use href="#i-phone"/></svg><span data-en="Call now">Appeler maintenant</span></a>
+          <a class="btn btn--lime" href="#contact" data-en="Free quote">Devis gratuit</a>
+        </div>
+      </div>
+      <ul class="end__contact">
+        <li><span class="end__k" data-en="Phone">Téléphone</span><a class="end__v num" href="tel:4388738605">(438)&nbsp;873-8605</a></li>
+        <li><span class="end__k" data-en="Email">Courriel</span><a class="end__v" href="mailto:mobilomoving.co@gmail.com">mobilomoving.co@gmail.com</a></li>
+        <li><span class="end__k">Instagram</span><a class="end__v" href="https://instagram.com/mobilo.co" target="_blank" rel="noopener">@mobilo.co</a></li>
+      </ul>
+    </div>
+    <nav class="end__pages" aria-label="Pages du site" data-en-aria-label="Site pages">
+      <ul class="end__nav">
+        <li><a href="index.html#hero" data-en="Home">Accueil</a></li>
+        <li><a href="demenagements.html" data-en="Moving">Déménagements</a></li>
+        <li><a href="desencombrement.html" data-en="Junk removal">Désencombrement</a></li>
+        <li><a href="petites-livraisons.html" data-en="Small deliveries">Petites livraisons</a></li>
+        <li><a href="index.html#zones" data-en="Service areas">Zones desservies</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <div class="end__foot">
+      <a class="end__brand" href="index.html#hero" aria-label="Mobilo, retour à l’accueil" data-en-aria-label="Mobilo, back to the home page">
+        <span class="brand" aria-hidden="true"><img src="img/logo-mobilo.webp" alt="" width="300" height="176" loading="lazy"></span>
+        <small data-en="Moving &amp; Junk Removal">Déménagement &amp; Désencombrement</small>
+      </a>
+      <p class="end__copy">© 2026 Mobilo Moving&nbsp;· Gatineau&nbsp;· Ottawa&nbsp;· Outaouais&nbsp;· <span data-en="Website by">Site par</span> <a href="https://agenceuio.ca" target="_blank" rel="noopener">Agence UIO</a></p>
+    </div>
+  </div>
+</footer>
+
+<div class="callbar" data-callbar>
+  <a class="btn btn--ghost" href="tel:4388738605"><svg class="ico"><use href="#i-phone"/></svg><span data-en="Call">Appeler</span></a>
+  <a class="btn btn--primary" href="#contact" data-en="Free quote">Devis gratuit</a>
+</div>
+
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-BMEDW6XCYP"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag("js", new Date());
-  gtag("config", "G-BMEDW6XCYP");
+  gtag('js', new Date());
+  gtag('config', 'G-BMEDW6XCYP');
   // Clics « Appeler » et « Courriel » : comptés comme événements dans Google Analytics (Agence UIO)
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
@@ -187,585 +669,7 @@ footer{padding:1.4rem 2rem;border-top:1px solid var(--line);background:var(--whi
     gtag('event', a.getAttribute('href').indexOf('tel:') === 0 ? 'clic_appel' : 'clic_courriel', { page_location: location.href, transport_type: 'beacon' });
   }, true);
 </script>
-</head>
-<body>
-<div id="scroll-progress"></div>
-<div id="splash">
-  <div class="splash-logo">
-<img src="logosansbackround.webp" alt="Mobilo Moving" style="width:120px;height:120px;object-fit:contain">
-    <div class="splash-wordmark">Mobilo Moving</div>
-    <div class="splash-bar"><div class="splash-bar-inner"></div></div>
-  </div>
-</div>
-<script>
-window.addEventListener('load',()=>{
-  setTimeout(()=>{
-    const s=document.getElementById('splash');
-    s.classList.add('hidden');
-  },1100);
-});
-</script>
-
-<nav>
-  <a href="index.html" aria-label="Mobilo — Accueil">
-    <img src="data:image/png;base64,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" alt="Mobilo Moving" class="nav-logo">
-  </a>
-  <ul class="nav-links">
-    <li><a href="index.html#hero">Accueil</a></li>
-    <li><a href="index.html#services">Services</a></li>
-    <li><a href="index.html#about">À propos</a></li>
-    <li><a href="index.html#zones">Zones</a></li>
-    <li><a href="index.html#faq">FAQ</a></li>
-    <li><a href="index.html#galerie">Galerie</a></li>
-    <li><a href="index.html#contact">Contact</a></li>
-  </ul>
-  <div class="nav-right"><button class="lang-btn" id="langBtn" onclick="toggleLang()">EN</button><a href="tel:4388738605" class="nav-cta">📞 (438) 873-8605</a></div>
-</nav>
-
-<!-- HERO -->
-  <div class="back-btn-wrap">
-    <a href="index.html#services" class="back-btn">&#8592; Retour</a>
-  </div>
-<section class="srv-hero">
-  <div class="srv-hero-inner">
-    <div class="srv-eyebrow">Service 02</div>
-    <h1 class="srv-h1">Désencombrement</h1>
-    <p class="srv-sub">Meubles, électros, déchets de rénovation — on vient ramasser, on s'occupe du reste.</p>
-    <div class="hero-btns">
-      <a href="index.html#contact" class="btn-white">Obtenir un devis →</a>
-    </div>
-  </div>
-</section>
-
-<div class="page-content">
-
-  <!-- ASTUCE GATINEAU -->
-  <div class="tip-box reveal">
-    <h3 data-fr="💡 Astuce pour les résidents de Gatineau" data-en="💡 Tip for Gatineau residents">💡 Astuce pour les résidents de Gatineau</h3>
-    <p data-fr="Saviez-vous que vous pouvez éviter les frais élevés de l'écocentre ? En vous accompagnant à l'écocentre et en présentant votre permis de conduire avec une <strong>adresse à Gatineau</strong>, vous bénéficiez de <strong>3 dépôts gratuits par année</strong>. Profitez-en pour économiser tout en vous débarrassant de vos encombrants !<br><em style='font-size:.72rem;color:var(--ink3)'>* Des conditions s'appliquent</em>" data-en="Did you know you can avoid high eco-centre fees? By accompanying you to the eco-centre and presenting your driver's licence with a <strong>Gatineau address</strong>, you get <strong>3 free drop-offs per year</strong>. Take advantage of it to save money while getting rid of your clutter!<br><em style='font-size:.72rem;color:var(--ink3)'>* Conditions apply</em>">Saviez-vous que vous pouvez éviter les frais élevés de l'écocentre ? En vous accompagnant à l'écocentre et en présentant votre permis de conduire avec une <strong>adresse à Gatineau</strong>, vous bénéficiez de <strong>3 dépôts gratuits par année</strong>. Profitez-en pour économiser tout en vous débarrassant de vos encombrants !<br><em style="font-size:.72rem;color:var(--ink3)">* Des conditions s'appliquent</em></p>
-  </div>
-
-  <!-- ESTIMATEUR DÉSENCOMBREMENT -->
-  <div class="section-label reveal" data-fr="Estimateur de prix" data-en="Price estimator">Estimateur de prix</div>
-  <div class="reveal" id="est-desen-wrap">
-  <style>
-  .est-wrap{background:#fff;border:1px solid var(--linem);padding:2rem;margin-bottom:3rem}
-  .est-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.2rem}
-  @media(max-width:560px){.est-row{grid-template-columns:1fr}}
-  .est-field label{font-family:'DM Mono',monospace;font-size:.55rem;letter-spacing:2px;text-transform:uppercase;color:var(--ink3);display:block;margin-bottom:.4rem}
-  .est-field select{width:100%;font-family:'DM Sans',sans-serif;font-size:.82rem;color:var(--ink);background:var(--g5);border:1px solid var(--linem);padding:.6rem .8rem;appearance:none;-webkit-appearance:none;outline:none;transition:border-color .2s}
-  .est-field select:focus{border-color:var(--g2)}
-  .est-result{background:var(--g1);padding:1.5rem 2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-top:1.2rem}
-  .est-result-label{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.55)}
-  .est-result-price{font-family:'Bebas Neue',sans-serif;font-size:2.6rem;color:#fff;letter-spacing:-1px;line-height:1}
-  .est-note{font-size:.68rem;color:var(--ink3);margin-top:.8rem;line-height:1.6;font-weight:300}
-  .est-note strong{color:var(--g2)}
-
-  /* ── TRUCK VIZ ── */
-  .truck-viz{background:linear-gradient(160deg,#f7fbf8 0%,#edf5ef 100%);border:1px solid var(--linem);padding:1.4rem 1.8rem 1rem;margin-bottom:1.2rem;position:relative;overflow:hidden}
-  .truck-viz::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(42,96,50,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(42,96,50,0.04) 1px,transparent 1px);background-size:24px 24px;pointer-events:none}
-  .truck-label-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:.9rem;position:relative;z-index:1}
-  .truck-viz-label{font-family:'DM Mono',monospace;font-size:.55rem;letter-spacing:2px;text-transform:uppercase;color:var(--ink3)}
-  .truck-fill-pct{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--g2);transition:color .4s}
-  /* progress bar under label */
-  .truck-progress-track{height:4px;background:rgba(42,96,50,0.1);border-radius:2px;margin-bottom:1.1rem;overflow:hidden;position:relative;z-index:1}
-  .truck-progress-bar{height:100%;width:0%;background:linear-gradient(90deg,var(--g1),var(--g3));border-radius:2px;transition:width .8s cubic-bezier(.16,1,.3,1)}
-  /* SVG truck wrapper */
-  .truck-svg-scene{width:100%;max-width:560px;margin:0 auto;position:relative;z-index:1}
-  /* SVG items that pop in */
-  .svg-item{transition:opacity .45s ease, transform .45s cubic-bezier(.34,1.56,.64,1);opacity:0;transform:translateY(14px) scale(.85)}
-  .svg-item.visible{opacity:1;transform:translateY(0) scale(1)}
-  </style>
-
-  <div class="est-wrap">
-    <div class="est-row" style="grid-template-columns:1fr">
-      <div class="est-field">
-        <label data-fr="Volume à désencomber" data-en="Volume to remove">Volume à désencomber</label>
-        <select id="desen-vol" onchange="calcDesen()">
-          <option value="" data-fr="— Choisir un forfait —" data-en="— Choose a package —">— Choisir un forfait —</option>
-          <option value="1meuble" data-fr="1 meuble" data-en="1 piece">1 meuble</option>
-          <option value="quart" data-fr="¼ de remorque" data-en="¼ trailer">¼ de camion</option>
-          <option value="demi" data-fr="½ remorque" data-en="½ trailer">½ camion</option>
-          <option value="trois_quart" data-fr="¾ de remorque" data-en="¾ trailer">¾ de camion</option>
-          <option value="full" data-fr="Remorque complète" data-en="Full trailer">Camion complet</option>
-        </select>
-      </div>
-    </div>
-
-    <!-- TRUCK VISUAL -->
-    <div class="truck-viz" id="truck-viz" style="visibility:hidden;height:0;overflow:hidden;margin:0;padding:0">
-      <div class="truck-label-row">
-        <span class="truck-viz-label" data-fr="Capacité utilisée" data-en="Capacity used">Capacité utilisée</span>
-        <span class="truck-fill-pct" id="truck-pct">0%</span>
-      </div>
-      <div class="truck-progress-track"><div class="truck-progress-bar" id="truck-progress-bar"></div></div>
-      <div class="truck-svg-scene">
-        <svg id="truck-main-svg" viewBox="-5 10 382 90" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;overflow:visible">
-          <defs>
-            <!-- Clip items to trailer cargo interior -->
-            <clipPath id="trailerClip"><rect x="7" y="33" width="140" height="43"/></clipPath>
-            <filter id="trShadow" x="-4%" y="-8%" width="115%" height="135%">
-              <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="rgba(0,0,0,0.18)"/>
-            </filter>
-          </defs>
-
-          <!-- ===== REMORQUE (couleurs vertes Mobilo) ===== -->
-          <!-- Corps principal remorque -->
-          <rect x="5" y="45" width="145" height="33" stroke="#2C6035" stroke-width="1.5" fill="#EAF5ED"/>
-          <!-- Bande de toit verte -->
-          <rect x="5" y="45" width="145" height="8" stroke="#2C6035" stroke-width=".5" fill="#3A7D44"/>
-          <!-- Reflet toit -->
-          <rect x="7" y="46" width="141" height="3" rx="1" fill="rgba(255,255,255,0.35)"/>
-          <!-- Séparateurs verticaux -->
-          <line x1="5" y1="45" x2="5" y2="78" stroke="#2C6035" stroke-width="2"/>
-          <line x1="32" y1="53" x2="32" y2="78" stroke="rgba(44,96,53,0.28)" stroke-width=".75"/>
-          <line x1="59" y1="53" x2="59" y2="78" stroke="rgba(44,96,53,0.28)" stroke-width=".75"/>
-          <line x1="86" y1="53" x2="86" y2="78" stroke="rgba(44,96,53,0.28)" stroke-width=".75"/>
-          <line x1="113" y1="53" x2="113" y2="78" stroke="rgba(44,96,53,0.28)" stroke-width=".75"/>
-          <!-- Porte arrière -->
-          <line x1="148" y1="45" x2="148" y2="78" stroke="#2C6035" stroke-width="2"/>
-          <rect x="146" y="59" width="3" height="6" rx="1.5" fill="#3A7D44"/>
-          <!-- Label remorque -->
-          <text x="75" y="42" text-anchor="middle" font-family="'DM Mono',monospace" font-size="4.5" fill="rgba(44,96,53,0.5)" letter-spacing="1.5">MOBILO MOVING · 16ft</text>
-          <!-- Plancher remorque -->
-          <rect x="5" y="76" width="145" height="3" rx="1" fill="#1E4D26"/>
-          <!-- Roue gauche remorque -->
-          <circle r="9" cy="79" cx="30" stroke="#EAF5ED" stroke-width=".876" fill="#1a1a1a"/>
-          <circle r="6" cy="79" cx="30" fill="#111"/>
-          <circle r="3.5" cy="79" cx="30" fill="#3A7D44"/>
-          <circle r="1.2" cy="71" cx="30" fill="#555"/>
-          <circle r="1.2" cy="87" cx="30" fill="#555"/>
-          <circle r="1.2" cy="79" cx="22" fill="#555"/>
-          <circle r="1.2" cy="79" cx="38" fill="#555"/>
-          <!-- Roue droite remorque -->
-          <circle r="9" cy="79" cx="125" stroke="#EAF5ED" stroke-width=".876" fill="#1a1a1a"/>
-          <circle r="6" cy="79" cx="125" fill="#111"/>
-          <circle r="3.5" cy="79" cx="125" fill="#3A7D44"/>
-          <circle r="1.2" cy="71" cx="125" fill="#555"/>
-          <circle r="1.2" cy="87" cx="125" fill="#555"/>
-          <circle r="1.2" cy="79" cx="117" fill="#555"/>
-          <circle r="1.2" cy="79" cx="133" fill="#555"/>
-          <!-- Essieu remorque -->
-          <line x1="21" y1="79" x2="134" y2="79" stroke="#1E4D26" stroke-width=".75"/>
-
-          <!-- Barre d'attelage -->
-          <line x1="150" y1="72" x2="195" y2="72" stroke="#1E4D26" stroke-width="2"/>
-
-          <!-- ITEMS dans la remorque — base au plancher y=78, peuvent dépasser vers le haut -->
-          <g clip-path="url(#trailerClip)">
-            <!-- Plancher y=76, limite droite x=146, limite gauche x=8 -->
-
-            <!-- FRIGO: section 1 gauche, sol y=76, h=36 → top=40 -->
-            <g id="item-fridge" class="svg-item">
-              <rect x="8" y="40" width="20" height="36" rx="2" fill="#d0ebd6" stroke="#5BA368" stroke-width="1"/>
-              <line x1="8" y1="59" x2="28" y2="59" stroke="#5BA368" stroke-width="1"/>
-              <rect x="25" y="44" width="2" height="8" rx="1" fill="#3A7D44"/>
-              <rect x="25" y="61" width="2" height="6" rx="1" fill="#3A7D44"/>
-              <text x="18" y="53" text-anchor="middle" font-family="'DM Mono',monospace" font-size="3.5" fill="rgba(58,125,68,0.6)">FRIGO</text>
-            </g>
-
-            <!-- MATELAS: debout section 1 droite, sol y=76, h=36 → top=40 -->
-            <g id="item-mattress" class="svg-item">
-              <rect x="29" y="40" width="15" height="36" rx="2" fill="#A8D5B5" stroke="#5BA368" stroke-width="1"/>
-              <line x1="33" y1="40" x2="33" y2="76" stroke="rgba(58,125,68,0.22)" stroke-width=".8"/>
-              <line x1="37" y1="40" x2="37" y2="76" stroke="rgba(58,125,68,0.22)" stroke-width=".8"/>
-              <line x1="41" y1="40" x2="41" y2="76" stroke="rgba(58,125,68,0.22)" stroke-width=".8"/>
-              <line x1="29" y1="52" x2="44" y2="52" stroke="rgba(58,125,68,0.22)" stroke-width=".8"/>
-              <line x1="29" y1="63" x2="44" y2="63" stroke="rgba(58,125,68,0.22)" stroke-width=".8"/>
-            </g>
-
-            <!-- BOITE 4: sur le frigo (frigo top=40, box4 h=7 → y=33-40) -->
-            <g id="item-box4" class="svg-item">
-              <rect x="8" y="33" width="20" height="7" rx="1" fill="#C5E3CE" stroke="#5BA368" stroke-width=".8"/>
-              <line x1="18" y1="33" x2="18" y2="40" stroke="#3A7D44" stroke-width=".8"/>
-            </g>
-
-            <!-- SOFA: section 2, sol y=76, h=20 → top=56 -->
-            <g id="item-sofa" class="svg-item">
-              <rect x="46" y="62" width="38" height="9" rx="2" fill="#3A7D44" stroke="#2C6035" stroke-width=".9"/>
-              <rect x="46" y="60" width="38" height="2" rx="1" fill="#2C6035"/>
-              <rect x="46" y="71" width="38" height="5" rx="1.5" fill="#5BA368" stroke="#3A7D44" stroke-width=".8"/>
-              <rect x="48" y="62" width="16" height="9" rx="1" fill="#4A9058"/>
-              <rect x="66" y="62" width="16" height="9" rx="1" fill="#4A9058"/>
-              <rect x="47" y="75" width="4" height="1.5" rx=".7" fill="#1E4D26"/>
-              <rect x="79" y="75" width="4" height="1.5" rx=".7" fill="#1E4D26"/>
-            </g>
-
-            <!-- FAUTEUIL: sur le sofa (sofa top=60 → armchair bottom=60, h=16 → top=44) -->
-            <g id="item-armchair" class="svg-item">
-              <rect x="48" y="49" width="34" height="7" rx="2" fill="#3A7D44" stroke="#2C6035" stroke-width=".8"/>
-              <rect x="48" y="55" width="34" height="5" rx="1.5" fill="#4A9058" stroke="#3A7D44" stroke-width=".8"/>
-              <rect x="48" y="55" width="5" height="5" rx="1" fill="#3A7D44"/>
-              <rect x="77" y="55" width="5" height="5" rx="1" fill="#3A7D44"/>
-              <rect x="53" y="57" width="24" height="3" rx="1" fill="#6EB87A"/>
-            </g>
-
-            <!-- LAVEUSE: section 3, sol y=76, h=26 → top=50 -->
-            <g id="item-washer" class="svg-item">
-              <rect x="86" y="50" width="25" height="26" rx="2" fill="#d8eedd" stroke="#5BA368" stroke-width="1"/>
-              <rect x="86" y="50" width="25" height="8" rx="2" fill="#3A7D44"/>
-              <circle cx="91" cy="54" r="2" fill="rgba(255,255,255,0.5)"/>
-              <circle cx="98.5" cy="54" r="2.5" fill="rgba(255,255,255,0.3)" stroke="rgba(255,255,255,0.7)" stroke-width=".6"/>
-              <circle cx="106" cy="54" r="1.5" fill="rgba(255,255,255,0.4)"/>
-              <circle cx="98.5" cy="65.5" r="8" fill="none" stroke="#3A7D44" stroke-width="1.5"/>
-              <circle cx="98.5" cy="65.5" r="4.5" fill="rgba(168,213,181,0.4)" stroke="#5BA368" stroke-width=".8"/>
-            </g>
-
-            <!-- BOITE 3: sur laveuse (laveuse top=50, box3 h=12 → top=38) -->
-            <g id="item-box3" class="svg-item">
-              <rect x="86" y="38" width="25" height="12" rx="1" fill="#B8DEC1" stroke="#5BA368" stroke-width=".8"/>
-              <line x1="98.5" y1="38" x2="98.5" y2="50" stroke="#3A7D44" stroke-width=".9"/>
-              <line x1="86" y1="44" x2="111" y2="44" stroke="#3A7D44" stroke-width=".9"/>
-            </g>
-
-            <!-- BOITE 1: section 4, sol y=76, w=32 (x=113→145) h=16 → top=60 -->
-            <g id="item-box1" class="svg-item">
-              <rect x="113" y="60" width="32" height="16" rx="1.5" fill="#A8D5B5" stroke="#5BA368" stroke-width=".8"/>
-              <line x1="129" y1="60" x2="129" y2="76" stroke="#3A7D44" stroke-width=".9"/>
-              <line x1="113" y1="68" x2="145" y2="68" stroke="#3A7D44" stroke-width=".9"/>
-              <rect x="116" y="61.5" width="9" height="5" rx=".8" fill="rgba(255,255,255,0.6)"/>
-            </g>
-
-            <!-- BOITE 2: sur boite 1 (top=60, h=17 → top=43) -->
-            <g id="item-box2" class="svg-item">
-              <rect x="113" y="43" width="32" height="17" rx="1.5" fill="#C5E3CE" stroke="#5BA368" stroke-width=".8"/>
-              <line x1="129" y1="43" x2="129" y2="60" stroke="#3A7D44" stroke-width=".9"/>
-              <line x1="113" y1="51" x2="145" y2="51" stroke="#3A7D44" stroke-width=".9"/>
-              <rect x="116" y="44.5" width="9" height="5" rx=".8" fill="rgba(255,255,255,.7)"/>
-              <text x="122" y="49" text-anchor="middle" font-family="sans-serif" font-size="3.2" fill="#3A7D44" font-weight="bold">FRAGILE</text>
-            </g>
-
-            <!-- ARMOIRE: section 4, sol y=76, w=32, h=33 → top=43 -->
-            <g id="item-wardrobe" class="svg-item">
-              <rect x="113" y="43" width="32" height="33" rx="2" fill="#B8DEC1" stroke="#5BA368" stroke-width=".9"/>
-              <line x1="129" y1="43" x2="129" y2="76" stroke="#5BA368" stroke-width="1"/>
-              <rect x="115" y="46" width="12" height="12" rx="1" fill="none" stroke="rgba(58,125,68,0.3)" stroke-width=".7"/>
-              <rect x="130" y="46" width="12" height="12" rx="1" fill="none" stroke="rgba(58,125,68,0.3)" stroke-width=".7"/>
-              <rect x="115" y="60" width="12" height="14" rx="1" fill="none" stroke="rgba(58,125,68,0.3)" stroke-width=".7"/>
-              <rect x="130" y="60" width="12" height="14" rx="1" fill="none" stroke="rgba(58,125,68,0.3)" stroke-width=".7"/>
-              <circle cx="126" cy="53" r="1.4" fill="#3A7D44"/>
-              <circle cx="132" cy="53" r="1.4" fill="#3A7D44"/>
-              <circle cx="126" cy="68" r="1.4" fill="#3A7D44"/>
-              <circle cx="132" cy="68" r="1.4" fill="#3A7D44"/>
-            </g>
-
-            <!-- TABLE: plateau au sol, section 4 -->
-            <g id="item-table" class="svg-item">
-              <rect x="113" y="67" width="32" height="5" rx="1" fill="#8BC49A" stroke="#5BA368" stroke-width=".7"/>
-              <rect x="115" y="71" width="2.5" height="5" rx=".7" fill="#5BA368"/>
-              <rect x="139" y="71" width="2.5" height="5" rx=".7" fill="#5BA368"/>
-              <rect x="119" y="73" width="16" height="2" rx=".5" fill="#3A7D44"/>
-            </g>
-
-            <!-- TV: sur armoire (armoire top=43, tv h=13 → top=30, coupé par clip à y=33) -->
-            <g id="item-tv" class="svg-item">
-              <rect x="113" y="30" width="32" height="13" rx="2" fill="#2C3F30" stroke="#1E4D26" stroke-width=".9"/>
-              <rect x="115" y="32" width="28" height="8" rx="1" fill="rgba(168,213,181,0.12)"/>
-              <line x1="117" y1="33.5" x2="120" y2="37" stroke="rgba(255,255,255,0.15)" stroke-width="1.2" stroke-linecap="round"/>
-              <rect x="126" y="43" width="7" height="2" rx=".8" fill="#2C3F30"/>
-            </g>
-
-          </g><!-- end trailerClip -->
-
-          <!-- ===== PICKUP (translate +60 comme dans l'original, couleurs vertes) ===== -->
-          <g transform="translate(60, 0)">
-            <!-- Plateau du pickup (bed) -->
-            <rect height="32.75" width="81.5" stroke="#2C6035" stroke-width="1.5" y="45.668" x="136.41" fill="#EAF5ED"/>
-            <!-- Séparateur horizontal plateau -->
-            <line x1="137" y1="56" x2="217" y2="56" stroke="rgba(44,96,53,0.3)" stroke-width=".8"/>
-
-            <!-- Corps principal pickup (cab + forme) -->
-            <path stroke="#2C6035" stroke-width="1.5"
-              d="m304.29 72.102c-4.865 4.867-5.91 5.875-8.395 6.1-2.484 0.23-8.127 0.34-11.066 0.34l-26.309 0.113h-40.553v-44.426c0-10.812 3.121-10.826 10.123-10.826h8.658c5.633 0 12.225-0.068 15.736 1.172 2.49 0.879 2.938 1.567 4.416 2.924l17.592 17.824s29.797 0.523 29.797 8.682v18.097z"
-              fill="#3A7D44"/>
-
-            <!-- Vitre cabine -->
-            <path stroke="#2C6035" stroke-width="1.5"
-              d="m228.56 45.336c-1.496 0-2.709-1.213-2.709-2.711v-12.416c0-1.5 1.213-2.711 2.709-2.711h28.344l17.592 17.824h-13.879l-32.05 0.014z"
-              fill="rgba(180,230,215,0.45)"/>
-
-            <!-- Reflet vitre -->
-            <line y2="45.322" x1="252.51" x2="260.64" stroke="#2C6035" y1="27.498" stroke-width=".9967" fill="none"/>
-
-            <!-- Bas du pickup (bande de bas, couleur principale verte) -->
-            <path stroke="#2C6035" stroke-width=".7475"
-              d="m137.09 74.008l72.425-0.045 5.437 6.997 69.23-0.044c2.763 0 6.833-0.082 9.69-0.695 6.915-1.488 10.44-8.697 10.44-18.205h-167.23v11.992z"
-              fill="#1E4D26"/>
-
-            <!-- Passage de roue arrière -->
-            <path stroke="#2C6035" stroke-width=".7475"
-              d="m293.84 78.654l-1.447-10.809c-0.557-3.443-3.631-7.145-7.602-7.145h-12.391c-5.68 0-8.471 4.1-9.625 7.895l-2.758 10.059"
-              fill="#1E4D26"/>
-
-            <!-- Roue arrière pickup -->
-            <circle r="14.264" cy="78.314" stroke="#EAF5ED" cx="277.61" stroke-width=".876" fill="#1a1a1a"/>
-            <circle r="9" cy="78.314" cx="277.6" fill="#111"/>
-            <circle r="5.5" cy="78.314" cx="277.6" fill="#3A7D44"/>
-            <circle r="1.8" cy="64.05" cx="277.61" fill="#555"/>
-            <circle r="1.8" cy="92.58" cx="277.61" fill="#555"/>
-            <circle r="1.8" cy="78.31" cx="263.35" fill="#555"/>
-            <circle r="1.8" cy="78.31" cx="291.87" fill="#555"/>
-
-            <!-- Passage de roue avant -->
-            <path stroke="#2C6035" stroke-width=".7475"
-              d="m187.39 78.654l-1.447-10.809c-0.557-3.443-3.631-7.145-7.602-7.145h-12.391c-5.68 0-8.471 4.1-9.625 7.895l-2.758 10.059"
-              fill="#1E4D26"/>
-
-            <!-- Roue avant pickup -->
-            <circle r="14.263" cy="78.395" stroke="#EAF5ED" cx="170.98" stroke-width=".876" fill="#1a1a1a"/>
-            <circle r="9" cy="78.395" cx="170.98" fill="#111"/>
-            <circle r="5.5" cy="78.395" cx="170.98" fill="#3A7D44"/>
-            <circle r="1.8" cy="64.13" cx="170.98" fill="#555"/>
-            <circle r="1.8" cy="92.66" cx="170.98" fill="#555"/>
-            <circle r="1.8" cy="78.39" cx="156.72" fill="#555"/>
-            <circle r="1.8" cy="78.39" cx="185.24" fill="#555"/>
-
-            <!-- Feu arrière (rouge) -->
-            <path stroke="#2C6035"
-              d="m132.41 73.684c0 1.498 0.42 3.166 1.916 3.166h5.424c1.494 0 1.916-1.668 1.916-3.166v-2.254c0-1.5-0.422-3.164-1.916-3.164h-5.424c-1.496 0-1.916 1.664-1.916 3.164v2.254z"
-              fill="#1E4D26"/>
-
-            <!-- Phare avant (jaune) -->
-            <path stroke="#2C6035"
-              d="m295.57 73.684c0 1.498 0.42 3.166 1.916 3.166h10.174c1.494 0 1.916-1.668 1.916-3.166v-2.254c0-1.5-0.422-3.164-1.916-3.164h-10.174c-1.496 0-1.916 1.664-1.916 3.164v2.254z"
-              fill="rgba(255,235,80,0.95)"/>
-
-            <!-- Rétroviseur -->
-            <path stroke="#2C6035" stroke-width=".7475" stroke-linecap="round"
-              d="m304.29 55.096h-3.277c-0.662 0-0.973 0.545-1.195 1.195l1.598 8.416c0 0.662 0.537 1.195 1.199 1.195h1.676"
-              fill="#2C6035"/>
-
-            <!-- Petite vitre latérale -->
-            <path stroke="#2C6035" stroke-width=".7475"
-              d="m253.22 46.787c0 1.104 0.145 1.994 1.244 1.994h3.248c1.1 0 1.494-0.891 1.494-1.994v-5.715c0-1.102-0.395-1.99-1.494-1.99h-3.248c-1.1 0-1.244 0.889-1.244 1.99v5.715z"
-              fill="rgba(180,230,215,0.5)"/>
-
-            <!-- Lignes de bas de caisse -->
-            <line stroke-linejoin="round" x1="292.96" y2="56.08" x2="224.66" stroke="#2C6035" stroke-linecap="round" y1="56.08" stroke-width="2" fill="none"/>
-            <line stroke-linejoin="round" y2="56.08" x2="225.66" stroke="rgba(255,255,255,0.3)" stroke-linecap="round" y1="56.08" x1="286.71" fill="none"/>
-            <line stroke-linejoin="round" x1="211.25" y2="56.08" x2="141.66" stroke="#2C6035" stroke-linecap="round" y1="56.08" stroke-width="2" fill="none"/>
-            <line stroke-linejoin="round" y2="56.08" x2="145.08" stroke="rgba(255,255,255,0.3)" stroke-linecap="round" y1="56.08" x1="210.21" fill="none"/>
-          </g>
-
-          <!-- Sol et ombre -->
-          <ellipse cx="210" cy="97" rx="200" ry="4" fill="rgba(30,77,38,0.09)"/>
-          <line x1="0" y1="94" x2="510" y2="94" stroke="rgba(42,96,50,0.13)" stroke-width="1" stroke-dasharray="22,15"/>
-
-        </svg>
-      </div>
-    </div>
-
-    <p class="est-note" id="desen-note" style="display:none" data-fr="* Les taxes ne sont pas incluses. Dimensions du trailer : 16pi(L) × 7pi(l) × 4pi(H)." data-en="* Taxes not included. Trailer dimensions: 16ft(L) × 7ft(W) × 4ft(H).">* Les taxes ne sont pas incluses. Dimensions du trailer : 16pi(L) × 7pi(l) × 4pi(H).</p>
-    <div class="est-result" id="desen-result" style="display:none">
-      <div>
-        <div class="est-result-label">Estimation de prix</div>
-        <div class="est-result-price" id="desen-price">&#8212;</div>
-      </div>
-      <a href="index.html#contact" class="btn-white" style="font-size:.7rem">Obtenir un vrai devis &#x2192;</a>
-    </div>
-  </div>
-  </div>
-
-  <script>
-  // Items shown per level (ordered by visual priority / size)
-  var DESEN_LEVELS = {
-    '1meuble':     { pct:8,   price:'100$', items:['item-sofa'] },
-    'quart':       { pct:25,  price:'250$', items:['item-sofa','item-box1','item-armchair'] },
-    'demi':        { pct:50,  price:'450$', items:['item-sofa','item-box1','item-armchair','item-box2','item-fridge'] },
-    'trois_quart': { pct:75,  price:'550$', items:['item-sofa','item-box1','item-armchair','item-box2','item-fridge','item-mattress','item-washer','item-box3'] },
-    'full':        { pct:100, price:'640$', items:['item-sofa','item-box1','item-armchair','item-wardrobe','item-fridge','item-box3','item-mattress','item-washer','item-box4','item-table','item-tv'] }
-  };
-  var ALL_ITEMS = ['item-sofa','item-box1','item-armchair','item-box2','item-fridge','item-box3','item-mattress','item-washer','item-box4','item-table','item-tv','item-wardrobe'];
-
-  function calcDesen(){
-    var v = document.getElementById('desen-vol').value;
-    var viz = document.getElementById('truck-viz');
-    var note = document.getElementById('desen-note');
-    if(!v){
-      viz.style.visibility='hidden';
-      viz.style.height='0';
-      viz.style.overflow='hidden';
-      viz.style.margin='0';
-      viz.style.padding='0';
-      if(note) note.style.display='none';
-      var result = document.getElementById('desen-result');
-      if(result) result.style.display='none';
-      return;
-    }
-    var d = DESEN_LEVELS[v];
-
-    // Show truck (no display:none flash)
-    viz.style.visibility='visible';
-    viz.style.height='auto';
-    viz.style.overflow='visible';
-    viz.style.margin='';
-    viz.style.padding='';
-    if(note) note.style.display='block';
-
-    // Update pct
-    document.getElementById('truck-pct').textContent = d.pct + '%';
-    document.getElementById('truck-progress-bar').style.width = d.pct + '%';
-
-    // Afficher le prix
-    var result = document.getElementById('desen-result');
-    var priceEl = document.getElementById('desen-price');
-    if(result && priceEl) { priceEl.textContent = d.price; result.style.display = 'flex'; }
-
-    // Hide ALL items instantly
-    ALL_ITEMS.forEach(id => {
-      var el = document.getElementById(id);
-      if(el){ el.classList.remove('visible'); }
-    });
-
-    // Stagger show active items
-    setTimeout(() => {
-      d.items.forEach((id, i) => {
-        var el = document.getElementById(id);
-        if(el){
-          setTimeout(() => { el.classList.add('visible'); }, i * 90);
-        }
-      });
-    }, 60);
-  }
-  </script>
-
-  <!-- CE QU'ON ACCEPTE -->
-  <div class="section-label reveal" data-fr="Ce qu'on peut enlever" data-en="What we remove">Ce qu'on peut enlever</div>
-  <div class="checklist reveal">
-    <div class="cl-item"><span class="cl-icon">✓</span><div class="cl-text" data-fr="<strong>Meubles</strong> — Sofas, lits, armoires, tables, chaises" data-en="<strong>Furniture</strong> — Sofas, beds, wardrobes, tables, chairs"><strong>Meubles</strong> — Sofas, lits, armoires, tables, chaises</div></div>
-    <div class="cl-item"><span class="cl-icon">✓</span><div class="cl-text" data-fr="<strong>Électroménagers</strong> — Frigos, laveuses, sécheuses, micro-ondes" data-en="<strong>Appliances</strong> — Fridges, washers, dryers, microwaves"><strong>Électroménagers</strong> — Frigos, laveuses, sécheuses, micro-ondes</div></div>
-    <div class="cl-item"><span class="cl-icon">✓</span><div class="cl-text" data-fr="<strong>Déchets de rénovation</strong> — Bois, drywall, céramique, métal" data-en="<strong>Renovation debris</strong> — Wood, drywall, ceramic, metal"><strong>Déchets de rénovation</strong> — Bois, drywall, céramique, métal</div></div>
-    <div class="cl-item"><span class="cl-icon">✓</span><div class="cl-text" data-fr="<strong>Articles de marketplace</strong> — On peut aussi ramasser vos achats Facebook Marketplace" data-en="<strong>Marketplace items</strong> — We can also pick up your Facebook Marketplace purchases"><strong>Articles de marketplace</strong> — On peut aussi ramasser vos achats Facebook Marketplace</div></div>
-    <div class="cl-item"><span class="cl-icon">✓</span><div class="cl-text" data-fr="<strong>Vieux équipements</strong> — Électroniques, équipements sportifs, divers encombrants" data-en="<strong>Old equipment</strong> — Electronics, sports gear, various bulky items"><strong>Vieux équipements</strong> — Électroniques, équipements sportifs, divers encombrants</div></div>
-  </div>
-
-</div>
-
-<!-- GALERIE PHOTOS -->
-<div class="photo-section">
-  <div class="section-label reveal" data-fr="Nos réalisations" data-en="Our work">Nos réalisations</div>
-  <div class="photo-grid photo-grid-top reveal">
-    <img src="Junk_removal_2.webp" loading="lazy" decoding="async" alt="Garage encombré avant désencombrement" class="photo-item">
-    <img src="Junk_removal_3.webp" loading="lazy" decoding="async" alt="Garage vidé après désencombrement" class="photo-item">
-    <img src="Junk_removal_4.webp" loading="lazy" decoding="async" alt="Trailer rempli de débris de désencombrement" class="photo-item">
-  </div>
-  <div class="photo-grid reveal">
-    <img src="Junk_removal_1.webp" loading="lazy" decoding="async" alt="Camion chargé de meubles et encombrants" class="photo-item">
-    <img src="Junk_removal_5.webp" loading="lazy" decoding="async" alt="Pickup et trailer chargés de sacs lors d'un désencombrement" class="photo-item">
-  </div>
-  <p class="photo-caption reveal" data-fr="Désencombrement résidentiel — Gatineau · Outaouais" data-en="Residential junk removal — Gatineau · Outaouais">Désencombrement résidentiel — Gatineau · Outaouais</p>
-</div>
-
-<!-- CTA -->
-<div class="cta-band">
-  <h2>Prêt à<br>vider ?</h2>
-  <p>Appelez-nous pour un devis rapide — on s'occupe du reste.</p>
-  <div class="cta-band-btns">
-    <a href="index.html#contact" class="btn-white">Obtenir un devis →</a>
-  </div>
-</div>
-
-<footer>
-  <span class="foot-credit">© 2025 Mobilo Moving — Gatineau · Ottawa · Outaouais</span>
-  <span class="foot-credit">Site par <a href="https://agenceuio.ca" target="_blank">Agence UIO</a></span>
-</footer>
-
-<script>
-window.addEventListener('scroll', () => {
-  const pct = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
-  document.getElementById('scroll-progress').style.width = pct + '%';
-}, {passive:true});
-const obs = new IntersectionObserver(entries => {
-  entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }});
-}, {threshold:0.1});
-document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-</script>
-
-<script>
-// ── LANGUAGE SWITCHER ──────────────────────────────────────────
-const _srvBrowserLang = (navigator.language || 'fr').toLowerCase();
-const _srvUrlLang = new URLSearchParams(window.location.search).get('lang');
-let srvLang = _srvUrlLang === 'en' || (!_srvUrlLang && _srvBrowserLang.startsWith('en')) ? 'en' : 'fr';
-
-const srvTrans = {
-  fr: {
-    eyebrow: 'Service 02',
-    h1: 'Désencombrement',
-    sub: 'Meubles, électros, déchets de rénovation — on enlève tout proprement et rapidement.',
-    cta1: 'Obtenir un devis →',
-    cta2: 'Formulaire de contact',
-    ctaBandH: 'Libérez votre<br>espace ?', ctaBandP: 'Appelez-nous ou remplissez le formulaire — devis gratuit.',
-    ctaBandBtn1: 'Obtenir un devis →', ctaBandBtn2: 'Formulaire →',
-    footerCredit: '© 2026 Mobilo Moving — Gatineau · Ottawa · Outaouais',
-    navLinks: ['Accueil','Services','À propos','Zones','FAQ','Galerie','Contact'],
-  },
-  en: {
-    eyebrow: 'Service 02',
-    h1: 'Junk Removal',
-    sub: 'Furniture, appliances, renovation debris — we haul everything away cleanly and quickly.',
-    cta1: 'Get a quote →',
-    cta2: 'Contact form',
-    ctaBandH: 'Ready to clear<br>your space?', ctaBandP: 'Call us or fill out the form — free quote.',
-    ctaBandBtn1: 'Get a quote →', ctaBandBtn2: 'Form →',
-    footerCredit: '© 2026 Mobilo Moving — Gatineau · Ottawa · Outaouais',
-    navLinks: ['Home','Services','About','Zones','FAQ','Gallery','Contact'],
-  }
-};
-
-function srvApplyLang() {
-  const t = srvTrans[srvLang];
-  const set = (sel, val, html) => { const e = document.querySelector(sel); if(e){ html ? e.innerHTML=val : e.textContent=val; }};
-  set('.srv-eyebrow', t.eyebrow);
-  set('.srv-h1', t.h1);
-  set('.srv-sub', t.sub);
-  const btns = document.querySelectorAll('.hero-btns a');
-  if(btns[0]) btns[0].textContent = t.cta1;
-  if(btns[1]) btns[1].textContent = t.cta2;
-  // CTA band
-  const ctaH = document.querySelector('.cta-band h2'); if(ctaH) ctaH.innerHTML = t.ctaBandH;
-  const ctaP = document.querySelector('.cta-band p'); if(ctaP) ctaP.textContent = t.ctaBandP;
-  const ctaBtns = document.querySelectorAll('.cta-band-btns a');
-  if(ctaBtns[0]) ctaBtns[0].textContent = t.ctaBandBtn1;
-  if(ctaBtns[1]) ctaBtns[1].textContent = t.ctaBandBtn2;
-  // Footer
-  const fc = document.querySelector('.foot-credit'); if(fc) fc.textContent = t.footerCredit;
-  // Nav links
-  document.querySelectorAll('.nav-links li a').forEach((a,i) => { if(t.navLinks[i]) a.textContent = t.navLinks[i]; });
-  // Nav links — update index.html href with lang
-  document.querySelectorAll('a[href^="index.html"]').forEach(a => {
-    const base = a.getAttribute('href').split('?')[0];
-    a.href = srvLang === 'en' ? base + '?lang=en' : base;
-  });
-  // data-fr / data-en
-  document.querySelectorAll('[data-' + srvLang + ']').forEach(el => {
-    const val = el.getAttribute('data-' + srvLang);
-    if(val) el.innerHTML = val;
-  });
-  // Translate <option> elements
-  document.querySelectorAll('option[data-' + srvLang + ']').forEach(opt => {
-    opt.textContent = opt.getAttribute('data-' + srvLang);
-  });
-  const btn = document.getElementById('langBtn'); if(btn) btn.textContent = srvLang === 'fr' ? 'EN' : 'FR';
-  document.documentElement.lang = srvLang;
-}
-
-function toggleLang() {
-  srvLang = srvLang === 'fr' ? 'en' : 'fr';
-  srvApplyLang();
-  const url = new URL(window.location);
-  if(srvLang === 'en') url.searchParams.set('lang','en');
-  else url.searchParams.delete('lang');
-  try { try { history.replaceState({}, '', url); } catch(e) {} } catch(e) {}
-}
-
-window.addEventListener('DOMContentLoaded', () => {
-  const btn = document.getElementById('langBtn');
-  if(btn) btn.textContent = srvLang === 'fr' ? 'EN' : 'FR';
-  if(srvLang === 'en') srvApplyLang();
-});
-</script>
-
-<script src="https://uio-backend.onrender.com/chatbot.js?client=mobilo"></script>
+<script src="https://uio-backend.onrender.com/chatbot.js?client=mobilo" defer></script>
 
 </body>
 </html>

@@ -1,0 +1,832 @@
+/* Mobilo (themobilo.com) : le comportement du site, pour les 4 pages.
+   Sans dépendance. Tout ce qui bouge s'arrête si le visiteur a demandé moins de mouvement. */
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const navH = () => parseFloat(getComputedStyle(root).getPropertyValue('--nav-h')) || 64;
+  const smooth = () => (reduce.matches ? 'auto' : 'smooth');
+  const NB = '\u00A0';
+
+  /* ---------- Langue ----------
+     Le français est dans la page. L'anglais est dans les attributs data-en (texte) et data-en-… (attributs).
+     Le bouton EN / FR échange les deux, sans recharger la page. */
+  const Lang = (() => {
+    const ATTRS = ['aria-label', 'placeholder', 'alt', 'content', 'style', 'title'];
+    const defaut = (navigator.language || 'fr').toLowerCase().indexOf('en') === 0 ? 'en' : 'fr';
+    const suivis = [];
+    let cur = root.getAttribute('data-langue') === 'en' ? 'en' : 'fr';
+    let touche = false;
+    const echanger = to => {
+      $$('[data-en]').forEach(el => {
+        const titre = el.tagName === 'TITLE';
+        if (el.__fr === undefined) el.__fr = titre ? el.textContent : el.innerHTML;
+        const v = to === 'en' ? el.getAttribute('data-en') : el.__fr;
+        if (titre) document.title = v; else el.innerHTML = v;
+      });
+      ATTRS.forEach(a => $$('[data-en-' + a + ']').forEach(el => {
+        const k = '__fr_' + a;
+        if (el[k] === undefined) el[k] = el.getAttribute(a) || '';
+        el.setAttribute(a, to === 'en' ? el.getAttribute('data-en-' + a) : el[k]);
+      }));
+    };
+    // les liens vers les autres pages gardent la langue choisie
+    const liens = () => $$('a[href]').forEach(a => {
+      if (a.__href === undefined) a.__href = a.getAttribute('href');
+      const m = /^([a-z-]+\.html)(#.*)?$/.exec(a.__href);
+      if (m) a.setAttribute('href', m[1] + (cur === defaut ? '' : '?lang=' + cur) + (m[2] || ''));
+    });
+    const boutons = () => $$('[data-lang]').forEach(b => {
+      b.textContent = cur === 'en' ? 'FR' : 'EN';
+      b.lang = cur === 'en' ? 'fr' : 'en';
+      b.setAttribute('aria-label', cur === 'en' ? 'Version française' : 'English version');
+    });
+    const regler = (to, parVisiteur) => {
+      const change = to !== cur;
+      cur = to;
+      root.lang = to === 'en' ? 'en-CA' : 'fr-CA';
+      root.setAttribute('data-langue', to);
+      if (to === 'en' || touche) echanger(to);
+      touche = touche || to === 'en';
+      liens();
+      boutons();
+      if (parVisiteur) {
+        try { localStorage.setItem('mobilo-langue', to); } catch (_) {}
+        try {
+          const u = new URL(location.href);
+          if (to === defaut) u.searchParams.delete('lang'); else u.searchParams.set('lang', to);
+          history.replaceState(null, '', u.pathname + u.search + u.hash);
+        } catch (_) {}
+      }
+      if (change) suivis.forEach(f => f(to));
+    };
+    return {
+      get cur() { return cur; },
+      suivre(f) { suivis.push(f); },
+      regler,
+      demarrer() {
+        regler(cur, false);
+        root.classList.remove('en-attente');
+        $$('[data-lang]').forEach(b => b.addEventListener('click', () => {
+          regler(cur === 'en' ? 'fr' : 'en', true);
+          dispatchEvent(new Event('resize'));
+        }));
+      }
+    };
+  })();
+  const t = (fr, en) => (Lang.cur === 'en' ? en : fr);
+  Lang.demarrer();
+
+  /* ---------- Chiffres qui roulent ---------- */
+  const ODO = (() => {
+    const isD = c => c >= '0' && c <= '9';
+    const STRIP = '<span> </span>' + '0123456789'.split('').map(d => '<span>' + d + '</span>').join('');
+    const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const groups = s => {
+      const out = [];
+      let cur = null;
+      for (let i = 0; i < s.length; i++) {
+        const c = s[i];
+        const sep = (c === '\u00A0' || c === '\u202F' || c === ' ') && cur && cur.num && isD(s[i + 1] || '');
+        const num = isD(c) || !!sep;
+        if (!cur || cur.num !== num) { cur = { num, t: '' }; out.push(cur); }
+        cur.t += c;
+      }
+      return out;
+    };
+    // from : 'prev' (depuis la valeur affichée), 'blank' (depuis le vide), sinon sans animation ; hold : prépare sans rouler
+    const set = (el, str, from, hold) => {
+      const prev = el.__odo;
+      el.__odo = str;
+      el.dataset.final = str;
+      if (!from || reduce.matches) { el.textContent = str; return; }
+      const g1 = groups(str);
+      const g0 = from === 'prev' && prev != null ? groups(prev) : [];
+      const same = g0.length === g1.length && g0.every((g, i) => g.num === g1[i].num);
+      let html = '';
+      const targets = [];
+      g1.forEach((g, gi) => {
+        if (!g.num) { html += '<span class="odo__t">' + esc(g.t) + '</span>'; return; }
+        const nd = g.t.replace(/\D/g, '');
+        const od = same ? g0[gi].t.replace(/\D/g, '') : '';
+        let di = 0;
+        for (const c of g.t) {
+          if (!isD(c)) { html += '<span class="odo__t">' + c + '</span>'; continue; }
+          const oi = od.length - (nd.length - di);
+          const start = oi >= 0 ? +od[oi] + 1 : 0;
+          html += '<span class="odo__c"><span class="odo__s" style="--v:' + start + '">' + STRIP + '</span></span>';
+          targets.push(+c + 1);
+          di++;
+        }
+      });
+      el.innerHTML = html;
+      if (hold) return;
+      const strips = el.querySelectorAll('.odo__s');
+      void el.offsetWidth;
+      strips.forEach((s, i) => { s.style.transitionDelay = (i * 45) + 'ms'; s.style.setProperty('--v', targets[i]); });
+    };
+    return { set };
+  })();
+
+  /* ---------- Haut de page : animations d’entrée retirées une fois finies ---------- */
+  const hero = $('.hero');
+  if (hero) hero.addEventListener('animationend', e => { e.target.style.animation = 'none'; });
+
+  /* ---------- Barre du haut : sombre ou claire selon la section dessous, lien de la section en cours ---------- */
+  const nav = $('[data-nav]');
+  const darkZones = $$('[data-dark]');
+  const meta = $('meta[name="theme-color"]');
+  let navRaf = 0;
+  const onNav = () => {
+    navRaf = 0;
+    nav.classList.toggle('is-scrolled', scrollY > 4);
+    const y = navH() / 2;
+    const dark = darkZones.some(z => { const r = z.getBoundingClientRect(); return r.top <= y && r.bottom > y; });
+    if (nav.classList.contains('is-light') === dark) {
+      nav.classList.toggle('is-light', !dark);
+      if (meta) meta.setAttribute('content', dark ? '#16301F' : '#FFFFFF');
+    }
+  };
+  addEventListener('scroll', () => { if (!navRaf) navRaf = requestAnimationFrame(onNav); }, { passive: true });
+  addEventListener('resize', onNav);
+  onNav();
+
+  // page d'accueil seulement : le lien de la section visible est souligné
+  if (!$('.nav__links [aria-current="page"]') && 'IntersectionObserver' in window) {
+    const navLinks = $$('.nav__links a').filter(a => (a.getAttribute('href') || '').charAt(0) === '#');
+    const byId = new Map(navLinks.map(a => [a.getAttribute('href').slice(1), a]));
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        navLinks.forEach(l => l.classList.remove('is-current'));
+        const a = byId.get(e.target.id);
+        if (a) a.classList.add('is-current');
+      });
+    }, { rootMargin: '-45% 0px -54% 0px' });
+    ['hero', 'cta', ...byId.keys()].forEach(id => { const s = document.getElementById(id); if (s) spy.observe(s); });
+  }
+
+  /* ---------- Menu (téléphone) ---------- */
+  const menuBtn = $('.menu-btn'), menu = $('#menu');
+  const menuOuvert = () => menuBtn.getAttribute('aria-expanded') === 'true';
+  const setMenu = open => {
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? t('Fermer le menu', 'Close menu') : t('Ouvrir le menu', 'Open menu'));
+    if (open) { menu.hidden = false; requestAnimationFrame(() => menu.classList.add('is-open')); }
+    else { menu.classList.remove('is-open'); menu.hidden = true; }
+  };
+  menuBtn.addEventListener('click', () => setMenu(!menuOuvert()));
+  menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menuOuvert()) { setMenu(false); menuBtn.focus(); }
+  });
+  addEventListener('resize', () => { if (menuOuvert() && getComputedStyle(menuBtn).display === 'none') setMenu(false); });
+  Lang.suivre(() => setMenu(menuOuvert()));
+  setMenu(false);
+
+  /* ---------- Barre d’appel fixe (téléphone) : cachée quand un bouton d’appel ou le formulaire est déjà à l’écran ---------- */
+  const callbar = $('[data-callbar]');
+  if (callbar && 'IntersectionObserver' in window) {
+    const seen = new Set();
+    const cbIO = new IntersectionObserver(entries => {
+      entries.forEach(e => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+      callbar.classList.toggle('is-hidden', seen.size > 0);
+    });
+    $$('[data-cta-watch], .formbox').forEach(el => cbIO.observe(el));
+  }
+
+  /* ---------- Parallaxe douce des photos (18 px au plus de chaque côté) ---------- */
+  const pxEls = $$('[data-px]');
+  if (pxEls.length && 'IntersectionObserver' in window) {
+    const vis = new Set();
+    let pxRaf = 0;
+    const runPx = () => {
+      pxRaf = 0;
+      if (reduce.matches) return;
+      const vh = innerHeight;
+      vis.forEach(el => {
+        const r = el.parentElement.getBoundingClientRect();
+        const c = clamp((r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2), -1, 1);
+        el.style.transform = 'translate3d(0,' + (-c * (+el.dataset.px || 14)).toFixed(2) + 'px,0)';
+      });
+    };
+    const pio = new IntersectionObserver(es => {
+      es.forEach(e => { const el = e.target.__px; if (e.isIntersecting) vis.add(el); else vis.delete(el); });
+      if (!pxRaf) pxRaf = requestAnimationFrame(runPx);
+    }, { rootMargin: '12% 0px' });
+    pxEls.forEach(el => { el.parentElement.__px = el; pio.observe(el.parentElement); });
+    addEventListener('scroll', () => { if (!pxRaf) pxRaf = requestAnimationFrame(runPx); }, { passive: true });
+    addEventListener('resize', runPx);
+  }
+
+  /* ---------- Avant / après ---------- */
+  const baEls = $$('[data-ba]');
+  const baApi = new Map();
+  baEls.forEach(el => {
+    const range = $('.ba__range', el);
+    let drag = null;
+    const api = {
+      user: false,
+      set(v) {
+        v = clamp(v, 0, 100);
+        el.style.setProperty('--ba', v.toFixed(2));
+        range.value = String(Math.round(v));
+        range.setAttribute('aria-valuetext', t(Math.round(v) + NB + '% de l’avant visible', Math.round(v) + '% of the before photo showing'));
+      }
+    };
+    baApi.set(el, api);
+    const fromEvent = e => { const r = el.getBoundingClientRect(); api.set((e.clientX - r.left) / r.width * 100); };
+    const touched = () => { api.user = true; el.classList.remove('hint'); };
+    el.addEventListener('dragstart', e => e.preventDefault());
+    el.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      drag = { id: e.pointerId, x: e.clientX, moved: false, mouse: e.pointerType === 'mouse' };
+      if (drag.mouse) { el.setPointerCapture(e.pointerId); el.classList.add('is-drag'); fromEvent(e); touched(); }
+    });
+    el.addEventListener('pointermove', e => {
+      if (!drag || drag.id !== e.pointerId) return;
+      if (!drag.moved && Math.abs(e.clientX - drag.x) > 4) {
+        drag.moved = true;
+        try { el.setPointerCapture(e.pointerId); } catch (_) {}
+        el.classList.add('is-drag');
+      }
+      if (drag.mouse || drag.moved) { fromEvent(e); touched(); }
+    });
+    const end = e => {
+      if (drag && e.type === 'pointerup' && !drag.mouse && !drag.moved) { fromEvent(e); touched(); }
+      drag = null; el.classList.remove('is-drag');
+    };
+    el.addEventListener('pointerup', end);
+    el.addEventListener('pointercancel', end);
+    range.addEventListener('input', () => { api.set(+range.value); touched(); });
+    api.set(50);
+  });
+
+  // hors de la vitrine des services (page Désencombrement) : la poignée bouge une fois, pour montrer qu'elle glisse
+  if ('IntersectionObserver' in window) baEls.filter(el => !el.closest('[data-svc]')).forEach(el => {
+    const api = baApi.get(el);
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => {
+        if (e.isIntersecting && !reduce.matches && !api.user) { el.classList.add('hint'); io.disconnect(); }
+      });
+    }, { threshold: 0.6 });
+    io.observe(el);
+    el.addEventListener('animationend', () => el.classList.remove('hint'));
+  });
+
+  /* ---------- Services : vitrine collante ---------- */
+  const svc = $('[data-svc]');
+  if (svc) {
+    const texts = $$('.svc__text', svc);
+    const medias = $$('.svc__media', svc);
+    const baEl = $('[data-ba]', svc);
+    const ba = baEl ? baApi.get(baEl) : null;
+    const mq = matchMedia('(min-width: 960px) and (min-height: 600px)');
+    const bounds = [0, 0.25, 0.75, 1];
+    const targets = [0.02, 0.27, 0.8];
+    let on = false, cur = -1, top0 = 0, D = 1, raf = 0;
+
+    const measure = () => {
+      const r = svc.getBoundingClientRect();
+      top0 = r.top + scrollY;
+      D = Math.max(1, svc.offsetHeight - (innerHeight - navH()));
+      svc.style.removeProperty('--spec-h');
+      if (on) {
+        const h = Math.max(...$$('.svc__spec', svc).map(s => s.scrollHeight));
+        svc.style.setProperty('--spec-h', Math.ceil(h) + 'px');
+      }
+    };
+    const setActive = i => {
+      if (i === cur) return;
+      cur = i;
+      texts.forEach((t, k) => t.classList.toggle('is-on', k === i));
+      medias.forEach((m, k) => m.classList.toggle('is-on', k === i));
+      if (ba && i !== 1) ba.user = false;
+    };
+    const update = () => {
+      raf = 0;
+      if (!on) return;
+      const p = clamp((scrollY + navH() - top0) / D, 0, 1);
+      const i = p < bounds[1] ? 0 : p < bounds[2] ? 1 : 2;
+      setActive(i);
+      texts.forEach((t, k) => {
+        const lp = clamp((p - bounds[k]) / (bounds[k + 1] - bounds[k]), 0, 1);
+        t.style.setProperty('--p', lp.toFixed(4));
+      });
+      if (ba && !ba.user) {
+        if (reduce.matches) { ba.set(50); return; }
+        const w = clamp((p - 0.3) / 0.22, 0, 1);
+        const e = 1 - Math.pow(1 - w, 3);
+        ba.set(100 - 50 * e);
+      }
+    };
+    const onScroll = () => { if (on && !raf) raf = requestAnimationFrame(update); };
+    const grid = $('.svc__grid', svc);
+    const foot = $('.svc__foot', svc);
+    const fits = () => {
+      let need = foot.offsetHeight + 16, more = 0;
+      texts.forEach(t => {
+        const m = $('.svc__more', t);
+        need += t.offsetHeight - m.offsetHeight;
+        more = Math.max(more, m.firstElementChild.scrollHeight);
+      });
+      const room = grid.clientHeight;
+      const spec = parseFloat(svc.style.getPropertyValue('--spec-h')) || 0;
+      return need + more <= room && room - spec - 12 >= 240;
+    };
+    const setMode = () => {
+      on = mq.matches && !document.documentElement.classList.contains('capture');
+      svc.classList.toggle('is-show', on);
+      if (on) {
+        measure();
+        if (!fits()) { on = false; svc.classList.remove('is-show'); }
+      }
+      if (!on) {
+        texts.forEach(t => { t.classList.remove('is-on'); t.style.removeProperty('--p'); });
+        medias.forEach(m => m.classList.remove('is-on'));
+        cur = -1;
+        if (ba) ba.set(50);
+        svc.style.removeProperty('--spec-h');
+        return;
+      }
+      update();
+    };
+    texts.forEach((t, k) => t.addEventListener('click', e => {
+      if (!on || e.target.closest('a')) return;
+      scrollTo({ top: top0 - navH() + targets[k] * D + 1, behavior: smooth() });
+    }));
+    svc.addEventListener('focusin', e => {
+      if (!on) return;
+      const host = e.target.closest('.svc__text, .svc__media');
+      if (!host) return;
+      const k = +host.dataset.i;
+      if (k !== cur) scrollTo({ top: top0 - navH() + targets[k] * D + 1, behavior: 'instant' });
+    });
+    addEventListener('scroll', onScroll, { passive: true });
+    let rz = 0;
+    addEventListener('resize', () => { if (!rz) rz = requestAnimationFrame(() => { rz = 0; setMode(); }); });
+    mq.addEventListener('change', setMode);
+    new ResizeObserver(() => { if (on) { measure(); update(); } }).observe(document.body);
+    setMode();
+    if (document.fonts) document.fonts.ready.then(setMode);
+
+    if (baEl && 'IntersectionObserver' in window) {
+      const hio = new IntersectionObserver(es => {
+        es.forEach(e => {
+          if (e.isIntersecting && !on && !reduce.matches && !ba.user) { baEl.classList.add('hint'); hio.disconnect(); }
+        });
+      }, { threshold: 0.6 });
+      hio.observe(baEl);
+      baEl.addEventListener('animationend', () => baEl.classList.remove('hint'));
+    }
+  }
+
+  /* ---------- Contrôles segmentés ---------- */
+  const placeThumb = seg => {
+    const t = $('.seg__thumb', seg);
+    const input = $('input:checked', seg);
+    if (!t || !input || !seg.offsetParent) return;
+    const lab = input.closest('label');
+    t.style.width = lab.offsetWidth + 'px';
+    t.style.height = lab.offsetHeight + 'px';
+    t.style.transform = `translate(${lab.offsetLeft}px, ${lab.offsetTop}px)`;
+    if (!seg.classList.contains('is-ready')) requestAnimationFrame(() => seg.classList.add('is-ready'));
+  };
+  const segs = $$('[data-seg]');
+  segs.forEach(seg => {
+    seg.addEventListener('change', () => placeThumb(seg));
+    new ResizeObserver(() => placeThumb(seg)).observe(seg);
+    placeThumb(seg);
+  });
+
+  /* ---------- La remorque : la charge glisse depuis la droite, se pose, la jauge monte ---------- */
+  const rigEl = $('[data-rig]');
+  const Rig = rigEl ? (() => {
+    const items = $$('.it', rigEl);
+    const sprung = $$('.sprung', rigEl);
+    const tagNum = $('[data-gauge-num]', rigEl);
+    const F = [0.12, 0.25, 0.5, 0.75, 1];
+    const TAG = () => (Lang.cur === 'en' ? ['1 item', '25%', '50%', '75%', '100%'] : ['1 meuble', '25 %', '50 %', '75 %', '100 %']).map(s => s.replace(' ', NB));
+    let level = 2, rot = 0, boxes = null;
+    const bbox = () => {
+      if (!boxes) boxes = items.map(it => { try { const b = it.getBBox(); return b.width ? b : null; } catch (_) { return null; } });
+      return boxes;
+    };
+    const stopAll = () => rigEl.querySelectorAll('.it, .tr-trail, .sprung').forEach(el => el.getAnimations().forEach(a => a.cancel()));
+    const go = (L, animate) => {
+      const prev = level;
+      level = L;
+      stopAll();
+      items.forEach(it => it.classList.toggle('is-in', +it.dataset.l <= L));
+      if (!animate) rigEl.style.transition = 'none';
+      rigEl.style.setProperty('--f', L < 0 ? 0 : F[L]);
+      if (!animate) { void getComputedStyle(rigEl).getPropertyValue('--f'); void rigEl.offsetWidth; rigEl.style.transition = ''; }
+      rigEl.dataset.level = String(L);
+      if (L >= 0) ODO.set(tagNum, TAG()[L], animate ? (prev >= 0 ? 'prev' : 'blank') : null);
+      if (!animate || prev === L) return;
+      const up = L > prev;
+      if (reduce.matches) {
+        items.forEach(it => {
+          const l = +it.dataset.l;
+          if (l > Math.min(prev, L) && l <= Math.max(prev, L)) it.animate([{ opacity: up ? 0 : 1 }, { opacity: up ? 1 : 0 }], { duration: 240, fill: 'backwards' });
+        });
+        return;
+      }
+      rot += up ? -90 : 90;
+      rigEl.style.setProperty('--rot', rot + 'deg');
+      const B = bbox();
+      let land = 0;
+      let k = 0;
+      items.forEach((it, i) => {
+        const l = +it.dataset.l;
+        if (!(l > prev && l <= L)) return;
+        const x0 = B[i] ? B[i].x : 300;
+        const dx = Math.round(660 - x0);
+        const delay = 40 + k * 80;
+        const dur = Math.round(760 + Math.min(300, dx * 0.55));
+        it.animate([
+          { transform: `translate(${dx}px,-13px)`, opacity: 0, easing: 'cubic-bezier(.3,.6,.4,1)' },
+          { transform: `translate(${Math.round(dx * 0.78)}px,-13px)`, opacity: 1, offset: 0.1, easing: 'cubic-bezier(.16,1,.3,1)' },
+          { transform: 'translate(0px,-13px)', offset: 0.64, easing: 'cubic-bezier(.55,0,.9,.45)' },
+          { transform: 'translate(0px,1.6px)', offset: 0.78, easing: 'cubic-bezier(.25,.8,.3,1)' },
+          { transform: 'translate(0px,-2.6px)', offset: 0.89, easing: 'cubic-bezier(.45,0,.55,1)' },
+          { transform: 'translate(0px,0px)', opacity: 1 }
+        ], { duration: dur, delay, fill: 'backwards' });
+        const tr = $('.tr-trail', it);
+        if (tr) tr.animate([{ opacity: 0 }, { opacity: 1, offset: 0.1 }, { opacity: 0.85, offset: 0.48 }, { opacity: 0, offset: 0.68 }], { duration: dur, delay, fill: 'backwards' });
+        land = Math.max(land, delay + dur * 0.78);
+        k++;
+      });
+      let j = 0;
+      for (let i = items.length - 1; i >= 0; i--) {
+        const it = items[i], l = +it.dataset.l;
+        if (!(l > L && l <= prev)) continue;
+        it.animate([
+          { transform: 'translate(0px,0px)', opacity: 1 },
+          { transform: 'translate(0px,-9px)', opacity: 1, offset: 0.22 },
+          { transform: 'translate(260px,-12px)', opacity: 0 }
+        ], { duration: 560, delay: j * 55, easing: 'cubic-bezier(.55,0,.75,.3)', fill: 'backwards' });
+        j++;
+      }
+      // la caisse plie un peu sous le poids quand la charge se pose (ou remonte quand on la vide)
+      sprung.forEach(s => s.animate(up
+        ? [{ transform: 'translateY(0px)' }, { transform: 'translateY(2px)', offset: 0.35 }, { transform: 'translateY(-.6px)', offset: 0.7 }, { transform: 'translateY(0px)' }]
+        : [{ transform: 'translateY(0px)' }, { transform: 'translateY(-1.4px)', offset: 0.4 }, { transform: 'translateY(0px)' }],
+        { duration: 520, delay: up ? land : 140, easing: 'ease-out' }));
+    };
+    return { go, get level() { return level; }, relabel() { if (level >= 0) ODO.set(tagNum, TAG()[level], null); } };
+  })() : null;
+
+  /* ---------- Estimateur ----------
+     Les formules sont celles de Mobilo (à changer ici seulement s'ils changent leurs prix) :
+     déménagement = fourchette selon le logement + 3 $ par km ; désencombrement = prix selon le volume ;
+     petite livraison = prix selon le nombre d'items + 2 $ par km au-delà de 25 km. */
+  const est = $('[data-est]');
+  if (est) {
+    const BASE = [[300, 500], [400, 750], [700, 1200], [875, null]];
+    const VOL = [100, 250, 450, 550, 640];
+    const ITEMS = [140, 160, 175];
+    const KM_DEM = 3, KM_LIV = 2, KM_INCLUS = 25, LONGUE = 100;
+    const tailles = () => ['Studio / 1½', '2½ / 3½', '4½ / 5½', t('6½ et plus', '6½ and up')];
+    const volumes = () => [t('1 meuble', '1 item'), t('¼ de remorque', '¼ trailer'), t('½ remorque', '½ trailer'), t('¾ de remorque', '¾ trailer'), t('Remorque pleine', 'Full trailer')];
+    const money = n => {
+      n = Math.round(n);
+      return Lang.cur === 'en' ? '$' + n.toLocaleString('en-CA') : n.toLocaleString('fr-CA').replace(/\s/g, NB) + NB + '$';
+    };
+    const fourchette = (lo, hi, plus) => (hi != null ? money(lo) + ' – ' + money(hi) : plus ? money(lo) + t(' et plus', ' and up') : money(lo));
+
+    const form = $('.est__controls', est);
+    const panels = $$('[data-panel]', est);
+    const kmWrap = $('[data-km]', est);
+    const kmRange = $('#km-range', est);
+    const kmInput = $('#km', est);
+    const kmHint = $('[data-km-hint]', est);
+    const priceEl = $('[data-price]', est);
+    const liveEl = $('[data-price-live]', est);
+    const calcEl = $('[data-calc]', est);
+    const val = name => ($('input[name="' + name + '"]:checked', form) || {}).value;
+    const type = () => est.dataset.type || val('type');
+    const km = () => {
+      if (!kmInput) return 0;
+      const v = parseInt(kmInput.value, 10);
+      return Number.isFinite(v) ? clamp(v, 0, 500) : 0;
+    };
+    const syncRange = v => {
+      kmRange.value = String(clamp(v, 0, 100));
+      kmRange.style.setProperty('--p', clamp(v, 0, 100) + '%');
+    };
+    const compute = () => {
+      const ty = type();
+      const d = km();
+      if (ty === 'dem') {
+        const i = +val('taille');
+        const a = BASE[i][0], b = BASE[i][1];
+        const rows = [
+          [t('Logement ', 'Home size ') + tailles()[i], fourchette(a, b, b == null)],
+          ['Distance' + t(' : ', ': ') + d + NB + 'km × ' + money(KM_DEM), '+' + NB + money(d * KM_DEM)]
+        ];
+        if (d > LONGUE) rows.push([t('Plus de 100 km', 'Over 100 km'), t('longue distance : sur demande', 'long distance: on request')]);
+        return { lo: a + d * KM_DEM, hi: b == null ? null : b + d * KM_DEM, plus: b == null, rows };
+      }
+      if (ty === 'deb') {
+        const v = +val('volume');
+        return { lo: VOL[v], hi: null, plus: false, rows: [['Volume', volumes()[v]]] };
+      }
+      const n = +val('items');
+      const extra = Math.max(0, d - KM_INCLUS) * KM_LIV;
+      const rows = [[n + t(' article', ' item') + (n > 1 ? 's' : ''), money(ITEMS[n - 1])]];
+      rows.push(d > KM_INCLUS
+        ? [(d - KM_INCLUS) + NB + 'km × ' + money(KM_LIV) + t(' (25 km inclus)', ' (25 km included)'), '+' + NB + money(extra)]
+        : ['Distance' + t(' : ', ': ') + d + NB + 'km', t('inclus', 'included')]);
+      return { lo: ITEMS[n - 1] + extra, hi: null, plus: false, rows };
+    };
+    const fit = () => {
+      priceEl.style.fontSize = '';
+      const max = parseFloat(getComputedStyle(priceEl).fontSize);
+      const avail = priceEl.clientWidth;
+      const need = priceEl.scrollWidth;
+      if (need > avail && avail > 0) priceEl.style.fontSize = Math.floor(max * avail / need) + 'px';
+    };
+    const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const render = (r, animate) => {
+      const final = fourchette(r.lo, r.hi, r.plus);
+      liveEl.textContent = final;
+      calcEl.innerHTML = r.rows.map(x => '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>').join('');
+      if (priceEl.dataset.final === final && priceEl.__odo != null) return;
+      ODO.set(priceEl, final, animate ? 'prev' : null);
+      fit();
+    };
+    let lastType = type();
+    const update = animate => {
+      const ty = type();
+      panels.forEach(p => { p.hidden = p.dataset.panel !== ty; });
+      if (kmWrap) {
+        kmWrap.hidden = ty === 'deb';
+        kmHint.textContent = ty === 'liv'
+          ? t('Distance entre le vendeur et chez vous. 25 km inclus, puis 2 $ par kilomètre.', 'Distance from the seller to your place. 25 km included, then $2 per kilometre.').replace(/ (km|\$)/g, NB + '$1')
+          : t('Distance entre les deux adresses. 3 $ par kilomètre.', 'Distance between the two addresses. $3 per kilometre.').replace(/ (km|\$)/g, NB + '$1');
+      }
+      render(compute(), animate);
+      if (Rig && ty === 'deb') {
+        const L = +val('volume');
+        if (animate && lastType !== 'deb') { Rig.go(-1, false); Rig.go(L, true); }
+        else if (L !== Rig.level) Rig.go(L, animate);
+      }
+      lastType = ty;
+      $$('[data-seg]', est).forEach(placeThumb);
+    };
+    form.addEventListener('change', e => { if (e.target.type === 'radio') update(true); });
+    if (kmRange) {
+      kmRange.addEventListener('input', () => { kmInput.value = kmRange.value; syncRange(+kmRange.value); update(false); });
+      kmInput.addEventListener('input', () => { syncRange(km()); update(false); });
+      kmInput.addEventListener('blur', () => { kmInput.value = String(km()); });
+    }
+    addEventListener('resize', fit);
+    Lang.suivre(() => { priceEl.__odo = null; if (Rig) Rig.relabel(); update(false); });
+    // le bouton « Obtenir mon vrai devis » choisit déjà le bon service dans le formulaire
+    const cta = $('[data-est-cta]', est);
+    if (cta) cta.addEventListener('click', () => {
+      const r = $('[data-form] input[name="Service"][data-code="' + type() + '"]');
+      if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }
+    });
+    update(false);
+    if (Rig && type() === 'deb') Rig.relabel();
+  }
+
+  /* ---------- Avis : défilement par flèches ---------- */
+  const sc = $('.avis__scroller');
+  if (sc) {
+    const prev = $('[data-prev]'), next = $('[data-next]');
+    const stepW = () => {
+      const c = $('.review', sc);
+      const gap = parseFloat(getComputedStyle($('.avis__list', sc)).columnGap) || 16;
+      return c ? c.getBoundingClientRect().width + gap : sc.clientWidth * 0.8;
+    };
+    const go = dir => sc.scrollBy({ left: dir * stepW(), behavior: smooth() });
+    prev.addEventListener('click', () => go(-1));
+    next.addEventListener('click', () => go(1));
+    sc.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+    });
+    let raf = 0;
+    const state = () => {
+      raf = 0;
+      prev.disabled = sc.scrollLeft <= 4;
+      next.disabled = sc.scrollLeft >= sc.scrollWidth - sc.clientWidth - 4;
+    };
+    sc.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(state); }, { passive: true });
+    addEventListener('resize', state);
+    state();
+  }
+
+  /* ---------- Demande de devis : 3 étapes, puis l'envoi ----------
+     data-envoi : l'adresse Formspree qui envoie la demande à Mobilo par courriel.
+     data-copie : une copie pour « Vos demandes » de l'espace client (Agence UIO), sans jamais bloquer l'envoi.
+     Sans data-envoi (aperçu, démonstration), rien ne part : on montre seulement l'écran de fin. */
+  const f = $('[data-form]');
+  if (f) {
+    const steps = $$('.step', f);
+    const etapes = $('[data-etapes]', f);
+    const noms = $$('.etapes__noms li', f);
+    const now = $('[data-step-now]', f);
+    const back = $('[data-back]', f);
+    const next = $('[data-next]', f);
+    const fail = $('[data-fail]', f);
+    const done = $('[data-done]');
+    const again = $('[data-again]');
+    const groups = $$('[data-group]', f);
+    const choice = $('[data-choice]', f);
+    const NOMS = [['Vos coordonnées', 'Your details'], ['Les détails', 'The job'], ['La date', 'The date']];
+    let s = 0, occupe = false;
+    f.noValidate = true;
+
+    const service = () => { const r = $('input[name="Service"]:checked', f); return r ? r.dataset.code : ''; };
+    const setGroups = () => {
+      const v = service();
+      groups.forEach(g => { g.disabled = g.dataset.group !== v; });
+    };
+    const libelles = () => {
+      now.textContent = t('Étape ' + (s + 1) + ' sur 3 : ' + NOMS[s][0], 'Step ' + (s + 1) + ' of 3: ' + NOMS[s][1]);
+      next.textContent = occupe ? t('Envoi…', 'Sending…') : s === 2 ? t('Envoyer la demande', 'Send request') : t('Continuer', 'Continue');
+    };
+    const show = (n, focus) => {
+      s = n;
+      steps.forEach((st, i) => {
+        st.hidden = i !== n;
+        if (i === n && focus) { st.classList.remove('is-enter'); void st.offsetWidth; st.classList.add('is-enter'); }
+      });
+      etapes.style.setProperty('--n', n);
+      noms.forEach((li, i) => li.classList.toggle('is-on', i === n));
+      back.hidden = n === 0;
+      fail.hidden = true;
+      libelles();
+      if (focus) {
+        const cible = n === 0 ? $('#f-nom', f) : $$('.input', steps[n]).find(el => !el.matches(':disabled'));
+        if (cible) cible.focus({ preventScroll: true });
+        const top = f.getBoundingClientRect().top;
+        if (top < navH() || top > innerHeight * 0.6) scrollTo({ top: scrollY + top - navH() - 24, behavior: smooth() });
+      }
+    };
+    const errFor = el => document.getElementById(el.getAttribute('aria-describedby') || '');
+    const setErr = (el, bad) => {
+      el.setAttribute('aria-invalid', bad ? 'true' : 'false');
+      const e = errFor(el); if (e) e.hidden = !bad;
+    };
+    const check = el => {
+      const v = el.value.trim();
+      if (el.dataset.phone !== undefined) return v.replace(/\D/g, '').length >= 10;
+      if (el.dataset.email !== undefined) return !v || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+      return !(el.required || el.dataset.requis !== undefined) || v.length > 0;
+    };
+    const validate = n => {
+      let firstBad = null;
+      if (n === 0) {
+        const ok = !!service();
+        choice.setAttribute('aria-invalid', ok ? 'false' : 'true');
+        $('#err-service', f).hidden = ok;
+        if (!ok) firstBad = $('input[name="Service"]', f);
+      }
+      $$('input.input, textarea.input', steps[n]).forEach(el => {
+        if (el.matches(':disabled')) return;
+        const ok = check(el);
+        setErr(el, !ok);
+        if (!ok && !firstBad) firstBad = el;
+      });
+      if (firstBad) firstBad.focus();
+      return !firstBad;
+    };
+    const val = id => { const el = $('#' + id, f); return el ? el.value.trim() : ''; };
+    // Les noms des champs et leur ordre sont ceux que Mobilo reçoit depuis le début : ne pas les changer.
+    const demande = () => {
+      const code = service();
+      const en = Lang.cur === 'en';
+      const libelle = code === 'deb' ? (en ? 'Junk removal' : 'Désencombrement')
+        : code === 'liv' ? (en ? 'Small delivery' : 'Petite livraison')
+        : (en ? 'Moving' : 'Déménagement');
+      const nom = val('f-nom');
+      const d = {
+        _subject: 'Nouvelle demande — ' + nom + ' (' + libelle + ')',
+        'Nom': nom,
+        'Téléphone': val('f-tel'),
+        'Courriel': val('f-mail') || '—',
+        'Service': libelle
+      };
+      if (code === 'deb') {
+        d['Adresse ramassage'] = val('f-ram');
+        d['Items à ramasser'] = val('f-quoi');
+      } else if (code === 'liv') {
+        d['Ramassage chez'] = val('f-pick');
+        d['Item à livrer'] = val('f-item');
+        d['Adresse livraison'] = val('f-livr');
+        d['Étage livraison'] = val('f-livr-etage');
+      } else {
+        d['Adresse départ'] = val('f-dep');
+        d['Type départ'] = val('f-dep-type');
+        d['Étage départ'] = val('f-dep-etage');
+        d['Adresse destination'] = val('f-dest');
+        d['Type destination'] = val('f-dest-type');
+        d['Étage destination'] = val('f-dest-etage');
+        d['Nombre de boîtes'] = val('f-boites') || 'Non précisé';
+        d['Meubles principaux'] = val('f-meubles') || '—';
+      }
+      d['Date souhaitée'] = val('f-date') || '—';
+      d['Heure'] = val('f-heure') || 'Flexible';
+      d['Notes'] = val('f-notes') || '—';
+      return d;
+    };
+    const fini = () => {
+      f.hidden = true;
+      done.hidden = false;
+      done.focus({ preventScroll: true });
+      const top = done.getBoundingClientRect().top;
+      if (top < navH() || top > innerHeight * 0.6) scrollTo({ top: scrollY + top - navH() - 80, behavior: smooth() });
+    };
+    const envoyer = async () => {
+      const url = f.dataset.envoi;
+      const piege = $('[data-piege]', f);
+      if (!url || (piege && piege.value)) { fini(); return; }
+      const d = demande();
+      occupe = true;
+      next.setAttribute('aria-busy', 'true');
+      fail.hidden = true;
+      libelles();
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(d)
+        });
+        if (!res.ok) throw new Error('envoi');
+        try { if (window.gtag) window.gtag('event', 'generate_lead', { form_name: 'soumission', transport_type: 'beacon' }); } catch (_) {}
+        try { if (f.dataset.copie) navigator.sendBeacon(f.dataset.copie, JSON.stringify(Object.assign({ c: f.dataset.client || 'mobilo' }, d))); } catch (_) {}
+        fini();
+      } catch (_) {
+        fail.hidden = false;
+      } finally {
+        occupe = false;
+        next.removeAttribute('aria-busy');
+        libelles();
+      }
+    };
+    f.addEventListener('input', e => {
+      const el = e.target;
+      if (el.getAttribute && el.getAttribute('aria-invalid') === 'true' && check(el)) setErr(el, false);
+    });
+    f.addEventListener('change', e => {
+      if (e.target.name === 'Service') {
+        setGroups();
+        choice.setAttribute('aria-invalid', 'false');
+        $('#err-service', f).hidden = true;
+      }
+    });
+    f.addEventListener('submit', e => {
+      e.preventDefault();
+      if (occupe || !validate(s)) return;
+      if (s < 2) { show(s + 1, true); return; }
+      envoyer();
+    });
+    back.addEventListener('click', () => show(Math.max(0, s - 1), true));
+    again.addEventListener('click', () => {
+      const garde = f.dataset.service;
+      f.reset();
+      if (garde) { const r = $('input[name="Service"][data-code="' + garde + '"]', f); if (r) r.checked = true; }
+      $$('[aria-invalid]', f).forEach(el => el.setAttribute('aria-invalid', 'false'));
+      $$('.err', f).forEach(e => { e.hidden = true; });
+      setGroups();
+      done.hidden = true;
+      f.hidden = false;
+      show(0, true);
+    });
+    Lang.suivre(libelles);
+    setGroups();
+    show(0, false);
+  }
+
+  /* ---------- Le camion du logo ----------
+     Dans le titre, il s’en va quand on descend. Sur la ligne entre deux sections et sur la ligne des villes,
+     il traverse au rythme du défilement. */
+  const trajets = $$('[data-trajet], .carte__route');
+  let heroMk = $('.speed .mk');
+  let camRaf = 0;
+  const rouler = () => {
+    camRaf = 0;
+    if (reduce.matches) return;
+    const vh = innerHeight;
+    if (heroMk) heroMk.style.setProperty('--x', Math.min(scrollY * 2.2, innerWidth).toFixed(1) + 'px');
+    trajets.forEach(el => {
+      const top = el.getBoundingClientRect().top;
+      if (top > vh + 120 || top < -120) return;
+      el.style.setProperty('--p', clamp((vh - top) / (vh * .86), 0, 1).toFixed(4));
+    });
+  };
+  if (heroMk || trajets.length) {
+    addEventListener('scroll', () => { if (!camRaf) camRaf = requestAnimationFrame(rouler); }, { passive: true });
+    addEventListener('resize', rouler);
+    Lang.suivre(() => { heroMk = $('.speed .mk'); rouler(); });
+    rouler();
+  }
+})();

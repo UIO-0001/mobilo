@@ -1,0 +1,52 @@
+# Sources du site de Mobilo (themobilo.com)
+
+Les quatre pages à la racine du dépôt (`index.html`, `demenagements.html`, `desencombrement.html`, `petites-livraisons.html`) sont **générées**. On ne les modifie pas à la main : on change les sources de ce dossier, puis on relance le script.
+
+## Construire les pages
+
+    python3 _src/construire.py
+
+Python 3 suffit, rien à installer. Le script vérifie chaque page (un seul titre `h1`, aucun lien vers une section qui n'existe pas, aucun `id` en double, le formulaire envoie au bon endroit) et s'arrête avec un message clair s'il trouve un problème.
+
+Pour une copie de démonstration qui n'envoie rien (aucune demande, aucune statistique, pas de clavardage) :
+
+    python3 _src/construire.py --apercu /tmp/apercu-mobilo
+
+Pour montrer cette copie à quelqu'un dans un seul lien, avec un onglet par page et une vue téléphone :
+
+    python3 _src/construire.py --apercu /tmp/apercu-mobilo --onglets
+
+Les pages vont alors dans `site/` et le cadre à onglets (`_src/apercu/cadre.html`) devient `index.html`. Dans une copie de démonstration, la police est écrite dans la feuille de style et les liens entre les pages n'ajoutent rien à l'adresse : elle s'affiche donc partout, même chez un hébergeur qui ne sert que de simples fichiers.
+
+## Où changer quoi
+
+| Pour changer… | Fichier |
+|---|---|
+| le texte d'une page | `_src/pages/<page>.html` |
+| la barre du haut, le pied de page, le formulaire, l'estimateur, les avis | `_src/gabarits/` |
+| le titre, la description et les données pour Google d'une page | `_src/tetes/<page>.html` |
+| les couleurs, les coins, les espacements | `assets/mobilo.css` (les réglages généraux sont au tout début) |
+| les prix de l'estimateur | `assets/mobilo.js`, section « Estimateur », et les prix écrits dans les pages |
+| les photos | `img/` |
+| le cadre à onglets de l'aperçu | `_src/apercu/cadre.html` |
+
+Dans un gabarit : `{{> nom cle="valeur"}}` inclut `_src/gabarits/nom.html`, `{{cle}}` écrit une valeur, `{{#si cle}}…{{/si cle}}` et `{{#sauf cle}}…{{/sauf cle}}` gardent ou retirent un bloc.
+
+## Les deux langues
+
+Le français est écrit dans la page. L'anglais est dans l'attribut `data-en` du même élément, et dans `data-en-alt`, `data-en-aria-label`, `data-en-placeholder`… pour les attributs. Tout nouveau texte a besoin des deux. L'adresse `?lang=en` ouvre directement la page en anglais.
+
+## Le formulaire de devis
+
+- La demande part par courriel chez Mobilo avec Formspree (adresse dans `_src/construire.py`).
+- Une copie va dans « Vos demandes » de l'espace client (Agence UIO). Elle ne bloque jamais l'envoi.
+- Les noms des champs et leur ordre sont ceux que Mobilo reçoit depuis le début : ne pas les changer (`demande()` dans `assets/mobilo.js`).
+- Pour essayer le formulaire sans rien envoyer, utiliser la copie de démonstration (`--apercu`).
+
+## Mise en ligne
+
+GitHub Pages publie la branche `main` : une fusion dans `main` met le site en ligne. Le dossier `_src/` n'est pas publié (son nom commence par un tiret bas). Les anciennes images à la racine ne servent plus aux pages, mais elles restent là pour les liens déjà partagés.
+
+## Police
+
+Geist, sous licence SIL Open Font License 1.1 (texte dans `assets/fonts/OFL.txt`).

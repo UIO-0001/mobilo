@@ -1,0 +1,209 @@
+<svg class="rig__svg" viewBox="0 0 600 256" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D5DBD7"/><stop offset=".5" stop-color="#AFB8B2"/><stop offset="1" stop-color="#838D87"/></linearGradient>
+    <linearGradient id="g-rail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0F3F1"/><stop offset=".55" stop-color="#A4ADA7"/><stop offset="1" stop-color="#6F7973"/></linearGradient>
+    <linearGradient id="g-post" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#CCD3CF"/><stop offset=".5" stop-color="#9EA8A2"/><stop offset="1" stop-color="#717B75"/></linearGradient>
+    <linearGradient id="g-frame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#565F5A"/><stop offset="1" stop-color="#252B28"/></linearGradient>
+    <linearGradient id="g-tire" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#303733"/><stop offset="1" stop-color="#111412"/></linearGradient>
+    <radialGradient id="g-rim" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#EEF2EF"/><stop offset=".55" stop-color="#AAB3AD"/><stop offset="1" stop-color="#69736D"/></radialGradient>
+    <linearGradient id="g-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8172"/><stop offset=".45" stop-color="#D8352B"/><stop offset="1" stop-color="#8A1A12"/></linearGradient>
+    <radialGradient id="g-ground" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".7"/><stop offset=".55" stop-color="#000" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    <linearGradient id="g-kraft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CDAC7B"/><stop offset="1" stop-color="#A07D51"/></linearGradient>
+    <linearGradient id="g-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#96734F"/><stop offset="1" stop-color="#694B34"/></linearGradient>
+    <linearGradient id="g-fab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#62996A"/><stop offset="1" stop-color="#3B6843"/></linearGradient>
+    <linearGradient id="g-bag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4C5750"/><stop offset=".5" stop-color="#2A322D"/><stop offset="1" stop-color="#181D1A"/></linearGradient>
+    <linearGradient id="g-white" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3F5F3"/><stop offset=".6" stop-color="#D9DFDB"/><stop offset="1" stop-color="#B9C1BC"/></linearGradient>
+    <linearGradient id="g-mat" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F5F2EB"/><stop offset="1" stop-color="#D2CCBE"/></linearGradient>
+    <linearGradient id="g-trail" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5BA368"/><stop offset="1" stop-color="#5BA368" stop-opacity="0"/></linearGradient>
+    <linearGradient id="g-floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".045"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <!-- petits traits de vitesse (le logo, à l’envers : la marche touche l’objet) -->
+    <g id="trail"><path d="M0 0H44V1.7H13.2L10.6 4.4H.8Z"/><path d="M2 7.6H40V9.3H15.2L12.6 12H2.8Z"/><path d="M4 15.2H36V16.9H17.2L14.6 19.6H4.8Z"/></g>
+  </defs>
+
+  <!-- sol et ombre portée -->
+  <rect x="-600" y="234" width="1800" height="70" fill="url(#g-floor)"/>
+  <path d="M-600 234.5H1200" stroke="#fff" stroke-opacity=".06"/>
+  <ellipse cx="318" cy="235" rx="262" ry="11" fill="url(#g-ground)"/>
+  <ellipse cx="322" cy="234" rx="32" ry="4.5" fill="url(#g-ground)"/>
+  <ellipse cx="388" cy="234" rx="32" ry="4.5" fill="url(#g-ground)"/>
+  <ellipse cx="99" cy="234" rx="15" ry="3" fill="url(#g-ground)"/>
+
+  <!-- jauge alignée sur la caisse -->
+  <g class="gauge">
+    <rect x="156" y="40" width="404" height="4" rx="2" fill="#fff" fill-opacity=".1"/>
+    <rect class="g-fill" x="156" y="40" width="404" height="4" rx="2" fill="#6FD04A"/>
+    <path d="M257 35v14M358 35v14M459 35v14" stroke="#fff" stroke-opacity=".2"/>
+    <path d="M156 36v12M560 36v12" stroke="#fff" stroke-opacity=".14"/>
+    <circle class="g-dot" cx="156" cy="42" r="4.5" fill="#6FD04A" stroke="#132019" stroke-width="2"/>
+  </g>
+
+  <!-- caisse suspendue -->
+  <g class="sprung">
+    <!-- côté opposé, derrière la charge (un peu plus haut : on regarde légèrement d’en haut) -->
+    <rect x="152" y="79" width="414" height="5" rx="2.5" fill="#48514C"/>
+    <rect x="152" y="107" width="414" height="2.5" fill="#39413D"/>
+    <path d="M258.5 82V138M359.5 82V138M460.5 82V138" stroke="#39413D" stroke-width="3"/>
+
+    <!-- la charge, de l’avant vers l’arrière -->
+    <g class="load">
+      <g class="it is-in" data-l="0">
+        <rect x="166" y="168" width="4" height="10" rx="1" fill="#3A2B20"/>
+        <rect x="212" y="168" width="4" height="10" rx="1" fill="#3A2B20"/>
+        <rect x="200" y="100" width="22" height="70" rx="9" fill="#3C6944"/>
+        <rect x="160" y="142" width="56" height="28" rx="8" fill="url(#g-fab)"/>
+        <rect x="158" y="124" width="50" height="22" rx="10" fill="url(#g-fab)"/>
+        <path d="M166 127.6H198M206 104H216" stroke="#fff" stroke-opacity=".28" stroke-width="1.4" stroke-linecap="round"/>
+        <use class="tr-trail" href="#trail" x="227" y="110" fill="url(#g-trail)"/>
+      </g>
+      <g class="it is-in" data-l="1">
+        <rect x="163" y="98" width="34" height="26" rx="2" fill="url(#g-kraft)"/>
+        <path d="M163 102.5H197" stroke="#7D5E3A" stroke-opacity=".5"/>
+        <rect x="178" y="98" width="4" height="10" fill="#EAD9B8" fill-opacity=".75"/>
+        <use class="tr-trail" href="#trail" x="201" y="102" fill="url(#g-trail)"/>
+      </g>
+      <g class="it is-in" data-l="1">
+        <rect x="226" y="146" width="28" height="32" rx="2" fill="url(#g-kraft)"/>
+        <rect x="227" y="116" width="26" height="30" rx="2" fill="url(#g-kraft)"/>
+        <path d="M227 120.5H253M226 150.5H254" stroke="#7D5E3A" stroke-opacity=".5"/>
+        <rect x="238" y="116" width="4" height="9" fill="#EAD9B8" fill-opacity=".75"/>
+        <use class="tr-trail" href="#trail" x="258" y="120" fill="url(#g-trail)"/>
+      </g>
+      <g class="it is-in" data-l="2">
+        <rect x="262" y="112" width="56" height="66" rx="3" fill="url(#g-wood)"/>
+        <rect x="260" y="108" width="60" height="6" rx="2" fill="#A98460"/>
+        <path d="M263 134H317M263 156H317" stroke="#4A3423" stroke-opacity=".75"/>
+        <circle cx="290" cy="123" r="2.2" fill="#E6D6B8"/>
+        <path d="M263 109.4H317" stroke="#fff" stroke-opacity=".28"/>
+        <use class="tr-trail" href="#trail" x="322" y="114" fill="url(#g-trail)"/>
+      </g>
+      <g class="it is-in" data-l="2">
+        <rect x="268" y="84" width="36" height="24" rx="2" fill="url(#g-kraft)"/>
+        <path d="M268 88.5H304" stroke="#7D5E3A" stroke-opacity=".5"/>
+        <rect x="284" y="84" width="4" height="9" fill="#EAD9B8" fill-opacity=".75"/>
+        <use class="tr-trail" href="#trail" x="308" y="87" fill="url(#g-trail)"/>
+      </g>
+      <g class="it is-in" data-l="2">
+        <rect x="322" y="146" width="32" height="32" rx="2" fill="url(#g-kraft)"/>
+        <rect x="324" y="118" width="28" height="28" rx="2" fill="url(#g-kraft)"/>
+        <rect x="327" y="98" width="22" height="20" rx="2" fill="url(#g-kraft)"/>
+        <path d="M324 122.5H352M327 102H349" stroke="#7D5E3A" stroke-opacity=".5"/>
+        <rect x="336" y="98" width="4" height="8" fill="#EAD9B8" fill-opacity=".75"/>
+        <use class="tr-trail" href="#trail" x="358" y="103" fill="url(#g-trail)"/>
+      </g>
+      <g class="it" data-l="3">
+        <rect x="362" y="80" width="17" height="98" rx="6" fill="url(#g-mat)"/>
+        <path d="M370.5 88V170" stroke="#B8B0A0" stroke-width="2" stroke-dasharray="1.5 7" stroke-linecap="round"/>
+        <use class="tr-trail" href="#trail" x="383" y="90" fill="url(#g-trail)"/>
+      </g>
+      <g class="it" data-l="3">
+        <rect x="384" y="130" width="42" height="48" rx="2" fill="url(#g-kraft)"/>
+        <path d="M384 134.5H426" stroke="#7D5E3A" stroke-opacity=".5"/>
+        <use class="tr-trail" href="#trail" x="430" y="134" fill="url(#g-trail)"/>
+      </g>
+      <g class="it" data-l="3">
+        <path d="M430 178C428 163 429 146 436 138C441 132 449 131 454 137C459 145 458 163 457 178Z" fill="url(#g-bag)" stroke="#fff" stroke-opacity=".14"/>
+        <path d="M436 147C438 141 442 137.5 447 137.5" stroke="#fff" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+        <use class="tr-trail" href="#trail" x="461" y="140" fill="url(#g-trail)"/>
+      </g>
+      <g class="it" data-l="3">
+        <rect x="380" y="122" width="76" height="7" rx="2" fill="#A98460"/>
+        <rect x="386" y="88" width="4.5" height="34" rx="1.5" fill="url(#g-wood)"/>
+        <rect x="447" y="88" width="4.5" height="34" rx="1.5" fill="url(#g-wood)"/>
+        <path d="M382 123.3H454" stroke="#fff" stroke-opacity=".25"/>
+        <use class="tr-trail" href="#trail" x="461" y="99" fill="url(#g-trail)"/>
+      </g>
+      <g class="it" data-l="4">
+        <path d="M466 178C464 158 465 136 473 124C480 116 491 115 498 120C506 127 509 141 508 158C507 168 507 174 508 178Z" fill="url(#g-bag)" stroke="#fff" stroke-opacity=".14"/>
+        <path d="M484 117.5l-2.5-6 5 2.4 3.5-5 1 8Z" fill="#2A322D"/>
+        <path d="M473 135C476 128 483 123 490 123" stroke="#fff" stroke-opacity=".35" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+        <use class="tr-trail" href="#trail" x="512" y="126" fill="url(#g-trail)"/>
+      </g>
+      <g class="it" data-l="4">
+        <path d="M466 140L513 88L518.5 92.4L471.5 144.4Z" fill="#B48D64"/>
+        <path d="M466.6 140.4L513.4 88.6" stroke="#fff" stroke-opacity=".3"/>
+        <use class="tr-trail" href="#trail" x="522" y="104" fill="url(#g-trail)"/>
+      </g>
+      <g class="it" data-l="4">
+        <rect x="508" y="84" width="46" height="94" rx="5" fill="url(#g-white)"/>
+        <rect x="547" y="85" width="7" height="92" rx="3.5" fill="#000" fill-opacity=".07"/>
+        <path d="M509 108.5H553" stroke="#7E8883" stroke-opacity=".75"/>
+        <rect x="512.5" y="93" width="3" height="11" rx="1.5" fill="#8E9893"/>
+        <rect x="512.5" y="113" width="3" height="21" rx="1.5" fill="#8E9893"/>
+        <path d="M510.5 85.2H551.5" stroke="#fff" stroke-opacity=".9"/>
+        <use class="tr-trail" href="#trail" x="558" y="95" fill="url(#g-trail)"/>
+      </g>
+    </g>
+
+    <!-- côté proche : tôle, bande verte, montants, ridelles -->
+    <rect x="148" y="140" width="420" height="38" rx="2" fill="url(#g-panel)"/>
+    <path d="M149 140.8H567" stroke="#fff" stroke-opacity=".65"/>
+    <rect x="148" y="157" width="420" height="4" fill="#3A7D44"/>
+    <path d="M148 157.5H568" stroke="#6FB07A" stroke-opacity=".7" stroke-width=".8"/>
+    <path d="M149 170.5H567" stroke="#000" stroke-opacity=".16"/>
+    <rect x="254" y="140" width="6" height="38" fill="#000" fill-opacity=".07"/>
+    <rect x="355" y="140" width="6" height="38" fill="#000" fill-opacity=".07"/>
+    <rect x="456" y="140" width="6" height="38" fill="#000" fill-opacity=".07"/>
+    <rect x="146" y="84" width="9" height="94" rx="2" fill="url(#g-post)"/>
+    <rect x="561" y="84" width="9" height="94" rx="2" fill="url(#g-post)"/>
+    <rect x="255" y="90" width="4" height="50" fill="url(#g-post)"/>
+    <rect x="356" y="90" width="4" height="50" fill="url(#g-post)"/>
+    <rect x="457" y="90" width="4" height="50" fill="url(#g-post)"/>
+    <rect x="150" y="113" width="416" height="3" rx="1.5" fill="url(#g-rail)"/>
+    <rect x="144" y="85" width="428" height="7" rx="3.5" fill="url(#g-rail)"/>
+    <path d="M149 86.3H567" stroke="#fff" stroke-opacity=".8" stroke-linecap="round"/>
+    <!-- feux arrière -->
+    <rect x="543" y="145" width="12" height="5" rx="1.5" fill="url(#g-red)"/>
+    <rect x="568" y="158" width="7" height="13" rx="2" fill="url(#g-red)"/>
+    <path d="M570.2 160.6v4.4" stroke="#fff" stroke-opacity=".6" stroke-width="1.2" stroke-linecap="round"/>
+    <!-- châssis -->
+    <rect x="142" y="178" width="434" height="11" rx="2" fill="url(#g-frame)"/>
+    <path d="M144 178.7H574" stroke="#fff" stroke-opacity=".16"/>
+    <!-- timon et attache -->
+    <path d="M144 180L62 189V196L144 189Z" fill="url(#g-frame)"/>
+    <path d="M144 180.6L64 189.3" stroke="#fff" stroke-opacity=".16"/>
+    <rect x="34" y="185" width="30" height="13" rx="6" fill="#3D4541"/>
+    <rect x="38" y="180" width="18" height="6" rx="3" fill="#5B645F"/>
+    <path d="M40 186.6H58" stroke="#fff" stroke-opacity=".2"/>
+    <path d="M118 191Q90 210 60 198" stroke="#5B645F" stroke-width="1.6" stroke-dasharray="2.4 1.6" fill="none"/>
+    <!-- béquille -->
+    <rect x="95" y="164" width="8" height="48" rx="2" fill="url(#g-post)"/>
+    <path d="M99 164V156H110" stroke="#7D8782" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+    <rect x="94" y="210" width="10" height="6" rx="1.5" fill="#3D4541"/>
+  </g>
+
+  <!-- roulette de béquille -->
+  <circle cx="99" cy="225" r="9" fill="url(#g-tire)"/>
+  <circle cx="99" cy="225" r="3" fill="#7D8782"/>
+
+  <!-- deux roues (essieu double) -->
+  <g transform="translate(322 207)">
+    <circle r="27" fill="url(#g-tire)"/>
+    <circle r="22" fill="none" stroke="#3A423E" stroke-width="1.4"/>
+    <g class="wheel__rot">
+      <circle r="15.5" fill="url(#g-rim)"/>
+      <circle r="15.5" fill="none" stroke="#56605A"/>
+      <g fill="#606A64"><ellipse cy="-11" rx="2.2" ry="3.3" transform="rotate(36)"/><ellipse cy="-11" rx="2.2" ry="3.3" transform="rotate(108)"/><ellipse cy="-11" rx="2.2" ry="3.3" transform="rotate(180)"/><ellipse cy="-11" rx="2.2" ry="3.3" transform="rotate(252)"/><ellipse cy="-11" rx="2.2" ry="3.3" transform="rotate(324)"/></g>
+      <circle r="5.4" fill="#C9D1CC" stroke="#6C7670"/>
+      <g fill="#48514C"><circle cy="-7.8" r="1.5"/><circle cy="-7.8" r="1.5" transform="rotate(72)"/><circle cy="-7.8" r="1.5" transform="rotate(144)"/><circle cy="-7.8" r="1.5" transform="rotate(216)"/><circle cy="-7.8" r="1.5" transform="rotate(288)"/></g>
+    </g>
+    <path d="M-20 -13A24 24 0 0 1 6 -23.3" stroke="#fff" stroke-opacity=".17" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(388 207)">
+    <circle r="27" fill="url(#g-tire)"/>
+    <circle r="22" fill="none" stroke="#3A423E" stroke-width="1.4"/>
+    <g class="wheel__rot">
+      <circle r="15.5" fill="url(#g-rim)"/>
+      <circle r="15.5" fill="none" stroke="#56605A"/>
+      <g fill="#606A64"><ellipse cy="-11" rx="2.2" ry="3.3" transform="rotate(36)"/><ellipse cy="-11" rx="2.2" ry="3.3" transform="rotate(108)"/><ellipse cy="-11" rx="2.2" ry="3.3" transform="rotate(180)"/><ellipse cy="-11" rx="2.2" ry="3.3" transform="rotate(252)"/><ellipse cy="-11" rx="2.2" ry="3.3" transform="rotate(324)"/></g>
+      <circle r="5.4" fill="#C9D1CC" stroke="#6C7670"/>
+      <g fill="#48514C"><circle cy="-7.8" r="1.5"/><circle cy="-7.8" r="1.5" transform="rotate(72)"/><circle cy="-7.8" r="1.5" transform="rotate(144)"/><circle cy="-7.8" r="1.5" transform="rotate(216)"/><circle cy="-7.8" r="1.5" transform="rotate(288)"/></g>
+    </g>
+    <path d="M-20 -13A24 24 0 0 1 6 -23.3" stroke="#fff" stroke-opacity=".17" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- garde-boue (suit la caisse) -->
+  <g class="sprung">
+    <path d="M282 200C282 184 292 173 310 172H400C418 173 428 184 428 200H420C420 188 412 180 400 180H310C298 180 290 188 290 200Z" fill="url(#g-rail)"/>
+    <path d="M291 176C295 174 302 173.3 310 173.3H400C408 173.3 415 174 419 176" stroke="#fff" stroke-opacity=".7" fill="none"/>
+  </g>
+</svg>

@@ -1,0 +1,53 @@
+<!doctype html>
+<!-- Page générée par _src/construire.py à partir de _src/pages/{{fichier}}. Ne pas la modifier ici : changer la source, puis relancer le script (voir _src/LISEZMOI.md). -->
+<html lang="fr-CA" prefix="og: https://ogp.me/ns#">
+<head>
+<meta charset="utf-8">
+{{#sauf apercu}}<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">{{/sauf apercu}}{{#si apercu}}<meta name="viewport" content="width=device-width, initial-scale=1">{{/si apercu}}
+{{tete_seo}}
+{{#si apercu}}<meta name="claude:search" content="{{apercu_desc}}">
+{{/si apercu}}<meta name="theme-color" content="#16301F">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="apple-touch-icon" href="favicon-192.png">
+{{#sauf apercu}}<link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/mobilo.css?v={{v_css}}">{{/sauf apercu}}{{#si apercu}}<link rel="stylesheet" href="assets/mobilo.css">{{/si apercu}}
+{{#si apercu}}<script>
+/* Aperçu seulement. La copie de démonstration est servie comme de simples fichiers, parfois sans mémoire du navigateur :
+   les liens entre les pages partent donc sans « ?lang= », et la langue choisie suit d'une page à l'autre par window.name.
+   La page dit aussi son nom au cadre à onglets qui la montre, s'il y en a un. */
+(function (w, d) {
+  var h = d.documentElement;
+  var noter = function () { w.name = 'mobilo-langue=' + (h.getAttribute('data-langue') === 'en' ? 'en' : 'fr'); };
+  if (w.MutationObserver) new MutationObserver(noter).observe(h, { attributes: true, attributeFilter: ['data-langue'] });
+  d.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    var m = a && /^([a-z-]+\.html)(?:\?lang=(?:en|fr))?(#.*)?$/.exec(a.getAttribute('href'));
+    if (!m || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    noter();
+    location.href = m[1] + (m[2] || '');
+  });
+  try { if (w.parent !== w) w.parent.postMessage({ mobiloApercu: '{{page}}' }, '*'); } catch (e) {}
+})(window, document);
+</script>
+{{/si apercu}}<script>
+/* Langue : ?lang=en ou ?lang=fr dans l'adresse, sinon le dernier choix du visiteur, sinon la langue du navigateur. */
+(function (d) {
+  var h = d.documentElement, l = null;
+  h.classList.add('js');
+  try { l = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+{{#si apercu}}  if (l !== 'en' && l !== 'fr') { var n = /^mobilo-langue=(en|fr)$/.exec(window.name || ''); l = n ? n[1] : null; }
+{{/si apercu}}  if (l !== 'en' && l !== 'fr') { l = null; try { l = localStorage.getItem('mobilo-langue'); } catch (e) {} }
+  if (l !== 'en' && l !== 'fr') l = (navigator.language || 'fr').toLowerCase().indexOf('en') === 0 ? 'en' : 'fr';
+  h.setAttribute('data-langue', l);
+  if (l === 'en') { h.classList.add('en-attente'); setTimeout(function () { h.classList.remove('en-attente'); }, 1500); }
+})(document);
+</script>
+{{#sauf apercu}}<script src="assets/mobilo.js?v={{v_js}}" defer></script>{{/sauf apercu}}{{#si apercu}}<script src="assets/mobilo.js" defer></script>{{/si apercu}}
+</head>
+<body>
+
+{{> icones}}
+
+<a class="skip" href="#main" data-en="Skip to content">Aller au contenu</a>
