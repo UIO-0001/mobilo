@@ -37,8 +37,10 @@
   --green-mid:#35743F;
   --danger:#B42318;
   --font:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  --maxw:1360px;
-  --gutter:clamp(20px,4.5vw,64px);
+  /* Largeur du contenu : 1600 px au plus. Un portable de 15 po fait environ 1710 px de large : il garde 72 px de marge
+     de chaque côté au lieu de 175 px vides (1360 px avant). Les textes gardent leur propre largeur en « ch ». */
+  --maxw:1600px;
+  --gutter:clamp(20px,4.5vw,72px);
   --edge:max(var(--gutter),calc((100% - var(--maxw)) / 2));
   --gap:clamp(10px,1vw,14px);
   --sec:clamp(72px,8vw,120px);

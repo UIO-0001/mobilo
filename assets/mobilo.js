@@ -563,9 +563,9 @@
         const a = BASE[i][0], b = BASE[i][1];
         const rows = [
           [t('Logement ', 'Home size ') + tailles()[i], fourchette(a, b, b == null)],
-          ['Distance' + t(' : ', ': ') + d + NB + 'km × ' + money(KM_DEM), '+' + NB + money(d * KM_DEM)]
+          ['Distance' + t('\u202F: ', ': ') + d + NB + 'km × ' + money(KM_DEM), '+' + NB + money(d * KM_DEM)]
         ];
-        if (d > LONGUE) rows.push([t('Plus de 100 km', 'Over 100 km'), t('longue distance : sur demande', 'long distance: on request')]);
+        if (d > LONGUE) rows.push([t('Plus de 100 km', 'Over 100 km'), t('longue distance\u202F: sur demande', 'long distance: on request')]);
         return { lo: a + d * KM_DEM, hi: b == null ? null : b + d * KM_DEM, plus: b == null, rows };
       }
       if (ty === 'deb') {
@@ -577,7 +577,7 @@
       const rows = [[n + t(' article', ' item') + (n > 1 ? 's' : ''), money(ITEMS[n - 1])]];
       rows.push(d > KM_INCLUS
         ? [(d - KM_INCLUS) + NB + 'km × ' + money(KM_LIV) + t(' (25 km inclus)', ' (25 km included)'), '+' + NB + money(extra)]
-        : ['Distance' + t(' : ', ': ') + d + NB + 'km', t('inclus', 'included')]);
+        : ['Distance' + t('\u202F: ', ': ') + d + NB + 'km', t('inclus', 'included')]);
       return { lo: ITEMS[n - 1] + extra, hi: null, plus: false, rows };
     };
     const fit = () => {
@@ -904,7 +904,7 @@
      change. Moins de mouvement : ni secousse ni transition, fermé ou ouvert. */
   const Carton = (() => {
     const MOTS = {
-      fr: { ouvrir: 'Clavarder avec Mobilo', fermer: 'Fermer le clavardage', salut: 'Une question ? Écrivez-moi ici, je réponds tout de suite.', devis: 'Besoin d’aide pour votre devis ? Demandez-moi.' },
+      fr: { ouvrir: 'Clavarder avec Mobilo', fermer: 'Fermer le clavardage', salut: 'Une question\u202F? Écrivez-moi ici, je réponds tout de suite.', devis: 'Besoin d’aide pour votre devis\u202F? Demandez-moi.' },
       en: { ouvrir: 'Chat with Mobilo', fermer: 'Close chat', salut: 'Got a question? Write to me here, I answer right away.', devis: 'Need help with your quote? Just ask me.' }
     };
     const mot = k => MOTS[Lang.cur === 'en' ? 'en' : 'fr'][k];
