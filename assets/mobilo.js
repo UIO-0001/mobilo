@@ -1507,110 +1507,6 @@
     if (!vu) setTimeout(() => jouerLogo(logos[0]), 1600);
   }
 
-  /* ---------- Témoins : Google Analytics seulement avec l'accord du visiteur ----------
-     Rien de Google n'est chargé avant « Accepter » ; « Refuser » ne charge rien et efface les témoins _ga qui resteraient.
-     Le choix reste 13 mois dans ce navigateur (« mobilo-temoins »), puis on redemande ; « Témoins » au pied de page et le
-     bouton de la politique rouvrent le bandeau. L'identifiant de mesure n'est écrit que dans les pages de production
-     (window.mobiloMesure, _src/gabarits/pied.html) : l'aperçu montre le bandeau mais ne charge jamais rien.
-     Le clavardage ne dépend pas de ce choix. */
-  const Temoins = (() => {
-    const bandeau = $('[data-bandeau-temoins]');
-    const ID = typeof window.mobiloMesure === 'string' && /^G-[A-Z0-9]+$/.test(window.mobiloMesure) ? window.mobiloMesure : '';
-    const CLE = 'mobilo-temoins', DUREE = 395 * 864e5;
-    const html = document.documentElement;
-    // stockage bloqué (aperçu, navigation privée stricte) : le choix suit d'une page à l'autre dans window.name
-    const dansLeNom = () => {
-      const m = new RegExp('(?:^|;)' + CLE + '=(oui|non):(\\d+)(?:;|$)').exec(window.name || '');
-      return m ? { choix: m[1], quand: +m[2] } : null;
-    };
-    const lire = () => {
-      let v = null;
-      try { v = JSON.parse(localStorage.getItem(CLE) || 'null'); } catch (_) { v = null; }
-      if (!v) v = dansLeNom();
-      return v && (v.choix === 'oui' || v.choix === 'non') && Date.now() - v.quand < DUREE ? v.choix : null;
-    };
-    const garder = choix => {
-      const v = { choix, quand: Date.now() };
-      try { localStorage.setItem(CLE, JSON.stringify(v)); if (localStorage.getItem(CLE)) return; } catch (_) { }
-      try {
-        const autres = (window.name || '').split(';').filter(p => /^mobilo-[a-z]+=/.test(p) && p.indexOf(CLE + '=') !== 0);
-        window.name = autres.concat(CLE + '=' + choix + ':' + v.quand).join(';');
-      } catch (_) { }
-    };
-    let charge = false;
-    const charger = () => {
-      if (charge || !ID) return;
-      charge = true;
-      window['ga-disable-' + ID] = false;
-      window.dataLayer = window.dataLayer || [];
-      window.gtag = function () { window.dataLayer.push(arguments); };
-      window.gtag('js', new Date());
-      window.gtag('config', ID, {
-        allow_google_signals: false,
-        allow_ad_personalization_signals: false,
-        cookie_expires: 395 * 86400,
-        cookie_flags: 'SameSite=Lax;Secure'
-      });
-      const sc = document.createElement('script');
-      sc.async = true;
-      sc.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ID);
-      document.head.appendChild(sc);
-    };
-    const effacer = () => {
-      if (ID) window['ga-disable-' + ID] = true;
-      const hote = location.hostname;
-      const domaines = ['', hote, '.' + hote.replace(/^www\./, '')];
-      document.cookie.split(';').forEach(c => {
-        const nom = c.split('=')[0].trim();
-        if (!/^_ga(_|$)/.test(nom)) return;
-        domaines.forEach(d => { document.cookie = nom + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : ''); });
-      });
-    };
-    // les clics « Appeler » et « Courriel », comptés seulement après l'accord
-    document.addEventListener('click', e => {
-      if (!charge || typeof window.gtag !== 'function') return;
-      const a = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
-      if (!a) return;
-      window.gtag('event', a.getAttribute('href').indexOf('tel:') === 0 ? 'clic_appel' : 'clic_courriel', { page_location: location.href, transport_type: 'beacon' });
-    }, true);
-    let retour = null;
-    const ouvrir = focus => {
-      if (!bandeau) return;
-      bandeau.hidden = false;
-      html.classList.add('temoins-ouvert');
-      if (focus) {
-        retour = document.activeElement;
-        const b = $('button', bandeau);
-        if (b) b.focus();
-      }
-    };
-    const fermer = () => {
-      if (!bandeau || bandeau.hidden) return;
-      bandeau.hidden = true;
-      html.classList.remove('temoins-ouvert');
-      if (retour && retour.isConnected && retour.focus) retour.focus({ preventScroll: true });
-      retour = null;
-      document.dispatchEvent(new Event('mobilo-temoins-ferme'));
-    };
-    const choisir = choix => {
-      garder(choix);
-      fermer();
-      if (choix === 'oui') charger();
-      else { effacer(); if (charge) location.reload(); }
-    };
-    if (bandeau) $$('[data-temoins-choix]', bandeau).forEach(b => b.addEventListener('click', () => choisir(b.dataset.temoinsChoix)));
-    document.addEventListener('click', e => {
-      const lien = e.target.closest && e.target.closest('[data-temoins]');
-      if (!lien) return;
-      e.preventDefault();
-      ouvrir(true);
-    });
-    const deja = lire();
-    if (deja === 'oui') charger();
-    else if (deja === null) ouvrir(false);
-    return { get choix() { return lire(); } };
-  })();
-
   /* ---------- Le carton du clavardage ----------
      Le clavardage de l'Agence UIO (chatbot.js, partagé par ses clients) ajoute son bouton #uio-btn. Le site garde ce
      bouton et tout ce qu'il fait (ouvrir, fermer, clavier) et ne change que son habit : un carton de déménagement Mobilo
@@ -1738,9 +1634,7 @@
       bulle.textContent = mot(cle);
     };
     const taire = () => { clearTimeout(bulleT); if (bulle) bulle.classList.remove('is-vue'); if (btn) btn.classList.remove('is-parle', 'is-dit'); };
-    const bandeauDessus = matchMedia('(max-width: 759px)');
-    const occupe = () => !pret() || ouvert() || defileT || btn.classList.contains('is-parle') || (bulle && bulle.classList.contains('is-vue'))
-      || (bandeauDessus.matches && document.documentElement.classList.contains('temoins-ouvert'));
+    const occupe = () => !pret() || ouvert() || defileT || btn.classList.contains('is-parle') || (bulle && bulle.classList.contains('is-vue'));
     const tenter = () => {
       if (!envie || occupe()) return;
       if (Date.now() > envie.fin) { envie = null; return; }
@@ -1762,8 +1656,6 @@
       }, reduce.matches ? 0 : 760);
     };
     const dire = (cle, ms) => { envie = { cle, ms, fin: Date.now() + 15000 }; tenter(); };
-    // le bandeau des témoins fermé : ce qu'il avait à dire peut venir
-    document.addEventListener('mobilo-temoins-ferme', () => tenter());
     const defile = () => {
       if (bulle && bulle.classList.contains('is-vue') && Math.abs(scrollY - bulleY) > 40) taire();
       clearTimeout(defileT);

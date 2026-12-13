@@ -886,10 +886,6 @@ input[type="date"].input{-webkit-appearance:none;appearance:none;min-width:0}
 .end__nav a{display:inline-flex;align-items:center;min-height:36px;color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;text-decoration-color:rgba(255,255,255,.3);transition:text-decoration-color .2s}
 .end__nav a:hover{text-decoration-color:#fff}
 .end__nav a[aria-current]{text-decoration-color:#fff}
-/* « Témoins » : un bouton qui rouvre le bandeau, habillé comme les liens voisins (sans script, il ne sert à rien : caché) */
-.end__lien{display:inline-flex;align-items:center;min-height:36px;padding:0;border:0;background:none;color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;text-decoration-color:rgba(255,255,255,.3);transition:text-decoration-color .2s}
-.end__lien:hover{text-decoration-color:#fff}
-html:not(.js) [data-temoins]{display:none}
 
 /* ============ Le clavardage de l’agence (bouton et fenêtre ajoutés par chatbot.js) : au-dessus de la barre d’appel sur téléphone ============ */
 @media (max-width:759px){
@@ -1025,20 +1021,6 @@ a:hover .logo path,a:focus-visible .logo path{fill:#5E9D66}
   .step.is-enter{animation:none!important}
 }
 
-/* ============ Bandeau des témoins (mobilo.js, module « Témoins ») ============
-   Ordi et tablette : en bas à gauche, loin du carton du clavardage (en bas à droite). Téléphone : au-dessus du carton
-   et de la barre d'appel. Refuser et Accepter ont le même poids. */
-.temoins{position:fixed;z-index:58;left:max(16px,env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));width:min(408px,calc(100vw - 132px));padding:16px 16px 14px;border-radius:var(--r-panel);background:#fff;color:var(--ink);box-shadow:0 0 0 1px rgba(15,27,19,.08),0 18px 40px -16px rgba(15,27,19,.42);font-size:.9375rem;line-height:1.45}
-.temoins__t{font-size:1rem;font-weight:650;letter-spacing:-.01em;line-height:1.3}
-.temoins__p{margin-top:4px;color:var(--ink-2)}
-.temoins__p .tl{white-space:nowrap}
-.temoins__choix{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.temoins__choix .btn{width:100%}
-@media (max-width:759px){
-  .temoins{left:12px;right:12px;width:auto;bottom:calc(140px + env(safe-area-inset-bottom))}
-}
-@media print{.temoins{display:none!important}}
-
 /* ============ Page sans formulaire (politique de confidentialité) ============ */
 .hero--texte .hero__title{--tw:11.5;font-size:min(3.75rem,calc(100cqi / var(--tw)))}
 .hero--texte .hero__sub{margin-top:clamp(14px,1.6vw,22px)}
@@ -1050,4 +1032,3 @@ a:hover .logo path,a:focus-visible .logo path{fill:#5E9D66}
 .legal__maj{font-size:.9375rem;color:var(--ink-3)}
 .legal__liste{display:grid;gap:10px;margin-top:12px;padding-left:1.25em}
 .legal__liste li::marker{color:var(--green)}
-.legal__vide{padding:1px 6px;border-radius:var(--r-chip);background:#FFF1BF;color:var(--ink);font-weight:600}

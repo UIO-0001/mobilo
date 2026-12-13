@@ -25,7 +25,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" href="favicon-192.png">
 <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/mobilo.css?v=4b8319dd">
+<link rel="stylesheet" href="assets/mobilo.css?v=7ba0cc95">
 <script>
 /* Langue : ?lang=en ou ?lang=fr dans l'adresse, sinon le dernier choix du visiteur, sinon la langue du navigateur. */
 (function (d) {
@@ -40,7 +40,7 @@
   if (l === 'en') { h.classList.add('en-attente'); setTimeout(function () { h.classList.remove('en-attente'); }, 1500); }
 })(document);
 </script>
-<script src="assets/mobilo.js?v=cf9a7fdc" defer></script>
+<script src="assets/mobilo.js?v=317e8ff3" defer></script>
 </head>
 <body>
 
@@ -459,7 +459,6 @@
         <li><a href="index.html#zones" data-en="Service areas">Zones desservies</a></li>
         <li><a href="index.html#faq">FAQ</a></li>
         <li><a href="confidentialite.html" data-en="Privacy">Confidentialité</a></li>
-        <li><button class="end__lien" type="button" data-temoins data-en="Cookies">Témoins</button></li>
       </ul>
     </nav>
     <div class="end__foot">
@@ -477,20 +476,20 @@
   <a class="btn btn--primary" href="#contact" data-en="Free quote">Devis gratuit</a>
 </div>
 
-<!-- Bandeau des témoins : assets/mobilo.js le montre tant que le visiteur n'a pas choisi (module « Témoins »).
-     Refuser et Accepter ont le même poids. Google Analytics ne se charge qu'après « Accepter ». -->
-<section class="temoins" aria-labelledby="temoins-titre" data-bandeau-temoins hidden>
-  <h2 class="temoins__t" id="temoins-titre" data-en="Cookies">Témoins</h2>
-  <p class="temoins__p"><span data-en="With your consent, this site uses Google Analytics to count visits and see which pages are useful. You can change your mind at any time.">Avec votre accord, ce site utilise Google Analytics pour compter les visites et savoir quelles pages sont utiles. Vous pouvez changer d’avis en tout temps.</span> <a class="tl" href="confidentialite.html#temoins" data-en="Privacy policy">Politique de confidentialité</a></p>
-  <div class="temoins__choix">
-    <button class="btn btn--ghost btn--sm" type="button" data-temoins-choix="non" data-en="Decline">Refuser</button>
-    <button class="btn btn--ghost btn--sm" type="button" data-temoins-choix="oui" data-en="Accept">Accepter</button>
-  </div>
-</section>
-
-<!-- Google Analytics : chargé par assets/mobilo.js (module « Témoins ») seulement après « Accepter » dans le bandeau.
-     Les clics « Appeler » et « Courriel » y sont comptés aussi, après l'accord seulement. -->
-<script>window.mobiloMesure = 'G-BMEDW6XCYP';</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BMEDW6XCYP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BMEDW6XCYP');
+  // Clics « Appeler » et « Courriel » : comptés comme événements dans Google Analytics (Agence UIO)
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+    if (!a) return;
+    gtag('event', a.getAttribute('href').indexOf('tel:') === 0 ? 'clic_appel' : 'clic_courriel', { page_location: location.href, transport_type: 'beacon' });
+  }, true);
+</script>
 <script src="https://uio-backend.onrender.com/chatbot.js?client=mobilo" defer></script>
 
 </body>

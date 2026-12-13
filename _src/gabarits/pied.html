@@ -25,7 +25,6 @@
         <li><a href="{{acc}}#zones" data-en="Service areas">Zones desservies</a></li>
         <li><a href="{{acc}}#faq">FAQ</a></li>
         <li><a href="confidentialite.html"{{#si page=confidentialite}} aria-current="page"{{/si page=confidentialite}} data-en="Privacy">Confidentialité</a></li>
-        <li><button class="end__lien" type="button" data-temoins data-en="Cookies">Témoins</button></li>
       </ul>
     </nav>
     <div class="end__foot">
@@ -42,14 +41,23 @@
   <a class="btn btn--ghost" href="tel:4388738605"><svg class="ico"><use href="#i-phone"/></svg><span data-en="Call">Appeler</span></a>
   <a class="btn btn--primary" href="{{ancre}}#contact" data-en="Free quote">Devis gratuit</a>
 </div>
-
-{{> temoins}}
 {{#si apercu}}<!-- Aperçu : une copie muette du clavardage, pour voir le petit camion (rien ne part) -->
 <script src="assets/clavardage-apercu.js" defer></script>
 {{/si apercu}}{{#sauf apercu}}
-<!-- Google Analytics : chargé par assets/mobilo.js (module « Témoins ») seulement après « Accepter » dans le bandeau.
-     Les clics « Appeler » et « Courriel » y sont comptés aussi, après l'accord seulement. -->
-<script>window.mobiloMesure = 'G-BMEDW6XCYP';</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BMEDW6XCYP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BMEDW6XCYP');
+  // Clics « Appeler » et « Courriel » : comptés comme événements dans Google Analytics (Agence UIO)
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+    if (!a) return;
+    gtag('event', a.getAttribute('href').indexOf('tel:') === 0 ? 'clic_appel' : 'clic_courriel', { page_location: location.href, transport_type: 'beacon' });
+  }, true);
+</script>
 <script src="https://uio-backend.onrender.com/chatbot.js?client=mobilo" defer></script>
 {{/sauf apercu}}
 </body>

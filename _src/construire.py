@@ -27,7 +27,7 @@ PAGES = ['index', 'demenagements', 'desencombrement', 'petites-livraisons']
 # pages sans formulaire, reliées par le pied de page (pas d'onglet dans le cadre de l'aperçu)
 ANNEXES = ['confidentialite']
 FORMSPREE = 'https://formspree.io/f/mvzdglgk'
-MESURE = "window.mobiloMesure = 'G-BMEDW6XCYP'"   # Google Analytics, chargé par assets/mobilo.js après l'accord du visiteur
+MESURE = "gtag('config', 'G-BMEDW6XCYP')"   # Google Analytics, chargé par chaque page du site en ligne (pas par l'aperçu)
 
 
 def lire(*chemin):
@@ -110,11 +110,10 @@ def page(nom, base):
 
 
 def verifier(nom, html, apercu):
-    """Garde-fous : une page de production envoie au bon endroit, un aperçu n'envoie rien ; Google Analytics attend
-    toujours l'accord du visiteur (jamais chargé directement par la page)."""
+    """Garde-fous : une page de production envoie au bon endroit et compte ses visites, un aperçu n'envoie rien."""
     formulaire = nom in PAGES
     if apercu:
-        for interdit in ('formspree', 'onrender.com', 'googletagmanager', 'G-BMEDW6XCYP', 'mobiloMesure'):
+        for interdit in ('formspree', 'onrender.com', 'googletagmanager', 'G-BMEDW6XCYP'):
             assert interdit not in html, '%s : un aperçu ne doit pas contenir « %s »' % (nom, interdit)
         assert 'assets/clavardage-apercu.js' in html, nom + ' : copie muette du clavardage absente de l’aperçu'
     else:
@@ -124,11 +123,9 @@ def verifier(nom, html, apercu):
             assert 'data-copie="https://uio-backend.onrender.com/demandes/formulaire"' in html, nom + ' : copie espace client absente'
         else:
             assert 'data-envoi' not in html and 'formspree' not in html, nom + ' : cette page n’a pas de formulaire'
-        assert html.count(MESURE) == 1, nom + ' : identifiant Google Analytics absent'
-        assert 'googletagmanager' not in html and "gtag('config'" not in html, \
-            nom + ' : Google Analytics ne se charge qu’après « Accepter » (assets/mobilo.js), jamais directement'
+        assert html.count(MESURE) == 1, nom + ' : Google Analytics absent'
+        assert html.count('googletagmanager.com/gtag/js?id=G-BMEDW6XCYP') == 1, nom + ' : Google Analytics absent'
         assert 'chatbot.js?client=mobilo' in html, nom + ' : clavardage absent'
-    assert html.count('data-bandeau-temoins') == 1, nom + ' : bandeau des témoins absent'
     assert 'href="confidentialite.html"' in html, nom + ' : lien vers la politique de confidentialité absent'
     assert html.count('<h1') == 1, nom + ' : il faut un seul <h1>'
     ids = re.findall(r'\sid="([^"]+)"', html)
