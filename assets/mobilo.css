@@ -1042,7 +1042,7 @@ a:hover .logo path,a:focus-visible .logo path{fill:#5E9D66}
 /* ============ Page sans formulaire (politique de confidentialité) ============ */
 .hero--texte .hero__title{--tw:11.5;font-size:min(3.75rem,calc(100cqi / var(--tw)))}
 .hero--texte .hero__sub{margin-top:clamp(14px,1.6vw,22px)}
-.legal{background:#fff}
+.legal{background:#fff;padding-top:clamp(40px,5vw,64px)}
 .legal__texte{max-width:68ch;color:var(--ink-2)}
 .legal__texte h2{margin:clamp(32px,3.4vw,44px) 0 10px;font-size:clamp(1.25rem,1.1rem + .5vw,1.5rem);letter-spacing:-.02em;line-height:1.2;color:var(--ink);scroll-margin-top:calc(var(--nav-h) + 20px)}
 .legal__texte p + p{margin-top:12px}
