@@ -25,7 +25,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" href="favicon-192.png">
 <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/mobilo.css?v=5b78ed1a">
+<link rel="stylesheet" href="assets/mobilo.css?v=96005da8">
 <script>
 /* Langue : ?lang=en ou ?lang=fr dans l'adresse, sinon le dernier choix du visiteur, sinon la langue du navigateur. */
 (function (d) {
@@ -38,7 +38,7 @@
   if (l === 'en') { h.classList.add('en-attente'); setTimeout(function () { h.classList.remove('en-attente'); }, 1500); }
 })(document);
 </script>
-<script src="assets/mobilo.js?v=887ba4dd" defer></script>
+<script src="assets/mobilo.js?v=aa2c5c8a" defer></script>
 </head>
 <body>
 
@@ -237,18 +237,10 @@
     <div class="field" data-km>
       <label class="flabel" for="km">Distance</label>
       <div class="km">
-        <div class="route" style="--t:.15">
-          <span class="route__voie" aria-hidden="true"></span>
-          <span class="route__zone" aria-hidden="true"></span>
-          <span class="route__faisceau" aria-hidden="true"></span>
-          <span class="route__sortie" aria-hidden="true"></span>
-          <svg class="route__camion" aria-hidden="true" focusable="false"><use href="#i-camion"/></svg>
-          <input class="range" type="range" id="km-range" min="0" max="100" step="1" value="15" aria-label="Distance en kilomètres" data-en-aria-label="Distance in kilometres" style="--p:15%">
-          <span class="route__bornes num" aria-hidden="true"><i style="--k:0">0</i><i class="route__inclus" style="--k:.25"><b data-en="25&nbsp;km included">25&nbsp;km inclus</b><span>25</span></i><i style="--k:.5">50</i><i style="--k:.75">75</i><i style="--k:1">100&nbsp;km</i></span>
-        </div>
-        <p class="hint" data-km-hint></p>
-        <div class="kmbox"><input id="km" type="number" inputmode="numeric" min="0" max="500" step="1" value="15" aria-label="Distance en kilomètres" data-en-aria-label="Distance in kilometres"><span>km</span></div>
+        <input class="range" type="range" id="km-range" min="0" max="100" step="1" value="15" aria-label="Distance en kilomètres" data-en-aria-label="Distance in kilometres" style="--p:15%">
+        <div class="kmbox"><input id="km" type="number" inputmode="numeric" min="0" max="500" step="1" value="15"><span>km</span></div>
       </div>
+      <p class="hint" data-km-hint></p>
     </div>
   </form>
 

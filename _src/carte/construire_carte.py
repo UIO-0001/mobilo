@@ -101,6 +101,16 @@ CAMIONS = {
     ],
 }
 DEPART = {'a': 0, 'b': 3, 'c': 0}
+# Un camion Mobilo vu de haut, l'avant vers la droite (le script le tourne avec la route) : la caisse verte avec les
+# quatre traits du logo sur le toit, la cabine plus claire, son pare-brise et ses rétroviseurs.
+CAMION_DE_HAUT = ('<svg viewBox="0 0 40 18" focusable="false">'
+                  '<rect x=".5" y=".5" width="27.6" height="17" rx="2.4" fill="#2C6035" stroke="#fff"/>'
+                  '<path d="M4.2 4.6h19.4M6.4 7.6h17.2M8.6 10.5h15M10.8 13.4h12.8" stroke="#fff" stroke-opacity=".55" stroke-width="1.15" stroke-linecap="round"/>'
+                  '<path d="M29 2.6h6.2a4.3 4.3 0 0 1 4.3 4.3v4.2a4.3 4.3 0 0 1-4.3 4.3H29z" fill="#4A8551" stroke="#fff"/>'
+                  '<rect x="34.6" y="4.5" width="2.7" height="9" rx="1.2" fill="#D9EADC"/>'
+                  '<rect x="32.4" y=".9" width="2.4" height="2.2" rx=".7" fill="#2C6035" stroke="#fff" stroke-width=".6"/>'
+                  '<rect x="32.4" y="14.9" width="2.4" height="2.2" rx=".7" fill="#2C6035" stroke="#fff" stroke-width=".6"/>'
+                  '</svg>')
 TEL = {'buckingham': 'o', 'hull': 'n'}   # sur un téléphone, ces étiquettes changent de côté   # la boucle de chaque camion commence à ce trajet
 
 
@@ -295,7 +305,7 @@ def main():
 
     tel_l = (X(VUE_TEL['o']) - VB[0]) / VB[2]
     tel_w = (X(VUE_TEL['e']) - X(VUE_TEL['o'])) / VB[2]
-    camions = ''.join('<span class="zmap__camion" data-camion="%s" data-depart="%d"><svg focusable="false"><use href="#i-camion"/></svg></span>' % (c, DEPART[c]) for c in CAMIONS)
+    camions = ''.join('<span class="zmap__camion" data-camion="%s" data-depart="%d">%s</span>' % (c, DEPART[c], CAMION_DE_HAUT) for c in CAMIONS)
 
     html = f'''<!-- Fabriqué par _src/carte/construire_carte.py : ne pas modifier à la main. -->
 <figure class="zmap" data-zmap style="--km10:{km10:.4f};--tel-l:{tel_l:.4f};--tel-w:{tel_w:.4f};--ratio:{VB[2]:.1f} / {VB[3]:.1f};--ratio-tel:{VB[2] * tel_w:.1f} / {VB[3]:.1f}">
