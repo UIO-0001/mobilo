@@ -1,4 +1,4 @@
-// Fabrique les images du carton du clavardage : img/carton-clavardage.webp, une bande de 15 poses de 240 px côte à côte.
+// Fabrique les images du carton du clavardage : img/carton-clavardage.webp, une bande de 26 poses de 240 px côte à côte.
 // Une fois : (cd ../remorque3d && npm ci) ; Playwright avec Chromium ; Python 3 avec Pillow (pip install pillow).
 // Puis : node rendre.mjs            → img/carton-clavardage.webp
 //        node rendre.mjs --essai    → /tmp/carton-essai.png (planche des poses, pour régler)
@@ -14,37 +14,39 @@ const ici = p => fileURLToPath(new URL(p, import.meta.url));
 const essai = process.argv.includes('--essai');
 
 // ---------- les poses ----------
-// repos : un carton fermé, bien net. coucou : l'arrière et les côtés s'ouvrent, deux yeux regardent par-dessus le rabat
-// avant (resté fermé, avec le ruban). ouvert (le clavardage est ouvert) : le rabat avant se rabat aussi, les yeux montent.
-const REPOS = { avant: 0, arriere: 0, cotes: 0, yeuxY: -0.62, yeuxZ: -0.28, regardX: 0, regardY: 0, cligne: 0 };
-const COUCOU = { avant: 0.05, arriere: 1.28, cotes: 1.95, yeuxY: 0.16, yeuxZ: -0.28, regardX: 0.05, regardY: 0.02, cligne: 0 };
-const OUVERT = { avant: 3.62, arriere: 2.2, cotes: 2.05, yeuxY: 0.4, yeuxZ: 0.05, regardX: -0.5, regardY: 0.6, cligne: 0 };
+// fermé : un carton bien fermé. toc : les deux grands rabats se soulèvent un peu, comme poussés de l'intérieur (on
+// devine la bulle verte). ouvert (le clavardage est ouvert) : les rabats sont rabattus, la grande bulle est sortie.
+const FERME = { avant: 0, arriere: 0, cotes: 0, bulleY: -0.62, bulleZ: -0.28, penche: 0, ecrit: 0 };
+const TOC = { ...FERME, avant: 0.24, arriere: 0.26, bulleY: -0.2 };
+const OUVERT = { avant: 3.28, arriere: 2.2, cotes: 2.05, bulleY: 0.4, bulleZ: 0.05, penche: -0.5, ecrit: 0 };
 const doux = k => { k = Math.min(1, Math.max(0, k)); return k * k * (3 - 2 * k); };
-// chaque partie a son moment : (début, fin) dans la transition, de 0 à 1
+// un petit dépassement puis le retour (le rebond) ; s : sa force
+const retour = (s = 1.2) => k => 1 + (s + 1) * Math.pow(k - 1, 3) + s * Math.pow(k - 1, 2);
+// chaque partie a son moment : (début, fin, courbe) dans la transition, de 0 à 1 (courbe douce par défaut)
 const melange = (a, b, k, moments = {}) => Object.fromEntries(Object.keys(a).map(c => {
-  const [d, f] = moments[c] || [0, 1];
-  return [c, a[c] + (b[c] - a[c]) * doux((k - d) / (f - d))];
+  const [d, f, courbe = doux] = moments[c] || [0, 1];
+  const t = Math.min(1, Math.max(0, (k - d) / (f - d)));
+  return [c, a[c] + (b[c] - a[c]) * courbe(t)];
 }));
-// coucou : le rabat arrière se lève d'abord, puis les petits rabats, puis les yeux montent
-const M_COUCOU = { arriere: [0, 0.6], cotes: [0.3, 1], yeuxY: [0.35, 1], regardX: [0.6, 1], regardY: [0.6, 1] };
-// ouvert : le rabat avant passe par-dessus d'abord, puis les yeux montent vers l'avant
-const M_OUVRE = { avant: [0, 0.75], yeuxY: [0.3, 1], yeuxZ: [0.3, 1], regardX: [0.5, 1], regardY: [0.5, 1] };
-// l'ordre de la bande : mobilo.js (module « Le carton du clavardage », AXE) compte sur ce même ordre
+// l'ouverture d'un coup : les rabats d'abord (celui du fond en premier, avec un petit rebond), puis la bulle sort et rebondit
+const M_POP = {
+  arriere: [0, 0.42, retour(1.3)], avant: [0.03, 0.5, retour(1.1)], cotes: [0.12, 0.55, retour(1.3)],
+  bulleY: [0.38, 1, retour(1.8)], bulleZ: [0.38, 0.85], penche: [0.62, 1]
+};
+// l'ordre de la bande : mobilo.js (module « Le carton du clavardage ») compte sur ce même ordre
+//  0 fermé · 1–4 « toc » · 5–22 il s'ouvre d'un coup · 22 ouvert · 23–25 les trois points écrivent (ouvert)
 export const IMAGES = [
-  ['repos', REPOS],
-  ...[1, 2, 3, 4].map(i => ['coucou-' + i, melange(REPOS, COUCOU, i / 5, M_COUCOU)]),
-  ['coucou', COUCOU],
-  ['coucou-bulle', { ...COUCOU, regardX: -0.55, regardY: 0.55 }],
-  ['coucou-cligne', { ...COUCOU, cligne: 1 }],
-  ...[1, 2, 3, 4, 5].map(i => ['ouvre-' + i, melange(COUCOU, OUVERT, i / 6, M_OUVRE)]),
-  ['ouvert', OUVERT],
-  ['ouvert-cligne', { ...OUVERT, cligne: 1 }]
+  ['ferme', FERME],
+  ...[1, 2, 3, 4].map(i => ['toc-' + i, melange(FERME, TOC, i / 4)]),
+  ...Array.from({ length: 18 }, (_, k) => ['ouvre-' + (k + 1), melange(FERME, OUVERT, (k + 1) / 18, M_POP)]),
+  ...[1, 2, 3].map(i => ['ecrit-' + i, { ...OUVERT, ecrit: i }])
 ];
+if (IMAGES.length !== 26) throw new Error('il faut 26 poses : ' + IMAGES.length);
 
 const TAILLE = 960;            // rendu à 4 fois la taille finale (240), réduit ensuite : arêtes nettes, sans escaliers
-const PPP = 172;               // pixels par pied dans le rendu
+const PPP = 168;               // pixels par pied dans le rendu
 const LACET = -0.36;           // le carton tourné un peu : on voit la face au ruban et le côté au logo
-const CX = 0.5, CY = 0.86;     // le centre du carton au sol, dans l'image
+const CX = 0.5, CY = 0.84;     // le centre du carton au sol, dans l'image
 
 const code = (await build({ entryPoints: [ici('carton.js')], bundle: true, format: 'iife', globalName: 'Carton', write: false, logLevel: 'warning', target: ['es2019'], nodePaths: [ici('../remorque3d/node_modules')] })).outputFiles[0].text;
 const page = readFileSync(ici('../../index.html'), 'utf8');

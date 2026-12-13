@@ -30,6 +30,6 @@ else:
     bande = Image.new('RGBA', (FINAL * len(petites), FINAL), (0, 0, 0, 0))
     for i, im in enumerate(petites):
         bande.alpha_composite(im, (i * FINAL, 0))
-    bande.save(sortie, 'WEBP', quality=90, alpha_quality=100, method=6)
+    bande.save(sortie, 'WEBP', quality=74, alpha_quality=78, method=6)
     import os
     print(sortie, bande.size, round(os.path.getsize(sortie) / 1024), 'Ko')
