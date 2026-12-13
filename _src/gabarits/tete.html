@@ -18,7 +18,11 @@
    La page dit aussi son nom au cadre à onglets qui la montre, s'il y en a un. */
 (function (w, d) {
   var h = d.documentElement;
-  var noter = function () { w.name = 'mobilo-langue=' + (h.getAttribute('data-langue') === 'en' ? 'en' : 'fr'); };
+  // window.name garde aussi le choix des témoins (mobilo-temoins=…) : on ne remplace que la langue
+  var noter = function () {
+    var autres = (w.name || '').split(';').filter(function (p) { return /^mobilo-[a-z]+=/.test(p) && p.indexOf('mobilo-langue=') !== 0; });
+    w.name = autres.concat('mobilo-langue=' + (h.getAttribute('data-langue') === 'en' ? 'en' : 'fr')).join(';');
+  };
   if (w.MutationObserver) new MutationObserver(noter).observe(h, { attributes: true, attributeFilter: ['data-langue'] });
   d.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
@@ -39,7 +43,7 @@
   /* Remorque 3D attendue : l'ancien dessin de l'estimateur ne s'affiche pas (assets/mobilo.js enlève la classe si la 3D ne peut pas venir). */
   try { if (window.WebGLRenderingContext && window.IntersectionObserver && !(navigator.connection && navigator.connection.saveData)) h.classList.add('r3d'); } catch (e) {}
   try { l = new URLSearchParams(location.search).get('lang'); } catch (e) {}
-{{#si apercu}}  if (l !== 'en' && l !== 'fr') { var n = /^mobilo-langue=(en|fr)$/.exec(window.name || ''); l = n ? n[1] : null; }
+{{#si apercu}}  if (l !== 'en' && l !== 'fr') { var n = /(?:^|;)mobilo-langue=(en|fr)(?:;|$)/.exec(window.name || ''); l = n ? n[1] : null; }
 {{/si apercu}}  if (l !== 'en' && l !== 'fr') { l = null; try { l = localStorage.getItem('mobilo-langue'); } catch (e) {} }
   if (l !== 'en' && l !== 'fr') l = (navigator.language || 'fr').toLowerCase().indexOf('en') === 0 ? 'en' : 'fr';
   h.setAttribute('data-langue', l);

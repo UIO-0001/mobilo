@@ -645,6 +645,19 @@
     return { niveau: (L, anime) => { if (ctrl) ctrl.niveau(L, anime); } };
   })();
 
+  // La date du jour au Québec (AAAA-MM-JJ), quelle que soit l'heure de l'appareil
+  const dateQuebec = (quand = new Date()) => {
+    try {
+      const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Toronto', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(quand);
+      const v = k => (p.find(x => x.type === k) || {}).value;
+      if (v('year') && v('month') && v('day')) return v('year') + '-' + v('month') + '-' + v('day');
+    } catch (_) { }
+    const d = new Date(quand.getTime() - quand.getTimezoneOffset() * 60000);
+    return d.toISOString().slice(0, 10);
+  };
+  // Ce que montre l'estimateur, pour la demande de devis (rempli par l'estimateur s'il y en a un sur la page)
+  let Estimation = null;
+
   /* ---------- Estimateur ----------
      Les formules sont celles de Mobilo (à changer ici seulement s'ils changent leurs prix) :
      déménagement = fourchette selon le logement + 3 $ par km ; désencombrement = prix selon le volume ;
@@ -676,8 +689,10 @@
     const type = () => est.dataset.type || val('type');
     const km = () => {
       if (!kmInput) return 0;
-      const v = parseInt(kmInput.value, 10);
-      return Number.isFinite(v) ? clamp(v, 0, 500) : 0;
+      const texte = kmInput.value.trim().replace(',', '.');
+      if (!/^\d+(\.\d+)?$/.test(texte)) return null;
+      const v = Math.round(parseFloat(texte));
+      return v <= 500 ? v : null;
     };
     const syncRange = v => {
       kmRange.value = String(clamp(v, 0, 100));
@@ -691,20 +706,28 @@
     const dater = () => {
       if (!dateEl) return;
       const d = new Date();
-      dateEl.dateTime = d.toISOString().slice(0, 10);
-      try { dateEl.textContent = new Intl.DateTimeFormat(Lang.cur === 'en' ? 'en-CA' : 'fr-CA', { day: 'numeric', month: 'long', year: 'numeric' }).format(d); } catch (e) { dateEl.textContent = ''; }
+      dateEl.dateTime = dateQuebec(d);
+      try { dateEl.textContent = new Intl.DateTimeFormat(Lang.cur === 'en' ? 'en-CA' : 'fr-CA', { timeZone: 'America/Toronto', day: 'numeric', month: 'long', year: 'numeric' }).format(d); } catch (e) { dateEl.textContent = ''; }
     };
     const compute = () => {
       const ty = type();
       const d = km();
+      if (ty !== 'deb' && d === null) return { texte: t('À préciser', 'To be confirmed'), rows: [['Distance', t('à préciser', 'to be confirmed')]] };
       if (ty === 'dem') {
         const i = +val('taille');
         const a = BASE[i][0], b = BASE[i][1];
+        // 100 km et plus : longue distance, le prix se donne sur demande (100 km pile : à confirmer par Mobilo)
+        if (d >= LONGUE) return {
+          texte: t('Sur demande', 'On request'),
+          rows: [
+            [t('Logement ', 'Home size ') + tailles()[i], '—'],
+            ['Distance' + t('\u202F: ', ': ') + d + NB + 'km', t('longue distance', 'long distance')]
+          ]
+        };
         const rows = [
           [t('Logement ', 'Home size ') + tailles()[i], fourchette(a, b, b == null)],
           ['Distance' + t('\u202F: ', ': ') + d + NB + 'km × ' + money(KM_DEM), '+' + NB + money(d * KM_DEM)]
         ];
-        if (d > LONGUE) rows.push([t('Plus de 100 km', 'Over 100 km'), t('longue distance\u202F: sur demande', 'long distance: on request')]);
         return { lo: a + d * KM_DEM, hi: b == null ? null : b + d * KM_DEM, plus: b == null, rows };
       }
       if (ty === 'deb') {
@@ -727,12 +750,14 @@
       if (need > avail && avail > 0) priceEl.style.fontSize = Math.floor(max * avail / need) + 'px';
     };
     const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    const total = r => r.texte || fourchette(r.lo, r.hi, r.plus);
     const render = (r, animate) => {
-      const final = fourchette(r.lo, r.hi, r.plus);
+      const final = total(r);
       liveEl.textContent = final;
       calcEl.innerHTML = r.rows.map(x => '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>').join('');
+      priceEl.classList.toggle('is-mot', !!r.texte);
       if (priceEl.dataset.final === final && priceEl.__odo != null) return;
-      ODO.set(priceEl, final, animate ? 'prev' : null);
+      ODO.set(priceEl, final, animate && !r.texte ? 'prev' : null);
       fit();
     };
     let lastType = type();
@@ -741,9 +766,17 @@
       panels.forEach(p => { p.hidden = p.dataset.panel !== ty; });
       if (kmWrap) {
         kmWrap.hidden = ty === 'deb';
-        kmHint.textContent = ty === 'liv'
-          ? t('Distance entre le vendeur et chez vous. 25 km inclus, puis 2 $ par kilomètre.', 'Distance from the seller to your place. 25 km included, then $2 per kilometre.').replace(/ (km|\$)/g, NB + '$1')
-          : t('Distance entre les deux adresses. 3 $ par kilomètre.', 'Distance between the two addresses. $3 per kilometre.').replace(/ (km|\$)/g, NB + '$1');
+        const d = km();
+        const mauvais = ty !== 'deb' && d === null;
+        kmInput.setAttribute('aria-invalid', mauvais ? 'true' : 'false');
+        kmHint.classList.toggle('is-err', mauvais);
+        kmHint.textContent = (mauvais
+          ? t('Écrivez une distance de 0 à 500 km.', 'Enter a distance from 0 to 500 km.')
+          : ty === 'liv'
+            ? t('Distance entre le vendeur et chez vous. 25 km inclus, puis 2 $ par kilomètre.', 'Distance from the seller to your place. 25 km included, then $2 per kilometre.')
+            : d >= LONGUE
+              ? t('100 km et plus : longue distance, prix sur demande.', '100 km or more: long distance, price on request.')
+              : t('Distance entre les deux adresses. 3 $ par kilomètre.', 'Distance between the two addresses. $3 per kilometre.')).replace(/ (km|\$)/g, NB + '$1').replace(/ :/g, '\u202F:');
       }
       if (serviceEl && NOMS_SERVICE[ty]) serviceEl.textContent = t(NOMS_SERVICE[ty][0], NOMS_SERVICE[ty][1]);
       inclus.forEach(u => { u.hidden = u.dataset.inclus !== ty; });
@@ -755,23 +788,37 @@
       }
       lastType = ty;
       $$('[data-seg]', est).forEach(placeThumb);
+      abonnes.forEach(cb => cb());
     };
     form.addEventListener('change', e => { if (e.target.type === 'radio') update(true); });
     if (kmRange) {
       kmRange.addEventListener('input', () => { kmInput.value = kmRange.value; syncRange(+kmRange.value); update(false); });
-      kmInput.addEventListener('input', () => { syncRange(km()); update(false); });
-      kmInput.addEventListener('blur', () => { kmInput.value = String(km()); });
+      kmInput.addEventListener('input', () => { const d = km(); if (d !== null) syncRange(d); update(false); });
+      // une distance lisible est écrite proprement (12,4 → 12) ; une distance à préciser reste telle quelle, avec son message
+      kmInput.addEventListener('blur', () => { const d = km(); if (d !== null && kmInput.value !== String(d)) kmInput.value = String(d); });
     }
     addEventListener('resize', fit);
     Lang.suivre(() => { priceEl.__odo = null; dater(); if (Rig) Rig.relabel(); update(false); });
-    // le bouton « Obtenir mon vrai devis » choisit déjà le bon service dans le formulaire
+    // Pour la demande de devis : le service, le détail, la distance et le total, tels que l'estimateur les montre
+    // (« 2½ / 3½ · 15 km · 445 $ – 795 $ »), dans la langue du moment
+    const abonnes = [];
+    Estimation = {
+      type,
+      texte: () => {
+        const ty = type(), d = km(), n = +val('items');
+        const detail = ty === 'dem' ? tailles()[+val('taille')] : ty === 'deb' ? volumes()[+val('volume')] : n + t(' article', ' item') + (n > 1 ? 's' : '');
+        const distance = ty === 'deb' ? '' : ' · ' + (d === null ? t('distance à préciser', 'distance to be confirmed') : d + NB + 'km');
+        return detail + distance + ' · ' + total(compute());
+      },
+      suivre: cb => { abonnes.push(cb); }
+    };
+    // le bouton « Obtenir mon vrai devis » choisit le bon service dans le formulaire et y joint l'estimation
     const cta = $('[data-est-cta]', est);
     if (cta) cta.addEventListener('click', () => {
-      const r = $('[data-form] input[name="Service"][data-code="' + type() + '"]');
-      if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }
+      document.dispatchEvent(new CustomEvent('mobilo-estimation', { detail: { code: type() } }));
     });
     dater();
-    if (kmRange) syncRange(km());
+    if (kmRange && km() !== null) syncRange(km());
     update(false);
     if (Rig && type() === 'deb') Rig.relabel();
   }
@@ -1076,6 +1123,7 @@
     const back = $('[data-back]', f);
     const next = $('[data-next]', f);
     const fail = $('[data-fail]', f);
+    const incertain = $('[data-incertain]', f);
     const done = $('[data-done]');
     const again = $('[data-again]');
     const groups = $$('[data-group]', f);
@@ -1104,6 +1152,7 @@
       points.forEach((p, i) => { p.classList.toggle('is-on', i === n); p.classList.toggle('is-fait', i <= n); });
       back.hidden = n === 0;
       fail.hidden = true;
+      if (incertain) incertain.hidden = true;
       libelles();
       if (focus) {
         const cible = n === 0 ? $('#f-nom', f) : $$('.input', steps[n]).find(el => !el.matches(':disabled'));
@@ -1112,13 +1161,24 @@
         if (top < navH() || top > innerHeight * 0.6) scrollTo({ top: scrollY + top - navH() - 24, behavior: smooth() });
       }
     };
-    const errFor = el => document.getElementById(el.getAttribute('aria-describedby') || '');
+    // le message d'erreur d'un champ : le premier .err nommé par son aria-describedby
+    const errFor = el => {
+      for (const id of (el.getAttribute('aria-describedby') || '').split(/\s+/)) {
+        const e = id && document.getElementById(id);
+        if (e && e.classList.contains('err')) return e;
+      }
+      return null;
+    };
+    // la date souhaitée : aujourd'hui ou plus tard, au Québec (relue à chaque fois : la page peut rester ouverte après minuit)
+    const dateEl = $('#f-date', f);
+    const dateMin = () => { const m = dateQuebec(); if (dateEl && dateEl.min !== m) dateEl.min = m; return m; };
     const setErr = (el, bad) => {
       el.setAttribute('aria-invalid', bad ? 'true' : 'false');
       const e = errFor(el); if (e) e.hidden = !bad;
     };
     const check = el => {
       const v = el.value.trim();
+      if (el.type === 'date') return !(el.validity && el.validity.badInput) && (!v || (/^\d{4}-\d{2}-\d{2}$/.test(v) && v >= dateMin()));
       if (el.dataset.phone !== undefined) return v.replace(/\D/g, '').length >= 10;
       if (el.dataset.email !== undefined) return !v || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
       return !(el.required || el.dataset.requis !== undefined) || v.length > 0;
@@ -1139,6 +1199,20 @@
       });
       if (firstBad) firstBad.focus();
       return !firstBad;
+    };
+    // la même vérification, sans rien montrer : pour relire les étapes d'avant juste avant l'envoi
+    const valide = n => (n !== 0 || !!service()) && $$('input.input, textarea.input', steps[n]).every(el => el.matches(':disabled') || check(el));
+    // L'estimation de l'estimateur, jointe à la demande quand on arrive par « Obtenir mon vrai devis » ; seulement tant que
+    // le service du formulaire est celui de l'estimateur (« Retirer » la détache)
+    const estimBox = $('[data-estimation]', f);
+    const estimTexte = $('[data-estimation-texte]', f);
+    let lie = false;
+    const estimation = () => (lie && Estimation && Estimation.type() === service() ? Estimation.texte() : '');
+    const montrerEstimation = () => {
+      if (!estimBox) return;
+      const texte = estimation();
+      estimBox.hidden = !texte;
+      if (estimTexte.textContent !== texte) estimTexte.textContent = texte;
     };
     const val = id => { const el = $('#' + id, f); return el ? el.value.trim() : ''; };
     // Les noms des champs et leur ordre sont ceux que Mobilo reçoit depuis le début : ne pas les changer.
@@ -1177,6 +1251,8 @@
       d['Date souhaitée'] = val('f-date') || '—';
       d['Heure'] = val('f-heure') || 'Flexible';
       d['Notes'] = val('f-notes') || '—';
+      const estime = estimation();
+      if (estime) d['Estimation indicative'] = estime;
       return d;
     };
     const fini = () => {
@@ -1186,6 +1262,20 @@
       const top = done.getBoundingClientRect().top;
       if (top < navH() || top > innerHeight * 0.6) scrollTo({ top: scrollY + top - navH() - 80, behavior: smooth() });
     };
+    // La copie pour « Vos demandes » de l'espace client : sendBeacon, sinon (refusé ou absent) un fetch qui survit à la
+    // page. Elle ne bloque jamais la demande.
+    const copier = d => {
+      const url = f.dataset.copie;
+      if (!url) return;
+      try {
+        const corps = JSON.stringify(Object.assign({ c: f.dataset.client || 'mobilo' }, d));
+        if (navigator.sendBeacon && navigator.sendBeacon(url, corps)) return;
+        fetch(url, { method: 'POST', body: corps, keepalive: true, mode: 'no-cors', credentials: 'omit' }).catch(() => {});
+      } catch (_) {}
+    };
+    // Formspree répond d'habitude en une ou deux secondes. Après 20 s sans réponse, on arrête d'attendre : la demande est
+    // peut-être partie, donc on ne dit pas « échec » (un 2e envoi ferait un doublon) mais d'appeler Mobilo avant de renvoyer.
+    const DELAI_ENVOI = 20000;
     const envoyer = async () => {
       const url = f.dataset.envoi;
       const piege = $('[data-piege]', f);
@@ -1193,23 +1283,31 @@
       const d = demande();
       occupe = true;
       next.setAttribute('aria-busy', 'true');
+      back.disabled = true;
       fail.hidden = true;
+      if (incertain) incertain.hidden = true;
       libelles();
+      const arret = typeof AbortController === 'function' ? new AbortController() : null;
+      const minuterie = arret ? setTimeout(() => arret.abort(), DELAI_ENVOI) : 0;
       try {
         const res = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(d)
+          body: JSON.stringify(d),
+          signal: arret ? arret.signal : undefined
         });
         if (!res.ok) throw new Error('envoi');
         try { if (window.gtag) window.gtag('event', 'generate_lead', { form_name: 'soumission', transport_type: 'beacon' }); } catch (_) {}
-        try { if (f.dataset.copie) navigator.sendBeacon(f.dataset.copie, JSON.stringify(Object.assign({ c: f.dataset.client || 'mobilo' }, d))); } catch (_) {}
+        copier(d);
         fini();
-      } catch (_) {
-        fail.hidden = false;
+      } catch (err) {
+        if (err && err.name === 'AbortError' && incertain) incertain.hidden = false;
+        else fail.hidden = false;
       } finally {
+        clearTimeout(minuterie);
         occupe = false;
         next.removeAttribute('aria-busy');
+        back.disabled = false;
         libelles();
       }
     };
@@ -1222,12 +1320,16 @@
         setGroups();
         choice.setAttribute('aria-invalid', 'false');
         $('#err-service', f).hidden = true;
+        montrerEstimation();
       }
     });
     f.addEventListener('submit', e => {
       e.preventDefault();
       if (occupe || !validate(s)) return;
       if (s < 2) { show(s + 1, true); return; }
+      // juste avant l'envoi, les étapes d'avant sont relues : le service a pu changer depuis (bouton de l'estimateur)
+      const aRevoir = [0, 1].find(n => !valide(n));
+      if (aRevoir !== undefined) { show(aRevoir, true); validate(aRevoir); return; }
       envoyer();
     });
     back.addEventListener('click', () => show(Math.max(0, s - 1), true));
@@ -1238,10 +1340,30 @@
       $$('[aria-invalid]', f).forEach(el => el.setAttribute('aria-invalid', 'false'));
       $$('.err', f).forEach(e => { e.hidden = true; });
       setGroups();
+      lie = false;
+      montrerEstimation();
       done.hidden = true;
       f.hidden = false;
       show(0, true);
     });
+    // le bouton « Obtenir mon vrai devis » de l'estimateur : le bon service est choisi et l'estimation est jointe
+    document.addEventListener('mobilo-estimation', e => {
+      if (!done.hidden) again.click();
+      const code = e.detail && e.detail.code;
+      const r = code ? $('input[name="Service"][data-code="' + code + '"]', f) : null;
+      if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }
+      lie = true;
+      montrerEstimation();
+    });
+    const retirer = $('[data-estimation-retirer]', f);
+    if (retirer) retirer.addEventListener('click', () => {
+      lie = false;
+      montrerEstimation();
+      const r = $('input[name="Service"]:checked', f);
+      if (r) r.focus();
+    });
+    if (Estimation) Estimation.suivre(montrerEstimation);
+    if (dateEl) { dateMin(); dateEl.addEventListener('focus', dateMin); }
     Lang.suivre(libelles);
     setGroups();
     show(0, false);
@@ -1385,6 +1507,110 @@
     if (!vu) setTimeout(() => jouerLogo(logos[0]), 1600);
   }
 
+  /* ---------- Témoins : Google Analytics seulement avec l'accord du visiteur ----------
+     Rien de Google n'est chargé avant « Accepter » ; « Refuser » ne charge rien et efface les témoins _ga qui resteraient.
+     Le choix reste 13 mois dans ce navigateur (« mobilo-temoins »), puis on redemande ; « Témoins » au pied de page et le
+     bouton de la politique rouvrent le bandeau. L'identifiant de mesure n'est écrit que dans les pages de production
+     (window.mobiloMesure, _src/gabarits/pied.html) : l'aperçu montre le bandeau mais ne charge jamais rien.
+     Le clavardage ne dépend pas de ce choix. */
+  const Temoins = (() => {
+    const bandeau = $('[data-bandeau-temoins]');
+    const ID = typeof window.mobiloMesure === 'string' && /^G-[A-Z0-9]+$/.test(window.mobiloMesure) ? window.mobiloMesure : '';
+    const CLE = 'mobilo-temoins', DUREE = 395 * 864e5;
+    const html = document.documentElement;
+    // stockage bloqué (aperçu, navigation privée stricte) : le choix suit d'une page à l'autre dans window.name
+    const dansLeNom = () => {
+      const m = new RegExp('(?:^|;)' + CLE + '=(oui|non):(\\d+)(?:;|$)').exec(window.name || '');
+      return m ? { choix: m[1], quand: +m[2] } : null;
+    };
+    const lire = () => {
+      let v = null;
+      try { v = JSON.parse(localStorage.getItem(CLE) || 'null'); } catch (_) { v = null; }
+      if (!v) v = dansLeNom();
+      return v && (v.choix === 'oui' || v.choix === 'non') && Date.now() - v.quand < DUREE ? v.choix : null;
+    };
+    const garder = choix => {
+      const v = { choix, quand: Date.now() };
+      try { localStorage.setItem(CLE, JSON.stringify(v)); if (localStorage.getItem(CLE)) return; } catch (_) { }
+      try {
+        const autres = (window.name || '').split(';').filter(p => /^mobilo-[a-z]+=/.test(p) && p.indexOf(CLE + '=') !== 0);
+        window.name = autres.concat(CLE + '=' + choix + ':' + v.quand).join(';');
+      } catch (_) { }
+    };
+    let charge = false;
+    const charger = () => {
+      if (charge || !ID) return;
+      charge = true;
+      window['ga-disable-' + ID] = false;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', ID, {
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+        cookie_expires: 395 * 86400,
+        cookie_flags: 'SameSite=Lax;Secure'
+      });
+      const sc = document.createElement('script');
+      sc.async = true;
+      sc.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ID);
+      document.head.appendChild(sc);
+    };
+    const effacer = () => {
+      if (ID) window['ga-disable-' + ID] = true;
+      const hote = location.hostname;
+      const domaines = ['', hote, '.' + hote.replace(/^www\./, '')];
+      document.cookie.split(';').forEach(c => {
+        const nom = c.split('=')[0].trim();
+        if (!/^_ga(_|$)/.test(nom)) return;
+        domaines.forEach(d => { document.cookie = nom + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : ''); });
+      });
+    };
+    // les clics « Appeler » et « Courriel », comptés seulement après l'accord
+    document.addEventListener('click', e => {
+      if (!charge || typeof window.gtag !== 'function') return;
+      const a = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+      if (!a) return;
+      window.gtag('event', a.getAttribute('href').indexOf('tel:') === 0 ? 'clic_appel' : 'clic_courriel', { page_location: location.href, transport_type: 'beacon' });
+    }, true);
+    let retour = null;
+    const ouvrir = focus => {
+      if (!bandeau) return;
+      bandeau.hidden = false;
+      html.classList.add('temoins-ouvert');
+      if (focus) {
+        retour = document.activeElement;
+        const b = $('button', bandeau);
+        if (b) b.focus();
+      }
+    };
+    const fermer = () => {
+      if (!bandeau || bandeau.hidden) return;
+      bandeau.hidden = true;
+      html.classList.remove('temoins-ouvert');
+      if (retour && retour.isConnected && retour.focus) retour.focus({ preventScroll: true });
+      retour = null;
+      document.dispatchEvent(new Event('mobilo-temoins-ferme'));
+    };
+    const choisir = choix => {
+      garder(choix);
+      fermer();
+      if (choix === 'oui') charger();
+      else { effacer(); if (charge) location.reload(); }
+    };
+    if (bandeau) $$('[data-temoins-choix]', bandeau).forEach(b => b.addEventListener('click', () => choisir(b.dataset.temoinsChoix)));
+    document.addEventListener('click', e => {
+      const lien = e.target.closest && e.target.closest('[data-temoins]');
+      if (!lien) return;
+      e.preventDefault();
+      ouvrir(true);
+    });
+    const deja = lire();
+    if (deja === 'oui') charger();
+    else if (deja === null) ouvrir(false);
+    return { get choix() { return lire(); } };
+  })();
+
   /* ---------- Le carton du clavardage ----------
      Le clavardage de l'Agence UIO (chatbot.js, partagé par ses clients) ajoute son bouton #uio-btn. Le site garde ce
      bouton et tout ce qu'il fait (ouvrir, fermer, clavier) et ne change que son habit : un carton de déménagement Mobilo
@@ -1512,7 +1738,9 @@
       bulle.textContent = mot(cle);
     };
     const taire = () => { clearTimeout(bulleT); if (bulle) bulle.classList.remove('is-vue'); if (btn) btn.classList.remove('is-parle', 'is-dit'); };
-    const occupe = () => !pret() || ouvert() || defileT || btn.classList.contains('is-parle') || (bulle && bulle.classList.contains('is-vue'));
+    const bandeauDessus = matchMedia('(max-width: 759px)');
+    const occupe = () => !pret() || ouvert() || defileT || btn.classList.contains('is-parle') || (bulle && bulle.classList.contains('is-vue'))
+      || (bandeauDessus.matches && document.documentElement.classList.contains('temoins-ouvert'));
     const tenter = () => {
       if (!envie || occupe()) return;
       if (Date.now() > envie.fin) { envie = null; return; }
@@ -1534,6 +1762,8 @@
       }, reduce.matches ? 0 : 760);
     };
     const dire = (cle, ms) => { envie = { cle, ms, fin: Date.now() + 15000 }; tenter(); };
+    // le bandeau des témoins fermé : ce qu'il avait à dire peut venir
+    document.addEventListener('mobilo-temoins-ferme', () => tenter());
     const defile = () => {
       if (bulle && bulle.classList.contains('is-vue') && Math.abs(scrollY - bulleY) > 40) taire();
       clearTimeout(defileT);

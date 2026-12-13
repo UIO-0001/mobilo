@@ -25,7 +25,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" href="favicon-192.png">
 <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/mobilo.css?v=e7399c16">
+<link rel="stylesheet" href="assets/mobilo.css?v=bae761ad">
 <script>
 /* Langue : ?lang=en ou ?lang=fr dans l'adresse, sinon le dernier choix du visiteur, sinon la langue du navigateur. */
 (function (d) {
@@ -40,7 +40,7 @@
   if (l === 'en') { h.classList.add('en-attente'); setTimeout(function () { h.classList.remove('en-attente'); }, 1500); }
 })(document);
 </script>
-<script src="assets/mobilo.js?v=ec657376" defer></script>
+<script src="assets/mobilo.js?v=cf9a7fdc" defer></script>
 </head>
 <body>
 
@@ -223,9 +223,9 @@
       <label class="flabel" for="km">Distance</label>
       <div class="km">
         <input class="range" type="range" id="km-range" min="0" max="100" step="1" value="15" aria-label="Distance en kilomètres" data-en-aria-label="Distance in kilometres" style="--p:15%">
-        <div class="kmbox"><input id="km" type="number" inputmode="numeric" min="0" max="500" step="1" value="15"><span>km</span></div>
+        <div class="kmbox"><input id="km" type="number" inputmode="numeric" min="0" max="500" step="1" value="15" aria-describedby="km-hint"><span>km</span></div>
       </div>
-      <p class="hint" data-km-hint></p>
+      <p class="hint" id="km-hint" data-km-hint></p>
     </div>
   </form>
 
@@ -293,6 +293,10 @@
               <label><input type="radio" name="Service" value="Petite livraison" data-code="liv" checked><span data-en="Small delivery">Petite livraison</span></label>
             </div>
             <p class="err" id="err-service" hidden><svg class="ico"><use href="#i-alert"/></svg><span data-en="Choose a service.">Choisissez un service.</span></p>
+            <div class="form__estim" data-estimation hidden>
+              <p><span class="form__estim-k" data-en="Your estimate, added to the request">Votre estimation, jointe à la demande</span> <span class="form__estim-v num" data-estimation-texte></span></p>
+              <button class="form__estim-x" type="button" data-estimation-retirer data-en="Remove">Retirer</button>
+            </div>
           </div>
           <div class="f">
             <label for="f-nom"><span data-en="Your name">Votre nom</span> <span class="req" aria-hidden="true">*</span></label>
@@ -399,7 +403,8 @@
         <fieldset class="step" data-step="2">
           <legend data-en="The date">La date</legend>
           <div class="row2">
-            <div class="f"><label for="f-date" data-en="Preferred date">Date souhaitée</label><input class="input num" id="f-date" name="Date souhaitée" type="date"></div>
+            <div class="f"><label for="f-date" data-en="Preferred date">Date souhaitée</label><input class="input num" id="f-date" name="Date souhaitée" type="date" aria-describedby="err-date">
+              <p class="err" id="err-date" hidden><svg class="ico"><use href="#i-alert"/></svg><span data-en="Choose a valid date, today or later.">Choisissez une date valide, aujourd’hui ou plus tard.</span></p></div>
             <div class="f"><label for="f-heure" data-en="Time">Heure</label>
               <select class="input" id="f-heure" name="Heure"><option value="Flexible" selected>Flexible</option><option value="Matin (7h–10h)" data-en="7 to 10 a.m.">7&nbsp;h à 10&nbsp;h</option><option value="Avant-midi (10h–12h)" data-en="10 a.m. to noon">10&nbsp;h à 12&nbsp;h</option><option value="Après-midi (12h–17h)" data-en="Noon to 5 p.m.">12&nbsp;h à 17&nbsp;h</option><option value="Soir (17h–20h)" data-en="5 to 8 p.m.">17&nbsp;h à 20&nbsp;h</option></select></div>
           </div>
@@ -411,7 +416,8 @@
           <button class="btn btn--primary" type="submit" data-next>Envoyer la demande</button>
         </div>
         <p class="form__fail" data-fail role="alert" hidden><span data-en="The request could not be sent. Try again, or call us at">L’envoi n’a pas fonctionné. Réessayez, ou appelez-nous au</span> <a class="num" href="tel:4388738605">(438)&nbsp;873-8605</a>.</p>
-        <p class="form__fine" data-en="We reply within 24&nbsp;hours, no commitment. No spam.">Réponse en 24&nbsp;h, sans engagement. Pas de pourriel.</p>
+        <p class="form__fail" data-incertain role="alert" hidden><span data-en="We can’t confirm that your request was received. Please call Mobilo at">Nous ne pouvons pas confirmer que votre demande est bien arrivée. Appelez Mobilo au</span> <a class="num" href="tel:4388738605">(438)&nbsp;873-8605</a> <span data-en="before sending it again.">avant de la renvoyer.</span></p>
+        <p class="form__fine"><span data-en="We reply within 24&nbsp;hours, no commitment. No spam.">Réponse en 24&nbsp;h, sans engagement. Pas de pourriel.</span> <a class="tl" href="confidentialite.html" data-en="Privacy policy">Confidentialité</a></p>
       </form>
 
       <div class="done" data-done hidden tabindex="-1" role="status">
@@ -452,6 +458,8 @@
         <li><a href="petites-livraisons.html" data-en="Small deliveries">Petites livraisons</a></li>
         <li><a href="index.html#zones" data-en="Service areas">Zones desservies</a></li>
         <li><a href="index.html#faq">FAQ</a></li>
+        <li><a href="confidentialite.html" data-en="Privacy">Confidentialité</a></li>
+        <li><button class="end__lien" type="button" data-temoins data-en="Cookies">Témoins</button></li>
       </ul>
     </nav>
     <div class="end__foot">
@@ -469,20 +477,20 @@
   <a class="btn btn--primary" href="#contact" data-en="Free quote">Devis gratuit</a>
 </div>
 
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-BMEDW6XCYP"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-BMEDW6XCYP');
-  // Clics « Appeler » et « Courriel » : comptés comme événements dans Google Analytics (Agence UIO)
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
-    if (!a) return;
-    gtag('event', a.getAttribute('href').indexOf('tel:') === 0 ? 'clic_appel' : 'clic_courriel', { page_location: location.href, transport_type: 'beacon' });
-  }, true);
-</script>
+<!-- Bandeau des témoins : assets/mobilo.js le montre tant que le visiteur n'a pas choisi (module « Témoins »).
+     Refuser et Accepter ont le même poids. Google Analytics ne se charge qu'après « Accepter ». -->
+<section class="temoins" aria-labelledby="temoins-titre" data-bandeau-temoins hidden>
+  <h2 class="temoins__t" id="temoins-titre" data-en="Cookies">Témoins</h2>
+  <p class="temoins__p"><span data-en="With your consent, this site uses Google Analytics to count visits and see which pages are useful. You can change your mind at any time.">Avec votre accord, ce site utilise Google Analytics pour compter les visites et savoir quelles pages sont utiles. Vous pouvez changer d’avis en tout temps.</span> <a class="tl" href="confidentialite.html#temoins" data-en="Privacy policy">Politique de confidentialité</a></p>
+  <div class="temoins__choix">
+    <button class="btn btn--ghost btn--sm" type="button" data-temoins-choix="non" data-en="Decline">Refuser</button>
+    <button class="btn btn--ghost btn--sm" type="button" data-temoins-choix="oui" data-en="Accept">Accepter</button>
+  </div>
+</section>
+
+<!-- Google Analytics : chargé par assets/mobilo.js (module « Témoins ») seulement après « Accepter » dans le bandeau.
+     Les clics « Appeler » et « Courriel » y sont comptés aussi, après l'accord seulement. -->
+<script>window.mobiloMesure = 'G-BMEDW6XCYP';</script>
 <script src="https://uio-backend.onrender.com/chatbot.js?client=mobilo" defer></script>
 
 </body>

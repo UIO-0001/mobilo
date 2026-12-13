@@ -24,7 +24,10 @@ import sys
 SRC = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.dirname(SRC)
 PAGES = ['index', 'demenagements', 'desencombrement', 'petites-livraisons']
+# pages sans formulaire, reliées par le pied de page (pas d'onglet dans le cadre de l'aperçu)
+ANNEXES = ['confidentialite']
 FORMSPREE = 'https://formspree.io/f/mvzdglgk'
+MESURE = "window.mobiloMesure = 'G-BMEDW6XCYP'"   # Google Analytics, chargé par assets/mobilo.js après l'accord du visiteur
 
 
 def lire(*chemin):
@@ -107,17 +110,26 @@ def page(nom, base):
 
 
 def verifier(nom, html, apercu):
-    """Garde-fous : une page de production envoie au bon endroit, un aperçu n'envoie rien."""
+    """Garde-fous : une page de production envoie au bon endroit, un aperçu n'envoie rien ; Google Analytics attend
+    toujours l'accord du visiteur (jamais chargé directement par la page)."""
+    formulaire = nom in PAGES
     if apercu:
-        for interdit in ('formspree', 'onrender.com', 'googletagmanager', 'G-BMEDW6XCYP'):
+        for interdit in ('formspree', 'onrender.com', 'googletagmanager', 'G-BMEDW6XCYP', 'mobiloMesure'):
             assert interdit not in html, '%s : un aperçu ne doit pas contenir « %s »' % (nom, interdit)
         assert 'assets/clavardage-apercu.js' in html, nom + ' : copie muette du clavardage absente de l’aperçu'
     else:
         assert 'clavardage-apercu' not in html, nom + ' : la copie muette du clavardage est pour l’aperçu seulement'
-        assert html.count('data-envoi="%s"' % FORMSPREE) == 1, nom + ' : adresse du formulaire absente'
-        assert 'data-copie="https://uio-backend.onrender.com/demandes/formulaire"' in html, nom + ' : copie espace client absente'
-        assert "gtag('config', 'G-BMEDW6XCYP')" in html, nom + ' : Google Analytics absent'
+        if formulaire:
+            assert html.count('data-envoi="%s"' % FORMSPREE) == 1, nom + ' : adresse du formulaire absente'
+            assert 'data-copie="https://uio-backend.onrender.com/demandes/formulaire"' in html, nom + ' : copie espace client absente'
+        else:
+            assert 'data-envoi' not in html and 'formspree' not in html, nom + ' : cette page n’a pas de formulaire'
+        assert html.count(MESURE) == 1, nom + ' : identifiant Google Analytics absent'
+        assert 'googletagmanager' not in html and "gtag('config'" not in html, \
+            nom + ' : Google Analytics ne se charge qu’après « Accepter » (assets/mobilo.js), jamais directement'
         assert 'chatbot.js?client=mobilo' in html, nom + ' : clavardage absent'
+    assert html.count('data-bandeau-temoins') == 1, nom + ' : bandeau des témoins absent'
+    assert 'href="confidentialite.html"' in html, nom + ' : lien vers la politique de confidentialité absent'
     assert html.count('<h1') == 1, nom + ' : il faut un seul <h1>'
     ids = re.findall(r'\sid="([^"]+)"', html)
     doubles = sorted({i for i in ids if ids.count(i) > 1})
@@ -162,10 +174,11 @@ def main():
         'v_css': empreinte(RACINE, 'assets', 'mobilo.css'),
         'v_js': empreinte(RACINE, 'assets', 'mobilo.js'),
         'annee': '2026',
+        'ancre': '',        # page sans formulaire ni estimateur : « index.html », pour que Prix et Devis mènent à l'accueil
     }
     os.makedirs(sortie, exist_ok=True)
     seulement = os.environ.get('MOBILO_PAGES')  # pour un essai : MOBILO_PAGES=index
-    for nom in (seulement.split(',') if seulement else PAGES):
+    for nom in (seulement.split(',') if seulement else PAGES + ANNEXES):
         html = page(nom, base)
         verifier(nom, html, bool(apercu))
         with io.open(os.path.join(sortie, nom + '.html'), 'w', encoding='utf-8', newline='\n') as f:

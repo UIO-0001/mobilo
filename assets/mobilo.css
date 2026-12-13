@@ -420,6 +420,7 @@ input,textarea{caret-color:var(--green)}
 .kmbox input::-webkit-inner-spin-button,.kmbox input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .kmbox span{color:var(--ink-3);font-size:.9375rem}
 .hint{margin-top:8px;font-size:.875rem;line-height:1.45;color:var(--ink-3)}
+.hint.is-err{color:var(--danger);font-weight:500}
 
 /* La scène : une vitrine creusée dans le panneau */
 .stage{position:relative;overflow:hidden;border-radius:calc(var(--r-panel) - 4px);margin-bottom:22px;padding:clamp(4px,1.4vw,16px) clamp(4px,1.6vw,20px) 0;background:var(--night-deep)}
@@ -834,6 +835,14 @@ input[type="date"].input{-webkit-appearance:none;appearance:none;min-width:0}
 .form__fail[hidden]{display:none}
 .form__fail a{text-decoration:underline;text-underline-offset:.2em;white-space:nowrap}
 .form__fine{margin-top:16px;font-size:.875rem;color:var(--ink-3)}
+.form__fine .tl{font-weight:500;white-space:nowrap}
+/* L'estimation jointe à la demande (bouton « Obtenir mon vrai devis » de l'estimateur), sous le choix du service */
+.form__estim{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin-top:2px;padding:10px 6px 10px 14px;border-radius:var(--r-field);background:#fff;box-shadow:inset 3px 0 0 var(--green),inset 0 0 0 1px var(--line-2);font-size:.9375rem;line-height:1.4}
+.form__estim p{min-width:0}
+.form__estim-k{display:block;font-size:.8125rem;color:var(--ink-3)}
+.form__estim-v{font-weight:650;color:var(--ink)}
+.form__estim-x{min-height:40px;padding:0 10px;border:0;border-radius:var(--r-btn);background:transparent;color:var(--ink-2);font-size:.875rem;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;text-decoration-color:rgba(62,76,66,.4)}
+.form__estim-x:hover{color:var(--ink);text-decoration-color:currentColor}
 .done{display:grid;justify-items:start;gap:12px;padding:clamp(12px,3vw,28px) 0 4px}
 .done[hidden]{display:none}
 .done__check{width:52px;height:52px;border-radius:var(--r-btn);background:var(--green);color:#fff;display:grid;place-items:center;margin-bottom:6px}
@@ -876,6 +885,11 @@ input[type="date"].input{-webkit-appearance:none;appearance:none;min-width:0}
 .end__nav{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;margin:0;padding:0}
 .end__nav a{display:inline-flex;align-items:center;min-height:36px;color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;text-decoration-color:rgba(255,255,255,.3);transition:text-decoration-color .2s}
 .end__nav a:hover{text-decoration-color:#fff}
+.end__nav a[aria-current]{text-decoration-color:#fff}
+/* « Témoins » : un bouton qui rouvre le bandeau, habillé comme les liens voisins (sans script, il ne sert à rien : caché) */
+.end__lien{display:inline-flex;align-items:center;min-height:36px;padding:0;border:0;background:none;color:#fff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;text-decoration-color:rgba(255,255,255,.3);transition:text-decoration-color .2s}
+.end__lien:hover{text-decoration-color:#fff}
+html:not(.js) [data-temoins]{display:none}
 
 /* ============ Le clavardage de l’agence (bouton et fenêtre ajoutés par chatbot.js) : au-dessus de la barre d’appel sur téléphone ============ */
 @media (max-width:759px){
@@ -1010,3 +1024,30 @@ a:hover .logo path,a:focus-visible .logo path{fill:#5E9D66}
   .faq__item::details-content{transition:none}
   .step.is-enter{animation:none!important}
 }
+
+/* ============ Bandeau des témoins (mobilo.js, module « Témoins ») ============
+   Ordi et tablette : en bas à gauche, loin du carton du clavardage (en bas à droite). Téléphone : au-dessus du carton
+   et de la barre d'appel. Refuser et Accepter ont le même poids. */
+.temoins{position:fixed;z-index:58;left:max(16px,env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));width:min(408px,calc(100vw - 132px));padding:16px 16px 14px;border-radius:var(--r-panel);background:#fff;color:var(--ink);box-shadow:0 0 0 1px rgba(15,27,19,.08),0 18px 40px -16px rgba(15,27,19,.42);font-size:.9375rem;line-height:1.45}
+.temoins__t{font-size:1rem;font-weight:650;letter-spacing:-.01em;line-height:1.3}
+.temoins__p{margin-top:4px;color:var(--ink-2)}
+.temoins__p .tl{white-space:nowrap}
+.temoins__choix{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.temoins__choix .btn{width:100%}
+@media (max-width:759px){
+  .temoins{left:12px;right:12px;width:auto;bottom:calc(140px + env(safe-area-inset-bottom))}
+}
+@media print{.temoins{display:none!important}}
+
+/* ============ Page sans formulaire (politique de confidentialité) ============ */
+.hero--texte .hero__title{--tw:11.5;font-size:min(3.75rem,calc(100cqi / var(--tw)))}
+.hero--texte .hero__sub{margin-top:clamp(14px,1.6vw,22px)}
+.legal{background:#fff}
+.legal__texte{max-width:68ch;color:var(--ink-2)}
+.legal__texte h2{margin:clamp(32px,3.4vw,44px) 0 10px;font-size:clamp(1.25rem,1.1rem + .5vw,1.5rem);letter-spacing:-.02em;line-height:1.2;color:var(--ink);scroll-margin-top:calc(var(--nav-h) + 20px)}
+.legal__texte p + p{margin-top:12px}
+.legal__texte strong{font-weight:650;color:var(--ink)}
+.legal__maj{font-size:.9375rem;color:var(--ink-3)}
+.legal__liste{display:grid;gap:10px;margin-top:12px;padding-left:1.25em}
+.legal__liste li::marker{color:var(--green)}
+.legal__vide{padding:1px 6px;border-radius:var(--r-chip);background:#FFF1BF;color:var(--ink);font-weight:600}

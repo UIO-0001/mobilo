@@ -1,0 +1,10 @@
+<!-- Bandeau des témoins : assets/mobilo.js le montre tant que le visiteur n'a pas choisi (module « Témoins »).
+     Refuser et Accepter ont le même poids. Google Analytics ne se charge qu'après « Accepter ». -->
+<section class="temoins" aria-labelledby="temoins-titre" data-bandeau-temoins hidden>
+  <h2 class="temoins__t" id="temoins-titre" data-en="Cookies">Témoins</h2>
+  <p class="temoins__p"><span data-en="With your consent, this site uses Google Analytics to count visits and see which pages are useful. You can change your mind at any time.">Avec votre accord, ce site utilise Google Analytics pour compter les visites et savoir quelles pages sont utiles. Vous pouvez changer d’avis en tout temps.</span> <a class="tl" href="confidentialite.html#temoins" data-en="Privacy policy">Politique de confidentialité</a></p>
+  <div class="temoins__choix">
+    <button class="btn btn--ghost btn--sm" type="button" data-temoins-choix="non" data-en="Decline">Refuser</button>
+    <button class="btn btn--ghost btn--sm" type="button" data-temoins-choix="oui" data-en="Accept">Accepter</button>
+  </div>
+</section>
