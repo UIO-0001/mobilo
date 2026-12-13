@@ -306,10 +306,47 @@
       medias.forEach((m, k) => m.classList.toggle('is-on', k === i));
       if (ba && i !== 1) ba.user = false;
     };
+    // le camion du tunnel : où est la route (entre la photo et le prix) et s'il y a la place sous « Petites livraisons »
+    const tun = $('.tunnel', svc);
+    let tunOk = false;
+    const placeTunnel = () => {
+      tunOk = false;
+      if (!tun || !on) return;
+      const g = $('.svc__grid', svc).getBoundingClientRect();
+      const m = $('.svc__media[data-i="2"]', svc);
+      const ph = m && $('.svc__photo', m);
+      const lt = texts[2];
+      const ft = $('.svc__foot', svc);
+      if (!ph || !lt || !ft) return;
+      const pr = ph.getBoundingClientRect();
+      const ty = pr.bottom + 6 - g.top;
+      const px = pr.left - g.left;
+      const gap = px - (lt.getBoundingClientRect().right - g.left);
+      // la route passe sous le texte ouvert de « Petites livraisons » : on mesure son contenu complet, même s'il est replié
+      const more = $('.svc__more', lt);
+      const basTexte = lt.getBoundingClientRect().top - g.top + (lt.offsetHeight - more.offsetHeight) + more.firstElementChild.scrollHeight;
+      const hautPied = ft.getBoundingClientRect().top - g.top;
+      tunOk = gap >= 74 && ty - 64 > basTexte + 28 && ty < hautPied - 16;
+      tun.style.setProperty('--ty', Math.round(ty) + 'px');
+      tun.style.setProperty('--px', Math.round(px) + 'px');
+      tun.style.setProperty('--ex', Math.round(-g.left) + 'px');
+    };
+    const driveTunnel = p => {
+      if (!tun) return;
+      const vis = tunOk && p >= 0.76;
+      tun.classList.toggle('is-on', vis);
+      if (!vis) return;
+      const r = reduce.matches ? 1 : clamp((p - 0.76) / 0.06, 0, 1);
+      const k = reduce.matches ? 0.55 : clamp((p - 0.8) / 0.17, 0, 1);
+      tun.style.setProperty('--r', r.toFixed(3));
+      tun.style.setProperty('--k', k.toFixed(4));
+      tun.style.setProperty('--g', clamp((k - 0.62) / 0.3, 0, 1) * (1 - clamp((k - 0.96) / 0.04, 0, 1)));
+    };
     const update = () => {
       raf = 0;
       if (!on) return;
       const p = clamp((scrollY + navH() - top0) / D, 0, 1);
+      driveTunnel(p);
       const i = p < bounds[1] ? 0 : p < bounds[2] ? 1 : 2;
       setActive(i);
       texts.forEach((t, k) => {
@@ -344,6 +381,7 @@
         measure();
         if (!fits()) { on = false; svc.classList.remove('is-show'); }
       }
+      placeTunnel();
       if (!on) {
         texts.forEach(t => { t.classList.remove('is-on'); t.style.removeProperty('--p'); });
         medias.forEach(m => m.classList.remove('is-on'));
@@ -369,7 +407,7 @@
     let rz = 0;
     addEventListener('resize', () => { if (!rz) rz = requestAnimationFrame(() => { rz = 0; setMode(); }); });
     mq.addEventListener('change', setMode);
-    new ResizeObserver(() => { if (on) { measure(); update(); } }).observe(document.body);
+    new ResizeObserver(() => { if (on) { measure(); placeTunnel(); update(); } }).observe(document.body);
     setMode();
     if (document.fonts) document.fonts.ready.then(setMode);
 
@@ -551,9 +589,22 @@
       const v = parseInt(kmInput.value, 10);
       return Number.isFinite(v) ? clamp(v, 0, 500) : 0;
     };
+    const route = kmRange ? kmRange.closest('.route') : null;
     const syncRange = v => {
       kmRange.value = String(clamp(v, 0, 100));
       kmRange.style.setProperty('--p', clamp(v, 0, 100) + '%');
+      if (route) route.style.setProperty('--t', clamp(v, 0, 100) / 100);
+    };
+    // la feuille d'estimation : le service, ce qui est inclus et la date du jour
+    const serviceEl = $('[data-est-service]', est);
+    const inclus = $$('[data-inclus]', est);
+    const dateEl = $('[data-est-date]', est);
+    const NOMS_SERVICE = { dem: ['Déménagement', 'Moving'], deb: ['Désencombrement', 'Junk removal'], liv: ['Petite livraison', 'Small delivery'] };
+    const dater = () => {
+      if (!dateEl) return;
+      const d = new Date();
+      dateEl.dateTime = d.toISOString().slice(0, 10);
+      try { dateEl.textContent = new Intl.DateTimeFormat(Lang.cur === 'en' ? 'en-CA' : 'fr-CA', { day: 'numeric', month: 'long', year: 'numeric' }).format(d); } catch (e) { dateEl.textContent = ''; }
     };
     const compute = () => {
       const ty = type();
@@ -570,7 +621,7 @@
       }
       if (ty === 'deb') {
         const v = +val('volume');
-        return { lo: VOL[v], hi: null, plus: false, rows: [['Volume', volumes()[v]]] };
+        return { lo: VOL[v], hi: null, plus: false, rows: [[volumes()[v], money(VOL[v])]] };
       }
       const n = +val('items');
       const extra = Math.max(0, d - KM_INCLUS) * KM_LIV;
@@ -606,6 +657,9 @@
           ? t('Distance entre le vendeur et chez vous. 25 km inclus, puis 2 $ par kilomètre.', 'Distance from the seller to your place. 25 km included, then $2 per kilometre.').replace(/ (km|\$)/g, NB + '$1')
           : t('Distance entre les deux adresses. 3 $ par kilomètre.', 'Distance between the two addresses. $3 per kilometre.').replace(/ (km|\$)/g, NB + '$1');
       }
+      if (serviceEl && NOMS_SERVICE[ty]) serviceEl.textContent = t(NOMS_SERVICE[ty][0], NOMS_SERVICE[ty][1]);
+      inclus.forEach(u => { u.hidden = u.dataset.inclus !== ty; });
+      if (route) route.classList.toggle('is-liv', ty === 'liv');
       render(compute(), animate);
       if (Rig && ty === 'deb') {
         const L = +val('volume');
@@ -622,13 +676,27 @@
       kmInput.addEventListener('blur', () => { kmInput.value = String(km()); });
     }
     addEventListener('resize', fit);
-    Lang.suivre(() => { priceEl.__odo = null; if (Rig) Rig.relabel(); update(false); });
+    Lang.suivre(() => { priceEl.__odo = null; dater(); if (Rig) Rig.relabel(); update(false); });
     // le bouton « Obtenir mon vrai devis » choisit déjà le bon service dans le formulaire
     const cta = $('[data-est-cta]', est);
     if (cta) cta.addEventListener('click', () => {
       const r = $('[data-form] input[name="Service"][data-code="' + type() + '"]');
       if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }
     });
+    dater();
+    if (kmRange) syncRange(km());
+    // le camion ressort du tunnel quand l'estimateur paraît à l'écran (une fois ; jamais avec le mouvement réduit)
+    if (route && !reduce.matches && 'IntersectionObserver' in window) {
+      route.classList.add('is-cache');
+      const io = new IntersectionObserver(es => {
+        if (!es.some(e => e.isIntersecting)) return;
+        io.disconnect();
+        route.classList.add('is-arrivee');
+        requestAnimationFrame(() => requestAnimationFrame(() => route.classList.remove('is-cache')));
+        setTimeout(() => route.classList.remove("is-arrivee"), 2000);
+      }, { threshold: 0.6 });
+      io.observe(route);
+    }
     update(false);
     if (Rig && type() === 'deb') Rig.relabel();
   }
@@ -846,27 +914,126 @@
   }
 
   /* ---------- Le camion du logo ----------
-     Dans le titre, il s’en va quand on descend. Sur la carte des zones, il traverse au rythme du défilement. */
-  const trajets = $$('.carte__route');
+     Dans le titre, il s’en va quand on descend. */
   let heroMk = $('.speed .mk');
   let camRaf = 0;
   const rouler = () => {
     camRaf = 0;
     if (reduce.matches) return;
-    const vh = innerHeight;
     if (heroMk) heroMk.style.setProperty('--x', Math.min(scrollY * 2.2, innerWidth).toFixed(1) + 'px');
-    trajets.forEach(el => {
-      const top = el.getBoundingClientRect().top;
-      if (top > vh + 120 || top < -120) return;
-      el.style.setProperty('--p', clamp((vh - top) / (vh * .86), 0, 1).toFixed(4));
-    });
   };
-  if (heroMk || trajets.length) {
+  if (heroMk) {
     addEventListener('scroll', () => { if (!camRaf) camRaf = requestAnimationFrame(rouler); }, { passive: true });
     addEventListener('resize', rouler);
     Lang.suivre(() => { heroMk = $('.speed .mk'); rouler(); });
     rouler();
   }
+
+  /* ---------- La carte des zones ----------
+     Une vraie carte de la région : l'eau vient des cartes CanVec de Ressources naturelles Canada (_src/carte/). Trois
+     camions Mobilo y font leur tournée, d'un endroit à l'autre : la route du trajet en cours apparaît en pointillé, le
+     camion la suit (il traverse la rivière seulement sur les vrais ponts), s'arrête un moment, puis repart. Ça ne roule
+     que quand la carte est à l'écran et que l'onglet est visible. Moins de mouvement : les camions restent garés. */
+  (() => {
+    const fig = $('[data-zmap]');
+    if (!fig) return;
+    const plan = $('.zmap__plan', fig);
+    const svg = $('.zmap__geo', fig);
+    const vb = svg && svg.viewBox && svg.viewBox.baseVal;
+    if (!plan || !vb || !vb.width) return;
+    const legs = {};
+    $$('.zmap__leg', fig).forEach(el => {
+      let long = 0;
+      try { long = el.getTotalLength(); } catch (e) { return; }
+      (legs[el.dataset.camion] = legs[el.dataset.camion] || [])[+el.dataset.i] = { el, long, de: el.dataset.de, a: el.dataset.a };
+    });
+    const lieux = {};
+    $$('.zmap__lieu', fig).forEach(li => { lieux[li.dataset.lieu] = li; });
+    const VITESSE = 30;    // unités de la carte par seconde (1 unité = 111 m)
+    const ARRET = 1600;    // ms à chaque arrêt
+    const camions = $$('.zmap__camion', fig).map((el, n) => {
+      const l = (legs[el.dataset.camion] || []).filter(Boolean);
+      return { el, l, i: Math.min(+el.dataset.depart || 0, Math.max(l.length - 1, 0)), phase: 'arret', t0: -n * 1100, d: 1, sens: 1 };
+    }).filter(k => k.l.length);
+    if (!camions.length) return;
+    let W = 0, H = 0;
+    const mesurer = () => { W = plan.clientWidth; H = plan.clientHeight; };
+    const poser = (k, pt) => {
+      k.pt = pt;
+      k.el.style.transform = 'translate3d(' + ((pt.x - vb.x) / vb.width * W).toFixed(1) + 'px,' + ((pt.y - vb.y) / vb.height * H).toFixed(1) + 'px,0)';
+    };
+    const tourner = (k, sens) => { if (sens !== k.sens) { k.sens = sens; k.el.style.setProperty('--sens', sens); } };
+    const doux = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    // un camion garé à un endroit pousse un peu son nom, pour ne pas le cacher
+    const marquer = (li, d) => {
+      if (!li) return;
+      li.__n = Math.max(0, (li.__n || 0) + d);
+      li.classList.toggle('is-la', li.__n > 0);
+    };
+    const garer = () => camions.forEach((k, n) => {
+      if (!n) Object.keys(lieux).forEach(c => { lieux[c].__n = 0; lieux[c].classList.toggle('is-la', false); });
+      const leg = k.l[k.i];
+      marquer(lieux[leg.de], 1);
+      const a = leg.el.getPointAtLength(0), b = leg.el.getPointAtLength(Math.min(4, leg.long));
+      if (Math.abs(b.x - a.x) > .3) tourner(k, b.x < a.x ? -1 : 1);
+      poser(k, a);
+    });
+    const arriver = li => {
+      if (!li) return;
+      li.classList.toggle('is-arrive', false);
+      void li.offsetWidth;
+      li.classList.toggle('is-arrive', true);
+      setTimeout(() => li.classList.toggle('is-arrive', false), 1200);
+    };
+    const etape = (k, t) => {
+      const leg = k.l[k.i];
+      if (k.phase === 'arret') {
+        if (t - k.t0 < ARRET) return;
+        k.phase = 'route'; k.t0 = t; k.d = clamp(leg.long / VITESSE, 2.6, 9) * 1000;
+        leg.el.classList.toggle('is-actif', true);
+        marquer(lieux[leg.de], -1);
+      }
+      const f = clamp((t - k.t0) / k.d, 0, 1);
+      const s = doux(f) * leg.long;
+      const pt = leg.el.getPointAtLength(s);
+      const av = leg.el.getPointAtLength(Math.min(leg.long, s + 3));
+      if (Math.abs(av.x - pt.x) > .5) tourner(k, av.x < pt.x ? -1 : 1);
+      poser(k, pt);
+      if (f >= 1) {
+        leg.el.classList.toggle('is-actif', false);
+        arriver(lieux[leg.a]);
+        marquer(lieux[leg.a], 1);
+        k.i = (k.i + 1) % k.l.length; k.phase = 'arret'; k.t0 = t;
+      }
+    };
+    // une horloge qui n'avance que pendant que la carte roule : en revenant, chacun reprend où il était
+    let raf = 0, vu = false, horloge = 0, avant = 0;
+    const boucle = now => {
+      raf = 0;
+      if (!vu || document.hidden || reduce.matches) { avant = 0; return; }
+      if (avant) horloge += Math.min(now - avant, 60);
+      avant = now;
+      camions.forEach(k => etape(k, horloge));
+      raf = requestAnimationFrame(boucle);
+    };
+    const lancer = () => { if (!raf && vu && !document.hidden && !reduce.matches) raf = requestAnimationFrame(boucle); };
+    const replacer = () => { mesurer(); camions.forEach(k => { if (k.pt) poser(k, k.pt); }); };
+    mesurer();
+    garer();
+    if ('ResizeObserver' in window) new ResizeObserver(replacer).observe(plan); else addEventListener('resize', replacer);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(es => { vu = es[es.length - 1].isIntersecting; if (vu) lancer(); }, { rootMargin: '60px 0px' }).observe(fig);
+    } else { vu = true; lancer(); }
+    document.addEventListener('visibilitychange', lancer);
+    const moins = () => {
+      if (reduce.matches) {
+        $$('.zmap__leg.is-actif', fig).forEach(el => el.classList.toggle('is-actif', false));
+        camions.forEach(k => { k.phase = 'arret'; k.t0 = horloge; });
+        garer();
+      } else lancer();
+    };
+    if (reduce.addEventListener) reduce.addEventListener('change', moins);
+  })();
 
   /* ---------- Le logo au survol ----------
      Le camion du logo sort à droite et revient par la gauche, une fois par survol et jusqu'au bout.
@@ -1141,9 +1308,9 @@
      Ce qui est déjà à l'écran à l'arrivée est montré tel quel. Rien de caché sans ce script ni avec moins de mouvement. */
   const RV = [
     ['bloc', '.formbox, .est, .tarifs, .svc__spec, .end__actions, .end__contact'],
-    ['photo', '.gallery > li, .svc__photo, .about__photo'],
-    ['liste', '.points > li, .facts > div, .carte__cote li, .review, .faq__item, .coord > li, .inclus > li, .pour > li, .duo__plus .checks > li, .tarifs-note > li'],
-    ['titre', 'main .h2, main .svc__title, .gallery-head h3, .carte__cote h3, .duo__plus h3, .end__title'],
+    ['photo', '.gallery > li, .svc__photo, .about__photo, .zmap__cadre'],
+    ['liste', '.points > li, .facts > div, .review, .faq__item, .coord > li, .inclus > li, .pour > li, .duo__plus .checks > li, .tarifs-note > li'],
+    ['titre', 'main .h2, main .svc__title, .gallery-head h3, .duo__plus h3, .end__title'],
     ['texte', 'main .lead, .about__text > p:not(.lead), .duo__intro > p:not(.lead), .duo__plus > p, .zones__loin, .rating, .gallery-cap, .svc__desc, .end__sub']
   ];
   const RV_HORS = '.hero, .nav, .menu, .callbar, .done, [hidden]';

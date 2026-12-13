@@ -79,12 +79,12 @@ apercu_desc: Aperçu du nouveau site du déménageur Mobilo, page d’accueil : 
               <p class="spec__note" data-en="2&nbsp;movers and the truck, 2-hour minimum. Over 100&nbsp;km: on request, free estimate and all-inclusive price.">2&nbsp;déménageurs et le camion, minimum 2&nbsp;heures. Plus de 100&nbsp;km&nbsp;: sur demande, estimation gratuite et prix tout compris.</p>
             </div>
             <ul class="checks spec__right">
-              <li><svg class="ico"><use href="#i-check"/></svg><span data-en="Furniture wrapped and protected">Meubles emballés et protégés</span></li>
-              <li><svg class="ico"><use href="#i-check"/></svg><span data-en="Loading and unloading">Chargement et déchargement</span></li>
-              <li><svg class="ico"><use href="#i-check"/></svg><span data-en="Disassembly and reassembly (beds, wardrobes, tables)">Démontage et remontage (lits, armoires, tables)</span></li>
-              <li><svg class="ico"><use href="#i-check"/></svg><span data-en="Bilingual service">Service bilingue</span></li>
-              <li><svg class="ico"><use href="#i-check"/></svg><span data-en="7&nbsp;days a week">7&nbsp;jours sur&nbsp;7</span></li>
-              <li><svg class="ico"><use href="#i-check"/></svg><span data-en="No hidden fees">Aucuns frais cachés</span></li>
+              <li><span data-en="Furniture wrapped and protected">Meubles emballés et protégés</span></li>
+              <li><span data-en="Loading and unloading">Chargement et déchargement</span></li>
+              <li><span data-en="Disassembly and reassembly (beds, wardrobes, tables)">Démontage et remontage (lits, armoires, tables)</span></li>
+              <li><span data-en="Bilingual service">Service bilingue</span></li>
+              <li><span data-en="7&nbsp;days a week">7&nbsp;jours sur&nbsp;7</span></li>
+              <li><span data-en="No hidden fees">Aucuns frais cachés</span></li>
             </ul>
           </div>
         </div>
@@ -150,10 +150,18 @@ apercu_desc: Aperçu du nouveau site du déménageur Mobilo, page d’accueil : 
                 <div><dt data-en="3 items">3 articles</dt><dd data-en="$175">175&nbsp;$</dd></div>
               </dl>
               <ul class="checks">
-                <li><svg class="ico"><use href="#i-check"/></svg><span data-en="Blankets and straps included">Couvertures et sangles incluses</span></li>
+                <li><span data-en="Blankets and straps included">Couvertures et sangles incluses</span></li>
               </ul>
             </div>
           </div>
+        </div>
+
+        <!-- Le camion du tunnel (ordi) : sous « Petites livraisons », il roule jusqu’au tunnel creusé à gauche de la photo et du prix, puis disparaît dedans ;
+             on le revoit sortir d’un tunnel sur la route de nuit de l’estimateur, juste en dessous. -->
+        <div class="tunnel" aria-hidden="true">
+          <span class="tunnel__route"></span>
+          <span class="tunnel__piste"><span class="tunnel__camion"><span class="tunnel__phare"></span><svg><use href="#i-camion"/></svg></span></span>
+          <span class="tunnel__portail"><span class="tunnel__trou"></span></span>
         </div>
 
         <div class="svc__foot">
@@ -185,10 +193,10 @@ apercu_desc: Aperçu du nouveau site du déménageur Mobilo, page d’accueil : 
         <p class="lead" data-en="At Mobilo, every move, junk removal and delivery is done by motivated young people from our own team. No subcontractors, no strangers: you know exactly who is at your door.">Chez Mobilo, ce sont des jeunes motivés, notre propre équipe, qui font chaque déménagement, désencombrement et livraison. Pas de sous-traitants, pas d’inconnus&nbsp;: vous savez exactement qui sonne à votre porte.</p>
         <p data-en="Our idea is simple: professional, honest and affordable service, without the big-company attitude.">Notre idée est simple&nbsp;: un service professionnel, honnête et abordable, sans l’attitude des grandes compagnies.</p>
         <ul class="points">
-          <li><svg class="ico"><use href="#i-check"/></svg><span data-en="A young, reliable, insured team">Une équipe jeune, fiable et assurée</span></li>
-          <li><svg class="ico"><use href="#i-check"/></svg><span data-en="Modern equipment to protect your belongings">Équipement moderne pour protéger vos biens</span></li>
-          <li><svg class="ico"><use href="#i-check"/></svg><span data-en="Bilingual service, French and English">Service bilingue, français et anglais</span></li>
-          <li><svg class="ico"><use href="#i-check"/></svg><span data-en="Always us, never subcontractors">Toujours nous, jamais des <span class="nw">sous-traitants</span></span></li>
+          <li><span data-en="A young, reliable, insured team">Une équipe jeune, fiable et assurée</span></li>
+          <li><span data-en="Modern equipment to protect your belongings">Équipement moderne pour protéger vos biens</span></li>
+          <li><span data-en="Bilingual service, French and English">Service bilingue, français et anglais</span></li>
+          <li><span data-en="Always us, never subcontractors">Toujours nous, jamais des <span class="nw">sous-traitants</span></span></li>
         </ul>
       </div>
       <figure class="about__photo">
@@ -206,36 +214,31 @@ apercu_desc: Aperçu du nouveau site du déménageur Mobilo, page d’accueil : 
       <h3 data-en="In action">En action</h3>
       <a class="go" href="https://instagram.com/mobilo.co" target="_blank" rel="noopener" data-en="@mobilo.co on Instagram">@mobilo.co sur Instagram</a>
     </div>
-    <ul class="gallery">
+    <ul class="gallery gallery--mosaique">
+      <li class="is-large"><div class="px" data-px="14"><img src="img/pickup-meubles.webp" width="1051" height="1400" loading="lazy" alt="Le pick-up blanc de Mobilo, logo sur la vitre arrière, chargé de meubles emballés devant des maisons en rangée." data-en-alt="Mobilo’s white pickup, logo on the rear window, loaded with wrapped furniture in front of row houses." style="object-position:50% 56%"></div></li>
       <li><div class="px" data-px="14"><img src="img/equipe-camion.webp" width="791" height="1400" loading="lazy" alt="Un déménageur de Mobilo, pouce levé, dans un camion chargé de boîtes et de matelas." data-en-alt="A Mobilo mover giving a thumbs-up in a truck loaded with boxes and mattresses." style="object-position:50% 70%"></div></li>
       <li><div class="px" data-px="14"><img src="img/camion-boites.webp" width="1055" height="1400" loading="lazy" alt="Boîtes et meubles emballés, bien empilés dans le camion." data-en-alt="Boxes and wrapped furniture neatly stacked in the truck."></div></li>
-      <li><div class="px" data-px="14"><img src="img/camion-arriere.webp" width="791" height="1400" loading="lazy" alt="Un membre de l’équipe charge un camion de déménagement." data-en-alt="A team member loads a moving truck." style="object-position:60% 50%"></div></li>
-      <li><div class="px" data-px="14"><img src="img/debarras-pickup-remorque.webp" width="792" height="1400" loading="lazy" alt="La camionnette blanche et une remorque devant une maison." data-en-alt="The white pickup and a trailer in front of a house." style="object-position:62% 50%"></div></li>
-      <li><div class="px" data-px="14"><img src="img/debarras-remorque.webp" width="1061" height="1400" loading="lazy" alt="Une remorque remplie de sacs de déchets, attachés avec des sangles." data-en-alt="A trailer full of garbage bags, secured with straps."></div></li>
       <li><div class="px" data-px="14"><img src="img/debarras-camion.webp" width="1058" height="1400" loading="lazy" alt="Le camion rempli de boîtes et de sacs lors d’un désencombrement." data-en-alt="The truck full of boxes and bags during a junk removal."></div></li>
+      <li><div class="px" data-px="14"><img src="img/pickup-divan.webp" width="1120" height="1400" loading="lazy" alt="Le pick-up blanc avec un divan attaché dans la boîte." data-en-alt="The white pickup with a couch strapped in the box." style="object-position:50% 62%"></div></li>
+      <li class="is-large"><div class="px" data-px="14"><img src="img/debarras-remorque.webp" width="1061" height="1400" loading="lazy" alt="Une remorque remplie de sacs de déchets, attachés avec des sangles." data-en-alt="A trailer full of garbage bags, secured with straps." style="object-position:50% 64%"></div></li>
     </ul>
   </div>
 </section>
 
 <!-- ============ Zones ============ -->
 <section class="sec zones" id="zones" aria-labelledby="zones-title">
-  <div class="wrap">
-    <div class="sec-head">
+  <div class="wrap zones__grille">
+    <div class="zones__texte">
       <h2 class="h2" id="zones-title" data-en="We go everywhere.">On va partout.</h2>
       <p class="lead" data-en="Gatineau, Ottawa and the surrounding area, on both sides of the river.">Gatineau, Ottawa et les environs, des deux côtés de la rivière.</p>
     </div>
-    <div class="carte" data-carte>
-      <div class="carte__cote carte__cote--qc">
-        <h3 data-en="Quebec side">Côté Québec</h3>
-        <ul><li>Aylmer</li><li>Hull</li><li class="is-main">Gatineau</li><li>Chelsea</li><li>Cantley</li><li>Masson-Angers</li><li>Buckingham</li><li>L’Ange-Gardien</li></ul>
-      </div>
-      <div class="carte__route" aria-hidden="true"><span class="mk"><i></i><i></i><i></i><i></i><svg><use href="#i-camion"/></svg></span></div>
-      <div class="carte__cote carte__cote--on">
-        <h3 data-en="Ontario side">Côté Ontario</h3>
-        <ul><li>Kanata</li><li>Nepean</li><li class="is-main">Ottawa</li><li>Gloucester</li><li>Orléans</li><li>Rockland</li><li>Embrun</li></ul>
-      </div>
+    <div class="zones__carte">
+      {{> carte-zones}}
     </div>
-    <p class="zones__loin"><span data-en="<strong>Long distance:</strong> we travel anywhere in Quebec and Ontario."><strong>Longue distance&nbsp;:</strong> on se déplace partout au Québec et en Ontario.</span> <a class="tl" href="#contact" data-en="Ask for an estimate">Demander une estimation</a></p>
+    <div class="zones__loin">
+      {{> carte-loin}}
+      <p><span data-en="<strong>Long distance:</strong> we travel anywhere in Quebec and Ontario."><strong>Longue distance&nbsp;:</strong> on se déplace partout au Québec et en Ontario.</span> <a class="tl" href="#contact" data-en="Ask for an estimate">Demander une estimation</a></p>
+    </div>
   </div>
 </section>
 

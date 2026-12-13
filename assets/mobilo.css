@@ -280,8 +280,8 @@ input,textarea{caret-color:var(--green)}
 .spec__note{margin-top:10px;font-size:.9375rem;line-height:1.45;color:var(--ink-3);max-width:36ch}
 .spec__right{display:grid;gap:14px;align-content:center}
 .checks{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 20px;padding:0;margin:0;list-style:none;font-size:.9375rem;color:var(--ink-2)}
-.checks li{display:flex;gap:8px;align-items:flex-start;line-height:1.35}
-.checks .ico{width:18px;height:18px;color:var(--green);stroke-width:2.2;margin-top:0}
+.checks li{position:relative;padding-left:21px;line-height:1.35}
+.checks li::before{content:"";position:absolute;left:0;top:.62em;width:11px;height:2px;border-radius:1px;background:var(--green)}
 .ladder{display:grid;gap:0;margin:0;border-radius:var(--r-field);background:var(--mist);overflow:hidden}
 .ladder div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 16px}
 .ladder div + div{border-top:1px solid #fff}
@@ -351,21 +351,38 @@ input,textarea{caret-color:var(--green)}
 .svc.is-show .zoom{transform:scale(1.08);transition:transform 1.3s var(--ease)}
 .svc.is-show .svc__media.is-on .zoom{transform:none}
 .svc.is-show .svc__spec{flex:none;height:var(--spec-h,auto)}
+/* Le camion du tunnel (seulement dans la vitrine collante de l’ordi) : JS donne la route (--ty), le bord gauche de la photo (--px),
+   le bord gauche de l’écran (--ex) et l’avancement (--k de 0 à 1 ; --r : la route qui se trace). */
+.tunnel{display:none}
+.svc.is-show .svc__grid{position:relative}
+.svc.is-show .tunnel{--tw:90px;--th:56px;--pw:72px;display:block;position:absolute;z-index:1;left:var(--ex,0px);top:calc(var(--ty,0px) - 78px);width:calc(var(--px,0px) - var(--ex,0px) - 3px);height:78px;pointer-events:none;opacity:0;transition:opacity .45s var(--ease)}
+.svc.is-show .tunnel.is-on{opacity:1}
+.tunnel__route{position:absolute;left:0;right:calc(var(--pw) / 2);bottom:0;height:9px;border-radius:2px 0 0 2px;background:#37423B;transform-origin:0 50%;transform:scaleX(var(--r,0))}
+.tunnel__route::after{content:"";position:absolute;left:0;right:0;top:4px;height:1px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.7) 0 10px,transparent 10px 20px)}
+.tunnel__piste{position:absolute;left:0;bottom:0;top:-40px;right:calc(var(--pw) - 14px);overflow:hidden}
+.tunnel__camion{position:absolute;bottom:5px;left:calc(var(--k,0) * (100% + var(--tw)) - var(--tw));width:var(--tw);height:var(--th)}
+.tunnel__camion svg{position:relative;display:block;width:100%;height:100%;fill:var(--green)}
+.tunnel__phare{position:absolute;left:calc(100% - 7px);bottom:5px;width:170px;height:40px;background:linear-gradient(90deg,rgba(255,206,84,.55),rgba(255,214,110,.18) 55%,rgba(255,214,110,0));clip-path:polygon(0 42%,100% 0,100% 100%,0 70%)}
+.tunnel__portail{position:absolute;right:0;bottom:0;width:var(--pw);height:74px;border-radius:36px 36px 0 0;background:#B9C5BC;box-shadow:inset 0 -2px 0 #9AA79E,0 1px 0 rgba(15,27,19,.06);transform-origin:50% 100%;transform:scale(calc(.6 + .4 * var(--r,0)))}
+.tunnel__portail::before{content:"";position:absolute;inset:3px 3px 0;border-radius:33px 33px 0 0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.tunnel__trou{position:absolute;left:9px;right:9px;bottom:0;height:65px;border-radius:27px 27px 0 0;background:radial-gradient(60% 70% at 30% 85%,rgba(255,214,110,calc(var(--g,0) * .45)),transparent 70%),linear-gradient(90deg,#0B160F,#16241B)}
 
-/* ============ Estimateur : le panneau sombre et la remorque ============ */
+
+/* ============ Estimateur : un panneau clair, une feuille d’estimation et la route du camion ============ */
 .prix{background:#fff}
-.est{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(14px,2.2vw,28px);padding:clamp(12px,2.2vw,28px);border-radius:var(--r-panel);color:#fff;background:var(--night);box-shadow:var(--sh-2)}
-.est__controls{display:grid;gap:22px;align-content:start;min-width:0;padding:clamp(2px,.6vw,6px)}
+.est{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(18px,2.4vw,32px);padding:clamp(14px,2.4vw,32px);border-radius:var(--r-panel);color:var(--ink);background:var(--mist);box-shadow:inset 0 0 0 1px var(--line)}
+.est__controls{display:grid;gap:26px;align-content:start;min-width:0;padding:clamp(2px,.6vw,8px)}
 .field{border:0;padding:0;margin:0;min-width:0}
 .field legend,.flabel{display:block;padding:0;margin-bottom:10px;font-size:.9375rem;font-weight:600;color:#fff}
-.seg{position:relative;display:flex;padding:4px;border-radius:calc(var(--r-field) + 2px);background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px var(--line-night);isolation:isolate}
-.seg label{position:relative;z-index:1;flex:1 1 0;min-width:0;display:grid;place-items:center;min-height:46px;padding:0 10px;border-radius:calc(var(--r-field) - 2px);cursor:pointer;font-size:.9375rem;font-weight:500;color:var(--on-night-2);white-space:nowrap;text-align:center;transition:color .3s var(--ease),background-color .3s}
-.seg label:hover{color:#fff}
+.est .field legend,.est .flabel{color:var(--ink)}
+.seg{position:relative;display:flex;padding:4px;border-radius:calc(var(--r-field) + 2px);background:#E2E9E3;box-shadow:inset 0 0 0 1px var(--line);isolation:isolate}
+.seg label{position:relative;z-index:1;flex:1 1 0;min-width:0;display:grid;place-items:center;min-height:46px;padding:0 10px;border-radius:calc(var(--r-field) - 2px);cursor:pointer;font-size:.9375rem;font-weight:500;color:var(--ink-3);white-space:nowrap;text-align:center;transition:color .3s var(--ease),background-color .3s}
+.seg label:hover{color:var(--ink)}
 .seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.seg label:has(input:checked){color:var(--night-ink);font-weight:600;background:#fff}
+.seg label:has(input:checked){color:var(--ink);font-weight:600;background:#fff}
 .seg.is-ready label:has(input:checked){background:transparent}
-.seg label:has(input:focus-visible){outline:3px solid var(--lime);outline-offset:-2px}
-.seg__thumb{position:absolute;z-index:0;top:0;left:0;width:0;height:0;border-radius:calc(var(--r-field) - 2px);background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.35);pointer-events:none}
+.seg label:has(input:focus-visible){outline:3px solid var(--green);outline-offset:-2px}
+.seg__thumb{position:absolute;z-index:0;top:0;left:0;width:0;height:0;border-radius:calc(var(--r-field) - 2px);background:#fff;box-shadow:0 1px 2px rgba(15,27,19,.16),0 2px 8px -2px rgba(15,27,19,.14);pointer-events:none}
 .seg.is-ready .seg__thumb{transition:transform .5s var(--ease),width .5s var(--ease),height .5s var(--ease)}
 .seg--auto label{flex:1 1 auto}
 @media (max-width:559px){
@@ -374,28 +391,56 @@ input,textarea{caret-color:var(--green)}
 }
 @media (max-width:399px){.seg label{padding:0 8px}}
 .est__panel[hidden]{display:none}
-.km{display:flex;align-items:center;gap:14px}
-.range{flex:1;min-width:0;height:48px;margin:0;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer;--p:15%}
-.range::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--lime) 0 var(--p),rgba(255,255,255,.22) var(--p) 100%)}
-/* la poignée : un simple rond blanc ; un halo vert au survol et pendant qu’on la tire, un anneau vert au clavier */
-.range::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.45);transition:box-shadow .2s var(--ease)}
-.range::-moz-range-track{height:4px;border-radius:2px;background:rgba(255,255,255,.22)}
-.range::-moz-range-progress{height:4px;border-radius:2px;background:var(--lime)}
-.range::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.45);transition:box-shadow .2s var(--ease)}
-.range:hover::-webkit-slider-thumb{box-shadow:0 1px 3px rgba(0,0,0,.45),0 0 0 7px rgba(111,208,74,.2)}
-.range:hover::-moz-range-thumb{box-shadow:0 1px 3px rgba(0,0,0,.45),0 0 0 7px rgba(111,208,74,.2)}
-.range:active::-webkit-slider-thumb{box-shadow:0 1px 3px rgba(0,0,0,.45),0 0 0 10px rgba(111,208,74,.28)}
-.range:active::-moz-range-thumb{box-shadow:0 1px 3px rgba(0,0,0,.45),0 0 0 10px rgba(111,208,74,.28)}
-.range:focus-visible{outline:none}
-.range:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(--night),0 0 0 5px var(--lime)}
-.range:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px var(--night),0 0 0 5px var(--lime)}
-.kmbox{flex:none;display:flex;align-items:center;height:48px;padding:0 14px 0 4px;border-radius:var(--r-field);background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.24);transition:box-shadow .2s var(--ease)}
-.kmbox:focus-within{box-shadow:inset 0 0 0 2px var(--lime)}
-.kmbox input{width:58px;height:100%;padding:0 6px;border:0;background:transparent;color:#fff;text-align:right;font-weight:600;font-variant-numeric:tabular-nums;-moz-appearance:textfield;appearance:textfield}
+.km{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 16px}
+/* La distance : une route de nuit vue de côté ; le camion du logo y roule, phares allumés, jusqu’au kilométrage choisi.
+   Le vrai curseur (input range) est par-dessus, invisible, aussi large que le camion : clavier, lecteur d’écran et doigt marchent comme avant. */
+.route{--h:178px;--ry:114px;--tw:100px;--th:62px;--pad:22px;--pl:96px;--x:calc(var(--pl) + var(--t) * (100% - var(--pl) - var(--pad) - var(--tw)));--c:calc(var(--x) + var(--tw) / 2);grid-column:1/-1;position:relative;height:var(--h);min-width:0;overflow:hidden;border-radius:calc(var(--r-panel) - 4px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='48' viewBox='0 0 260 48'%3E%3Cpath fill='%23173424' d='M-4.6 48L8.0 18.0L20.6 48ZM6.0 48L22.0 10.0L38.0 48ZM23.1 48L34.0 22.0L44.9 48ZM31.5 48L50.0 4.0L68.5 48ZM52.6 48L66.0 16.0L79.4 48ZM63.2 48L80.0 8.0L96.8 48ZM84.2 48L96.0 20.0L107.8 48ZM92.7 48L112.0 2.0L131.3 48ZM113.7 48L128.0 14.0L142.3 48ZM131.9 48L142.0 24.0L152.1 48ZM141.2 48L158.0 8.0L174.8 48ZM161.4 48L174.0 18.0L186.6 48ZM171.5 48L190.0 4.0L208.5 48ZM190.9 48L206.0 12.0L221.1 48ZM209.1 48L220.0 22.0L230.9 48ZM218.4 48L236.0 6.0L253.6 48ZM236.6 48L250.0 16.0L263.4 48Z'/%3E%3C/svg%3E") repeat-x 0 calc(var(--ry) - 46px) / 260px 48px,linear-gradient(#0D1E14,var(--night-deep) 60%)}
+.route__voie{position:absolute;left:0;right:0;top:var(--ry);height:30px;background:#232D27;box-shadow:inset 0 1px 0 #3A4740,inset 0 -1px 0 #1B231E}
+.route__voie::before,.route__voie::after{content:"";position:absolute;top:14px;height:2px}
+.route__voie::before{left:48px;width:calc(var(--c) - 48px);background:repeating-linear-gradient(90deg,var(--lime) 0 14px,transparent 14px 26px);opacity:.9}
+.route__voie::after{left:var(--c);right:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 14px,transparent 14px 26px)}
+.route__zone{display:none;position:absolute;top:var(--ry);height:30px;left:calc(var(--pl) + var(--tw) / 2);width:calc((100% - var(--pl) - var(--pad) - var(--tw)) * .25);background:rgba(111,208,74,.14);box-shadow:inset 1px 0 0 rgba(111,208,74,.5),inset -1px 0 0 rgba(111,208,74,.5)}
+.route.is-liv .route__zone{display:block}
+.route__faisceau{position:absolute;top:calc(var(--ry) - 24px);left:calc(var(--x) + var(--tw) - 9px);width:230px;height:56px;background:linear-gradient(90deg,rgba(255,244,205,.42),rgba(255,244,205,.12) 55%,rgba(255,244,205,0));clip-path:polygon(0 38%,100% 0,100% 100%,0 62%);pointer-events:none}
+.route__camion{position:absolute;top:calc(var(--ry) + 13px - var(--th));left:var(--x);width:var(--tw);height:var(--th);fill:#78C982;pointer-events:none;border-radius:4px}
+.route:not(:has(.range:active)) :is(.route__camion,.route__faisceau){transition:left .5s var(--ease)}
+.route:not(:has(.range:active)) .route__voie::before{transition:width .5s var(--ease)}
+.route:not(:has(.range:active)) .route__voie::after{transition:left .5s var(--ease)}
+.route:has(.range:focus-visible) .route__camion{outline:3px solid var(--lime);outline-offset:5px}
+.route .range{position:absolute;inset:0;height:100%;width:100%;margin:0;-webkit-appearance:none;appearance:none;background:transparent;cursor:grab;opacity:0;padding:0 var(--pad) 0 var(--pl);box-sizing:border-box}
+.route .range:active{cursor:grabbing}
+.route .range::-webkit-slider-runnable-track{height:var(--h);background:transparent}
+.route .range::-webkit-slider-thumb{-webkit-appearance:none;width:var(--tw);height:var(--h);border:0;background:transparent}
+.route .range::-moz-range-track{height:var(--h);background:transparent}
+.route .range::-moz-range-thumb{width:var(--tw);height:var(--h);border:0;background:transparent}
+.route__bornes{position:absolute;left:0;right:0;top:calc(var(--ry) + 36px);height:20px;font-size:.8125rem;color:var(--on-night-3);pointer-events:none}
+.route__bornes i{position:absolute;left:calc(var(--pl) + var(--tw) / 2 + (100% - var(--pl) - var(--pad) - var(--tw)) * var(--k));transform:translateX(-50%);font-style:normal;white-space:nowrap;line-height:20px}
+.route__bornes i::before{content:"";position:absolute;left:50%;top:-46px;width:2px;height:9px;margin-left:-1px;border-radius:1px;background:rgba(255,255,255,.38)}
+/* la sortie du tunnel, à gauche : le camion du tunnel des services ressort ici ; il arrive quand l’estimateur paraît à l’écran */
+.route__sortie{position:absolute;z-index:2;left:14px;top:calc(var(--ry) + 30px - 70px);width:68px;height:70px;border-radius:34px 34px 0 0;background:#2B3A31;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.route__sortie::after{content:"";position:absolute;left:9px;right:9px;bottom:0;height:61px;border-radius:25px 25px 0 0;background:linear-gradient(90deg,#050B07,#0A140E)}
+.route.is-cache .route__camion,.route.is-cache .route__faisceau{left:calc(14px + 34px - var(--tw))}
+.route.is-cache .route__voie::before{width:0}
+.route.is-cache .route__faisceau{opacity:0}
+.route.is-arrivee :is(.route__camion,.route__faisceau){transition:left 1.8s cubic-bezier(.45,.05,.2,1),opacity .6s var(--ease) .3s!important}
+.route.is-arrivee .route__voie::before{transition:width 1.8s cubic-bezier(.45,.05,.2,1)!important}
+@media (max-width:559px){.route__sortie{left:8px;width:56px;height:56px;top:calc(var(--ry) + 30px - 56px)}.route__sortie::after{left:7px;right:7px;height:49px}}
+.route__inclus b{display:none;font-weight:600;color:var(--lime)}
+.route.is-liv .route__inclus span{display:none}
+.route.is-liv .route__inclus b{display:inline}
+@media (max-width:440px){.route.is-liv .route__inclus b{display:none}.route.is-liv .route__inclus span{display:inline}}
+@media (max-width:360px){.route__bornes i:nth-child(4){display:none}}
+.km .hint{grid-column:1;margin:0}
+.km .kmbox{grid-column:2}
+@media (max-width:559px){.route{--h:150px;--ry:92px;--tw:74px;--th:46px;--pad:14px;--pl:72px}.route__faisceau{width:130px;height:44px;top:calc(var(--ry) - 18px)}}
+.kmbox{flex:none;display:flex;align-items:center;height:48px;padding:0 14px 0 4px;border-radius:var(--r-field);background:#fff;box-shadow:inset 0 0 0 1px var(--line-2);transition:box-shadow .2s var(--ease)}
+.kmbox:focus-within{box-shadow:inset 0 0 0 2px var(--green)}
+.kmbox input{width:58px;height:100%;padding:0 6px;border:0;background:transparent;color:var(--ink);text-align:right;font-weight:600;font-variant-numeric:tabular-nums;-moz-appearance:textfield;appearance:textfield}
 .kmbox input:focus-visible{outline:none}
 .kmbox input::-webkit-inner-spin-button,.kmbox input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-.kmbox span{color:var(--on-night-3);font-size:.9375rem}
-.hint{margin-top:8px;font-size:.875rem;color:var(--on-night-3)}
+.kmbox span{color:var(--ink-3);font-size:.9375rem}
+.hint{margin-top:2px;font-size:.875rem;line-height:1.45;color:var(--ink-3)}
+@media (prefers-reduced-motion:reduce){.route .route__camion,.route .route__faisceau,.route .route__voie::before,.route .route__voie::after{transition:none!important}}
 
 /* La scène : une vitrine creusée dans le panneau */
 .stage{position:relative;overflow:hidden;border-radius:calc(var(--r-panel) - 4px);margin-bottom:22px;padding:clamp(4px,1.4vw,16px) clamp(4px,1.6vw,20px) 0;background:var(--night-deep)}
@@ -417,15 +462,27 @@ input,textarea{caret-color:var(--green)}
   .rig__tag{height:26px;padding:0 9px;font-size:.8125rem;left:clamp(30px,calc((126 + var(--f) * 404) / 552 * 100%),calc(100% - 30px))}
 }
 
-/* Le résultat : une tuile verte posée sur le panneau */
-.est__result{container-type:inline-size;position:relative;isolation:isolate;color:#fff;border-radius:calc(var(--r-panel) - 4px);padding:clamp(22px,3vw,40px);display:flex;flex-direction:column;gap:10px;min-height:300px;background:var(--green-mid)}
-.est__label{font-size:.9375rem;font-weight:500;color:rgba(255,255,255,.84)}
-.est__price{font-size:min(4.25rem,15cqi);font-weight:650;letter-spacing:-.04em;line-height:1.1;white-space:nowrap;overflow:hidden}
+/* Le résultat : une feuille d’estimation, comme celle qu’on vous remettrait (date du jour, détail, ce qui est inclus) */
+.est__result{container-type:inline-size;position:relative;isolation:isolate;color:var(--ink);border-radius:var(--r-card);padding:clamp(22px,2.6vw,34px);display:flex;flex-direction:column;gap:0;background:#fff;box-shadow:0 0 0 1px var(--line),0 2px 4px rgba(15,27,19,.05),0 24px 48px -28px rgba(15,27,19,.32)}
+.est__tete{display:flex;align-items:baseline;gap:10px 14px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.est__marque{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:.9375rem;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
+.est__marque .ico{width:27px;height:17px;fill:currentColor;align-self:center}
+.est__titre{font-size:.9375rem;color:var(--ink-2)}
+.est__date{margin-left:auto;font-size:.875rem;color:var(--ink-3)}
+.est__service{margin-top:18px;font-size:1.125rem;font-weight:650;letter-spacing:-.01em}
+.est__total{margin-top:16px;padding:14px 0 6px;border-top:2px solid var(--ink)}
+.est__label{font-size:.875rem;font-weight:600;color:var(--ink-3)}
+.est__price{margin-top:2px;font-size:min(3.75rem,14cqi);font-weight:650;letter-spacing:-.04em;line-height:1.1;white-space:nowrap;overflow:hidden;color:var(--ink)}
 html:not(.js) .est__price{white-space:normal}
-.est__detail{color:rgba(255,255,255,.88);font-size:1rem}
-.est__fine{margin-top:auto;padding-top:16px;font-size:.875rem;line-height:1.5;color:rgba(255,255,255,.84);max-width:36ch}
-.est__result .btn{align-self:flex-start;margin-top:10px}
-@media (min-width:960px){.est{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+.est__inclus{margin-top:18px;padding:14px 16px;border-radius:var(--r-field);background:var(--mist)}
+.est__inclus[hidden]{display:none}
+.est__inclus p{font-size:.8125rem;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.est__inclus ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}
+.est__inclus li{position:relative;padding-left:18px;font-size:.9375rem;line-height:1.45;color:var(--ink-2)}
+.est__inclus li::before{content:"";position:absolute;left:1px;top:.68em;width:9px;height:2px;border-radius:1px;background:var(--green)}
+.est__fine{margin-top:16px;font-size:.8125rem;line-height:1.5;color:var(--ink-3);max-width:44ch}
+.est__cta{margin-top:18px;width:100%}
+@media (min-width:960px){.est{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start}}
 
 /* Chiffres qui roulent */
 .odo__c{display:inline-block;height:1.1em;overflow:hidden;vertical-align:top;-webkit-mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent)}
@@ -439,9 +496,8 @@ html:not(.js) .est__price{white-space:normal}
 .about__text{display:grid;gap:20px;align-content:start}
 .about__text p:not(.lead){max-width:56ch;color:var(--ink-2)}
 .about__text .lead{max-width:46ch;color:var(--ink)}
-.points{display:grid;grid-template-columns:1fr;gap:10px 28px;padding:0;margin:4px 0 0;list-style:none}
-.points li{display:flex;gap:10px;align-items:flex-start;font-weight:500;line-height:1.4}
-.points .ico{width:20px;height:20px;color:var(--green);stroke-width:2.2;margin-top:2px}
+.points{display:grid;grid-template-columns:1fr;gap:12px 28px;padding:0;margin:6px 0 0;list-style:none}
+.points li{padding-top:11px;border-top:1px solid var(--line-2);font-weight:500;line-height:1.4}
 /* Mobilo en bref : une fiche à lignes, pas de gros chiffres */
 .facts{margin:0;display:grid;align-content:start;align-self:start}
 .facts div{display:grid;gap:2px;padding:15px 0;border-top:1px solid var(--line-2)}
@@ -465,10 +521,18 @@ html:not(.js) .est__price{white-space:normal}
 @media (min-width:640px){.points{grid-template-columns:1fr 1fr}}
 @media (min-width:960px){.about__grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(40px,5.5vw,104px)}}
 @media (max-width:959px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Accueil, « En action » : grandes photos en mosaïque (deux larges en diagonale) sur ordi */
+@media (min-width:960px){
+  .gallery--mosaique{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .gallery--mosaique li{aspect-ratio:4/5}
+  .gallery--mosaique li.is-large{grid-column:span 2;aspect-ratio:auto}
+}
+@media (min-width:640px) and (max-width:959px){.gallery--mosaique li{aspect-ratio:4/5}}
 @media (max-width:639px){
   .gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1 * var(--gutter));padding:0 var(--gutter) 8px;scroll-padding-inline:var(--gutter)}
   .gallery::-webkit-scrollbar{display:none}
   .gallery li{flex:0 0 62%;scroll-snap-align:start}
+  .gallery--mosaique li{flex-basis:76%;aspect-ratio:4/5}
 }
 
 /* ============ Fin de page ============ */
@@ -576,10 +640,9 @@ html:not(.js) .est__price{white-space:normal}
 .rows{list-style:none;margin:0;padding:0}
 .rows > li{padding:18px 0;border-top:1px solid var(--line-2)}
 .rows > li:last-child{border-bottom:1px solid var(--line-2)}
-.inclus > li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px}
-.inclus .ico{color:var(--green);stroke-width:2.2;margin-top:3px}
+.inclus > li{display:grid;grid-template-columns:minmax(0,1fr);gap:3px}
 .inclus strong{font-weight:650;letter-spacing:-.01em;font-size:1.0625rem}
-.inclus span{grid-column:2;color:var(--ink-2)}
+.inclus span{color:var(--ink-2)}
 .pour{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;list-style:none;margin:0;padding:0}
 .pour li{padding:14px 0;border-top:1px solid var(--line-2);font-weight:500}
 @media (min-width:760px){.pour{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -605,38 +668,79 @@ html:not(.js) .est__price{white-space:normal}
 
 /* ============ Zones : la ligne des villes, des deux côtés de la rivière ============ */
 .zones{background:#fff}
-.carte{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(20px,5vw,40px)}
-.carte__cote h3{font-size:.9375rem;font-weight:600;letter-spacing:0;color:var(--ink-3);padding-bottom:10px}
-.carte__cote ul{list-style:none;margin:0;padding:0}
-.carte__cote li{position:relative;padding:11px 0;border-top:1px solid var(--line-2);font-weight:500;line-height:1.3}
-.carte__cote li.is-main{font-weight:700}
-.carte__route{display:none}
-.zones__loin{margin-top:clamp(28px,3.4vw,44px);max-width:64ch;color:var(--ink-2)}
+.zones__grille{display:grid;gap:clamp(24px,3vw,40px)}
+.zones__texte .lead{max-width:40ch;margin-top:14px}
+.zones__loin{display:flex;align-items:center;gap:clamp(14px,1.6vw,20px);max-width:54ch}
+.zones__grille>*{min-width:0}
+.zones__loin p{margin:0;min-width:0;color:var(--ink-2)}
 .zones__loin strong{color:var(--ink);font-weight:650}
+.loin__carte{flex:none;width:clamp(84px,7vw,104px);height:auto;overflow:visible}
+.loin__qc,.loin__on{fill:#D7E5D9;stroke:#fff;stroke-width:5;stroke-linejoin:round}
+.loin__on{fill:#E3ECE4}
+.loin__halo{fill:var(--green-logo);opacity:.22}
+.loin__point{fill:var(--green);stroke:#fff;stroke-width:5}
 .zones__loin .tl{white-space:nowrap}
-@media (min-width:900px){
-  .carte{grid-template-columns:minmax(0,1fr);gap:0;--col:8.5rem}
-  .carte__cote{display:grid;grid-template-columns:var(--col) minmax(0,1fr);align-items:start}
-  .carte__cote h3{padding:0;line-height:1.3}
-  .carte__cote ul{display:flex;justify-content:space-between;gap:12px}
-  .carte__cote li{padding:0;border:0;font-size:.9375rem;white-space:nowrap;text-align:center}
-  .carte__cote li::after,.carte__cote li::before{content:"";position:absolute;left:50%;pointer-events:none}
-  /* côté Québec : les noms au-dessus de la route, chacun avec son poteau */
-  .carte__cote--qc li{padding-bottom:62px}
-  .carte__cote--qc li::after{bottom:0;width:1px;height:54px;background:var(--line-2)}
-  .carte__cote--qc li.is-main::before{bottom:-6px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--green);z-index:2}
-  .carte__cote--qc li.is-main::after{width:2px;margin-left:-1px;background:var(--green)}
-  /* côté Ontario : les noms sous la route */
-  .carte__cote--on{align-items:end}
-  .carte__cote--on h3{align-self:end}
-  .carte__cote--on li{padding-top:24px}
-  .carte__cote--on li::before{top:0;width:1px;height:16px;background:var(--line-2)}
-  .carte__cote--on li.is-main::after{top:-6px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--green);z-index:2}
-  .carte__cote--on li.is-main::before{width:2px;margin-left:-1px;background:var(--green)}
-  .carte__route{display:block;position:relative;height:2px;margin-left:var(--col);background:var(--ink);container-type:inline-size}
-  .carte__route .mk{--mk-h:38px;--mark:var(--green-logo);position:absolute;left:0;bottom:3px;width:calc(378 * var(--u));transform:translate3d(calc(var(--p,.5) * (100cqi - 100%)),0,0);will-change:transform}
-  .carte__eau{position:absolute;left:0;top:7px;font-size:.8125rem;color:var(--ink-4);white-space:nowrap}
+@media (max-width:420px){.zones__loin .tl{white-space:normal}.loin__carte{width:72px}}
+@media (min-width:960px){
+  .zones__grille{grid-template-columns:minmax(0,4fr) minmax(0,8fr);grid-template-rows:1fr auto 1fr;column-gap:clamp(36px,4.4vw,72px);row-gap:clamp(18px,2vw,26px)}
+  .zones__texte{grid-column:1;grid-row:1 / 3;align-self:end}
+  .zones__loin{grid-column:1;grid-row:3;align-self:start}
+  .zones__carte{grid-column:2;grid-row:1 / 4;align-self:center}
 }
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* La carte : l'eau en SVG (elle grandit avec la carte), les noms, les points et les camions en HTML par-dessus
+   (toujours la même taille, lisibles sur un téléphone). Sur un téléphone, on garde le milieu de la carte, plus grand. */
+.zmap{--terre:#EFF3EC;margin:0}
+.zmap__cadre{position:relative;aspect-ratio:var(--ratio);overflow:hidden;border-radius:var(--r-panel);background:var(--terre);box-shadow:inset 0 0 0 1px var(--line)}
+.zmap__plan{position:absolute;inset:0}
+.zmap__geo{position:absolute;inset:0;width:100%;height:100%;display:block}
+.zmap__eau{fill:#C9DCE0;stroke:#AFC7CD;stroke-width:1px;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.zmap__rivligne{fill:none;stroke:none}
+.zmap__riv{font-size:6.6px;font-style:italic;font-weight:500;letter-spacing:.16em;fill:#56767E}
+.zmap__leg{fill:none;stroke:var(--green-logo);stroke-width:2.4px;stroke-linecap:round;stroke-dasharray:0 6;vector-effect:non-scaling-stroke;opacity:0;transition:opacity .45s var(--ease)}
+.zmap__leg.is-actif{opacity:.9}
+.zmap__lieux{list-style:none;margin:0;padding:0}
+.zmap__lieu{position:absolute;left:var(--x);top:var(--y);width:0;height:0;font-size:.8125rem;font-weight:600;line-height:1;color:var(--ink-2)}
+.zmap__lieu i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--green),0 1px 3px rgba(15,27,19,.22)}
+.zmap__lieu.is-main{font-size:1rem;font-weight:700;color:var(--ink)}
+.zmap__lieu.is-main i{left:-6px;top:-6px;width:12px;height:12px;background:var(--green);box-shadow:0 0 0 2.5px #fff,0 1px 4px rgba(15,27,19,.3)}
+.zmap__lieu span{position:absolute;white-space:nowrap;text-shadow:0 0 2px var(--terre),0 0 2px var(--terre),0 0 4px var(--terre),0 0 6px var(--terre)}
+.zmap__lieu[data-cote="n"] span{bottom:10px;left:0;transform:translateX(-50%)}
+.zmap__lieu[data-cote="s"] span{top:10px;left:0;transform:translateX(-50%)}
+.zmap__lieu[data-cote="e"] span{left:11px;top:0;transform:translateY(-50%)}
+.zmap__lieu[data-cote="o"] span{right:11px;top:0;transform:translateY(-50%)}
+.zmap__lieu.is-main[data-cote="n"] span{bottom:12px}
+.zmap__lieu.is-main[data-cote="s"] span{top:12px}
+.zmap__lieu span{transition:transform .4s var(--ease)}
+.zmap__lieu.is-la[data-cote="n"] span{transform:translate(-50%,-10px)}
+.zmap__lieu.is-la[data-cote="s"] span{transform:translate(-50%,9px)}
+.zmap__lieu.is-la[data-cote="e"] span{transform:translate(10px,-50%)}
+.zmap__lieu.is-la[data-cote="o"] span{transform:translate(-10px,-50%)}
+.zmap__lieu i::after{content:"";position:absolute;inset:-7px;border-radius:50%;box-shadow:0 0 0 2px var(--green-logo);opacity:0;transform:scale(.4)}
+.zmap__lieu.is-arrive i::after{animation:zmap-arrive 1.1s var(--ease)}
+@keyframes zmap-arrive{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(1.5)}}
+.zmap__prov{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);font-size:.6875rem;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:#5F6F63;white-space:nowrap;text-shadow:0 0 2px var(--terre),0 0 3px var(--terre),0 0 5px var(--terre)}
+.zmap__echelle{position:absolute;right:14px;bottom:11px;z-index:1;width:calc(var(--km10) * 100%);padding-top:7px;font-size:.6875rem;font-weight:600;line-height:1;color:var(--ink-3);text-align:right;text-shadow:0 0 2px var(--terre),0 0 4px var(--terre)}
+.zmap__echelle i{position:absolute;left:0;right:0;top:0;height:4px;border:1.5px solid var(--ink-3);border-top:0}
+.zmap__camion{position:absolute;left:0;top:0;z-index:2;width:34px;height:21px;margin:-13px 0 0 -17px;color:var(--green);pointer-events:none;transform:translate3d(-200px,-200px,0);will-change:transform}
+.zmap__camion svg{display:block;width:100%;height:100%;fill:currentColor;stroke:#fff;stroke-width:22;stroke-linejoin:round;paint-order:stroke;overflow:visible;transform:scaleX(var(--sens,1));transition:transform .35s var(--ease);filter:drop-shadow(0 1.5px 1.5px rgba(15,27,19,.28))}
+.zmap__credit{margin:10px 0 0;font-size:.75rem;line-height:1.4;color:var(--ink-3)}
+@media (min-width:960px){.zmap__credit{text-align:right}}
+@media (max-width:639px){
+  .zmap__cadre{aspect-ratio:var(--ratio-tel)}
+  .zmap__plan{right:auto;width:calc(100% / var(--tel-w));transform:translateX(calc(var(--tel-l) * -100%))}
+  .zmap__riv{display:none}
+  .zmap__echelle{width:calc(var(--km10) / var(--tel-w) * 100%);right:12px;bottom:10px}
+  .zmap__lieu{font-size:.75rem}
+  .zmap__lieu.is-main{font-size:.9375rem}
+  .zmap__lieu[data-tel="o"] span{left:auto;right:11px;top:0;bottom:auto;transform:translateY(-50%)}
+  .zmap__lieu.is-la[data-tel="o"] span{transform:translate(-10px,-50%)}
+  .zmap__lieu[data-tel="n"] span{left:0;right:auto;top:auto;bottom:10px;transform:translateX(-50%)}
+  .zmap__lieu.is-la[data-tel="n"] span{transform:translate(-50%,-10px)}
+  .zmap__camion{width:28px;height:17px;margin:-11px 0 0 -14px}
+}
+@media (prefers-reduced-motion:reduce){.zmap__leg,.zmap__camion svg,.zmap__lieu span{transition:none}.zmap__lieu.is-arrive i::after{animation:none}}
 
 /* ============ Avis ============ */
 .avis{background:var(--mist);overflow:hidden}
@@ -767,11 +871,13 @@ input[type="date"].input{-webkit-appearance:none;appearance:none;min-width:0}
   @keyframes stepIn{from{opacity:0;transform:translateX(16px)}}
 }
 
-/* ============ Estimateur : le détail du calcul ============ */
-.est__calc{margin:4px 0 0;display:grid}
-.est__calc div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:9px 0;border-top:1px solid rgba(255,255,255,.24);font-size:.9375rem;line-height:1.4}
-.est__calc dt{color:rgba(255,255,255,.9)}
-.est__calc dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* ============ Estimateur : le détail du calcul (points de conduite entre le libellé et le montant) ============ */
+.est__calc{margin:10px 0 0;display:grid;gap:2px}
+.est__calc div{display:flex;align-items:baseline;gap:0;padding:5px 0;font-size:.9375rem;line-height:1.4}
+.est__calc dt{flex:1 1 auto;display:flex;align-items:baseline;min-width:0;color:var(--ink-2)}
+.est__calc dt::after{content:"";flex:1 1 24px;min-width:24px;margin:0 10px;border-bottom:1.5px dotted #A9B6AD;transform:translateY(-.25em)}
+.est__calc dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+@media (max-width:420px){.est__calc div{flex-wrap:wrap;column-gap:8px}.est__calc dt::after{display:none}.est__calc dd{margin-left:auto;white-space:normal;text-align:right}}
 /* La remorque en 3D (assets/remorque3d.js) : par-dessus le dessin, qui s’efface quand elle est prête ; l’étiquette du niveau passe en haut à gauche */
 .rig__3d{position:absolute;inset:0;z-index:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s var(--ease);touch-action:pan-y;cursor:grab;-webkit-tap-highlight-color:transparent}
 .rig__3d.is-tire{cursor:grabbing}
@@ -779,7 +885,7 @@ input[type="date"].input{-webkit-appearance:none;appearance:none;min-width:0}
 .rig__svg > :not(defs){transition:opacity .5s var(--ease)}
 .rig.is-3d .rig__svg > :not(defs){opacity:0}
 .rig.is-3d .rig__tag{z-index:2;left:10px;top:8px;bottom:auto;transform:none}
-.rig__dim{margin-top:10px;font-size:.875rem;color:var(--on-night-3)}
+.rig__dim{margin-top:10px;font-size:.875rem;color:var(--ink-3)}
 
 /* ============ Pied : liens vers les pages ============ */
 .end__nav{display:flex;flex-wrap:wrap;gap:4px 22px;list-style:none;margin:0;padding:0}

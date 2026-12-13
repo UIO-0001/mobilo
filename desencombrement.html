@@ -25,7 +25,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" href="favicon-192.png">
 <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/mobilo.css?v=9636f876">
+<link rel="stylesheet" href="assets/mobilo.css?v=5b78ed1a">
 <script>
 /* Langue : ?lang=en ou ?lang=fr dans l'adresse, sinon le dernier choix du visiteur, sinon la langue du navigateur. */
 (function (d) {
@@ -38,7 +38,7 @@
   if (l === 'en') { h.classList.add('en-attente'); setTimeout(function () { h.classList.remove('en-attente'); }, 1500); }
 })(document);
 </script>
-<script src="assets/mobilo.js?v=97950565" defer></script>
+<script src="assets/mobilo.js?v=887ba4dd" defer></script>
 </head>
 <body>
 
@@ -159,11 +159,11 @@
       <p class="lead" data-en="We pick up, load and leave the place clear.">On ramasse, on charge et on vous laisse la place nette.</p>
     </div>
     <ul class="rows inclus duo__liste">
-      <li><svg class="ico"><use href="#i-check"/></svg><strong data-en="Furniture">Meubles</strong><span data-en="Sofas, beds, wardrobes, tables, chairs.">Sofas, lits, armoires, tables, chaises.</span></li>
-      <li><svg class="ico"><use href="#i-check"/></svg><strong data-en="Appliances">Électroménagers</strong><span data-en="Fridges, washers, dryers, microwaves.">Frigos, laveuses, sécheuses, micro-ondes.</span></li>
-      <li><svg class="ico"><use href="#i-check"/></svg><strong data-en="Renovation debris">Débris de rénovation</strong><span data-en="Wood, drywall, ceramic, metal.">Bois, gypse, céramique, métal.</span></li>
-      <li><svg class="ico"><use href="#i-check"/></svg><strong data-en="Marketplace items">Articles Marketplace</strong><span data-en="We can also pick up your Facebook Marketplace purchases.">On peut aussi ramasser vos achats Facebook Marketplace.</span></li>
-      <li><svg class="ico"><use href="#i-check"/></svg><strong data-en="Old equipment">Vieil équipement</strong><span data-en="Electronics, sports gear and other bulky items.">Électronique, équipement sportif et autres objets encombrants.</span></li>
+      <li><strong data-en="Furniture">Meubles</strong><span data-en="Sofas, beds, wardrobes, tables, chairs.">Sofas, lits, armoires, tables, chaises.</span></li>
+      <li><strong data-en="Appliances">Électroménagers</strong><span data-en="Fridges, washers, dryers, microwaves.">Frigos, laveuses, sécheuses, micro-ondes.</span></li>
+      <li><strong data-en="Renovation debris">Débris de rénovation</strong><span data-en="Wood, drywall, ceramic, metal.">Bois, gypse, céramique, métal.</span></li>
+      <li><strong data-en="Marketplace items">Articles Marketplace</strong><span data-en="We can also pick up your Facebook Marketplace purchases.">On peut aussi ramasser vos achats Facebook Marketplace.</span></li>
+      <li><strong data-en="Old equipment">Vieil équipement</strong><span data-en="Electronics, sports gear and other bulky items.">Électronique, équipement sportif et autres objets encombrants.</span></li>
     </ul>
     <aside class="astuce duo__plus" aria-labelledby="astuce-title">
       <svg class="ico"><use href="#i-bulb"/></svg>
@@ -182,7 +182,7 @@
       <h2 class="h2" id="prix-title" data-en="Calculate your junk removal.">Calculez votre désencombrement.</h2>
       <p class="lead" data-en="The price depends on the volume in the trailer: fill it to see.">Le prix dépend du volume dans la remorque&nbsp;: remplissez-la pour voir.</p>
     </div>
-    <div class="est on-night" data-est data-type="deb">
+    <div class="est" data-est data-type="deb">
   <form class="est__controls" aria-label="Estimateur de prix" data-en-aria-label="Price estimator" onsubmit="return false">
     <div class="est__panel" data-panel="deb">
       <div class="stage">
@@ -415,13 +415,29 @@
 
   </form>
 
-  <div class="est__result on-green">
-    <p class="est__label" data-en="Your estimate">Votre estimation</p>
-    <p class="est__price num" data-price aria-hidden="true">450&nbsp;$</p>
-    <p class="sr" aria-live="polite" data-price-live>450&nbsp;$</p>
+  <div class="est__result" aria-label="Votre estimation" data-en-aria-label="Your estimate" role="group">
+    <div class="est__tete">
+      <span class="est__marque"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-camion"/></svg>Mobilo</span>
+      <span class="est__titre" data-en="Estimate">Estimation</span>
+      <time class="est__date num" data-est-date></time>
+    </div>
+    <p class="est__service" data-est-service>Désencombrement</p>
     <dl class="est__calc num" data-calc></dl>
+    <div class="est__total">
+      <p class="est__label" data-en="Estimated total">Total estimé</p>
+      <p class="est__price num" data-price aria-hidden="true">450&nbsp;$</p>
+      <p class="sr" aria-live="polite" data-price-live>450&nbsp;$</p>
+    </div>
+    <div class="est__inclus" data-inclus="deb">
+      <p data-en="Included">Inclus</p>
+      <ul>
+        <li data-en="We pick up and load everything">On ramasse et on charge tout</li>
+        <li data-en="We leave the place clear">On vous laisse la place nette</li>
+        <li data-en="A 16&nbsp;× 7&nbsp;× 4&nbsp;ft trailer">Une remorque de 16&nbsp;× 7&nbsp;× 4&nbsp;pi</li>
+      </ul>
+    </div>
     <p class="est__fine" data-en="Approximate estimate, taxes not included. Final price confirmed at booking.">Estimation approximative, taxes en sus. Prix final confirmé à la réservation.</p>
-    <a class="btn btn--lime" href="#contact" data-est-cta data-en="Get my real quote">Obtenir mon vrai devis</a>
+    <a class="btn btn--primary est__cta" href="#contact" data-est-cta data-en="Get my real quote">Obtenir mon vrai devis</a>
   </div>
 </div>
   </div>
@@ -437,7 +453,7 @@
     <ul class="gallery gallery--3">
       <li><div class="px" data-px="14"><img src="img/debarras-camion.webp" width="1058" height="1400" loading="lazy" alt="Le camion rempli de boîtes et de sacs lors d’un désencombrement." data-en-alt="The truck full of boxes and bags during a junk removal."></div></li>
       <li><div class="px" data-px="14"><img src="img/debarras-remorque.webp" width="1061" height="1400" loading="lazy" alt="Une remorque remplie de sacs de déchets, attachés avec des sangles." data-en-alt="A trailer full of garbage bags, secured with straps."></div></li>
-      <li><div class="px" data-px="14"><img src="img/debarras-pickup-remorque.webp" width="792" height="1400" loading="lazy" alt="La camionnette blanche et une remorque devant une maison." data-en-alt="The white pickup and a trailer in front of a house." style="object-position:62% 50%"></div></li>
+      <li><div class="px" data-px="14"><img src="img/pickup-divan.webp" width="1120" height="1400" loading="lazy" alt="Le pick-up blanc avec un divan attaché dans la boîte." data-en-alt="The white pickup with a couch strapped in the box." style="object-position:50% 62%"></div></li>
     </ul>
     <p class="gallery-cap" data-en="Residential junk removal&nbsp;· Gatineau&nbsp;· Outaouais">Désencombrement résidentiel&nbsp;· Gatineau&nbsp;· Outaouais</p>
   </div>

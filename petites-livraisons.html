@@ -25,7 +25,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" href="favicon-192.png">
 <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/mobilo.css?v=9636f876">
+<link rel="stylesheet" href="assets/mobilo.css?v=5b78ed1a">
 <script>
 /* Langue : ?lang=en ou ?lang=fr dans l'adresse, sinon le dernier choix du visiteur, sinon la langue du navigateur. */
 (function (d) {
@@ -38,7 +38,7 @@
   if (l === 'en') { h.classList.add('en-attente'); setTimeout(function () { h.classList.remove('en-attente'); }, 1500); }
 })(document);
 </script>
-<script src="assets/mobilo.js?v=97950565" defer></script>
+<script src="assets/mobilo.js?v=887ba4dd" defer></script>
 </head>
 <body>
 
@@ -157,9 +157,9 @@
       <li><b data-en="3 items">3 articles</b><span data-en="Up to three items in a single delivery.">Jusqu’à trois articles en une seule livraison.</span><strong data-en="$175">175&nbsp;$</strong></li>
     </ul>
     <ul class="checks tarifs-note">
-      <li><svg class="ico"><use href="#i-check"/></svg><span data-en="25&nbsp;km of delivery included, then $2 per km">25&nbsp;km de livraison inclus, puis 2&nbsp;$ par km</span></li>
-      <li><svg class="ico"><use href="#i-check"/></svg><span data-en="Items protected (blankets, straps)">Protection des articles (couvertures, sangles)</span></li>
-      <li><svg class="ico"><use href="#i-check"/></svg><span data-en="Pickup directly from the seller">Ramassage directement chez le vendeur</span></li>
+      <li><span data-en="25&nbsp;km of delivery included, then $2 per km">25&nbsp;km de livraison inclus, puis 2&nbsp;$ par km</span></li>
+      <li><span data-en="Items protected (blankets, straps)">Protection des articles (couvertures, sangles)</span></li>
+      <li><span data-en="Pickup directly from the seller">Ramassage directement chez le vendeur</span></li>
     </ul>
   </div>
 </section>
@@ -172,11 +172,11 @@
       <p class="lead" data-en="We pick the item up from the seller and bring it into your home.">On va chercher l’article chez le vendeur et on vous le livre à la maison.</p>
     </div>
     <ul class="rows inclus duo__liste">
-      <li><svg class="ico"><use href="#i-check"/></svg><strong data-en="25&nbsp;km of delivery included">25&nbsp;km de livraison inclus</strong><span data-en="Covers the greater Gatineau-Ottawa area.">Couvre la grande région de Gatineau-Ottawa.</span></li>
-      <li><svg class="ico"><use href="#i-check"/></svg><strong data-en="Item protection">Protection des articles</strong><span data-en="Blankets and straps to prevent any damage.">Des couvertures et des sangles pour éviter tout dommage.</span></li>
-      <li><svg class="ico"><use href="#i-check"/></svg><strong data-en="Pickup at the seller’s">Ramassage sur place</strong><span data-en="We go pick up the item from the seller for you.">On va chercher l’article chez le vendeur pour vous.</span></li>
-      <li><svg class="ico"><use href="#i-check"/></svg><strong data-en="We can pay the seller">Paiement au vendeur possible</strong><span data-en="We can pay for you on Marketplace, and you pay us back by Interac.">On peut payer pour vous sur Marketplace, et vous nous remboursez par Interac.</span></li>
-      <li><svg class="ico"><use href="#i-check"/></svg><strong data-en="Bilingual service">Service bilingue</strong><span data-en="In French or in English, whichever you prefer.">En français ou en anglais, selon votre préférence.</span></li>
+      <li><strong data-en="25&nbsp;km of delivery included">25&nbsp;km de livraison inclus</strong><span data-en="Covers the greater Gatineau-Ottawa area.">Couvre la grande région de Gatineau-Ottawa.</span></li>
+      <li><strong data-en="Item protection">Protection des articles</strong><span data-en="Blankets and straps to prevent any damage.">Des couvertures et des sangles pour éviter tout dommage.</span></li>
+      <li><strong data-en="Pickup at the seller’s">Ramassage sur place</strong><span data-en="We go pick up the item from the seller for you.">On va chercher l’article chez le vendeur pour vous.</span></li>
+      <li><strong data-en="We can pay the seller">Paiement au vendeur possible</strong><span data-en="We can pay for you on Marketplace, and you pay us back by Interac.">On peut payer pour vous sur Marketplace, et vous nous remboursez par Interac.</span></li>
+      <li><strong data-en="Bilingual service">Service bilingue</strong><span data-en="In French or in English, whichever you prefer.">En français ou en anglais, selon votre préférence.</span></li>
     </ul>
     <div class="parfait duo__plus">
       <h3 id="pour-title" data-en="Perfect for">Parfait pour</h3>
@@ -200,7 +200,7 @@
       <h2 class="h2" id="prix-title" data-en="Calculate your delivery.">Calculez votre livraison.</h2>
       <p class="lead" data-en="Choose the number of items and the distance: the price shows right away.">Choisissez le nombre d’articles et la distance&nbsp;: le prix s’affiche tout de suite.</p>
     </div>
-    <div class="est on-night" data-est data-type="liv">
+    <div class="est" data-est data-type="liv">
   <form class="est__controls" aria-label="Estimateur de prix" data-en-aria-label="Price estimator" onsubmit="return false">
     <div class="est__panel" data-panel="liv">
       <fieldset class="field">
@@ -217,20 +217,45 @@
     <div class="field" data-km>
       <label class="flabel" for="km">Distance</label>
       <div class="km">
-        <input class="range" type="range" id="km-range" min="0" max="100" step="1" value="15" aria-label="Distance en kilomètres" data-en-aria-label="Distance in kilometres" style="--p:15%">
-        <div class="kmbox"><input id="km" type="number" inputmode="numeric" min="0" max="500" step="1" value="15"><span>km</span></div>
+        <div class="route" style="--t:.15">
+          <span class="route__voie" aria-hidden="true"></span>
+          <span class="route__zone" aria-hidden="true"></span>
+          <span class="route__faisceau" aria-hidden="true"></span>
+          <span class="route__sortie" aria-hidden="true"></span>
+          <svg class="route__camion" aria-hidden="true" focusable="false"><use href="#i-camion"/></svg>
+          <input class="range" type="range" id="km-range" min="0" max="100" step="1" value="15" aria-label="Distance en kilomètres" data-en-aria-label="Distance in kilometres" style="--p:15%">
+          <span class="route__bornes num" aria-hidden="true"><i style="--k:0">0</i><i class="route__inclus" style="--k:.25"><b data-en="25&nbsp;km included">25&nbsp;km inclus</b><span>25</span></i><i style="--k:.5">50</i><i style="--k:.75">75</i><i style="--k:1">100&nbsp;km</i></span>
+        </div>
+        <p class="hint" data-km-hint></p>
+        <div class="kmbox"><input id="km" type="number" inputmode="numeric" min="0" max="500" step="1" value="15" aria-label="Distance en kilomètres" data-en-aria-label="Distance in kilometres"><span>km</span></div>
       </div>
-      <p class="hint" data-km-hint></p>
     </div>
   </form>
 
-  <div class="est__result on-green">
-    <p class="est__label" data-en="Your estimate">Votre estimation</p>
-    <p class="est__price num" data-price aria-hidden="true">140&nbsp;$</p>
-    <p class="sr" aria-live="polite" data-price-live>140&nbsp;$</p>
+  <div class="est__result" aria-label="Votre estimation" data-en-aria-label="Your estimate" role="group">
+    <div class="est__tete">
+      <span class="est__marque"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-camion"/></svg>Mobilo</span>
+      <span class="est__titre" data-en="Estimate">Estimation</span>
+      <time class="est__date num" data-est-date></time>
+    </div>
+    <p class="est__service" data-est-service>Petite livraison</p>
     <dl class="est__calc num" data-calc></dl>
+    <div class="est__total">
+      <p class="est__label" data-en="Estimated total">Total estimé</p>
+      <p class="est__price num" data-price aria-hidden="true">140&nbsp;$</p>
+      <p class="sr" aria-live="polite" data-price-live>140&nbsp;$</p>
+    </div>
+    <div class="est__inclus" data-inclus="liv">
+      <p data-en="Included">Inclus</p>
+      <ul>
+        <li data-en="Pickup directly from the seller">Ramassage directement chez le vendeur</li>
+        <li data-en="Blankets and straps">Couvertures et sangles</li>
+        <li data-en="25&nbsp;km of delivery">25&nbsp;km de livraison</li>
+        <li data-en="We can pay the seller (you pay us back by Interac)">Paiement au vendeur possible (vous nous remboursez par Interac)</li>
+      </ul>
+    </div>
     <p class="est__fine" data-en="Approximate estimate, taxes not included. Final price confirmed at booking.">Estimation approximative, taxes en sus. Prix final confirmé à la réservation.</p>
-    <a class="btn btn--lime" href="#contact" data-est-cta data-en="Get my real quote">Obtenir mon vrai devis</a>
+    <a class="btn btn--primary est__cta" href="#contact" data-est-cta data-en="Get my real quote">Obtenir mon vrai devis</a>
   </div>
 </div>
   </div>

@@ -1,4 +1,4 @@
-<div class="est on-night" data-est{{#si type_fixe}} data-type="{{type_fixe}}"{{/si type_fixe}}>
+<div class="est" data-est{{#si type_fixe}} data-type="{{type_fixe}}"{{/si type_fixe}}>
   <form class="est__controls" aria-label="Estimateur de prix" data-en-aria-label="Price estimator" onsubmit="return false">
 {{#sauf type_fixe}}    <fieldset class="field">
       <legend class="sr" data-en="Service">Service</legend>
@@ -59,19 +59,61 @@
 {{/sauf type_fixe=deb}}{{/sauf type_fixe=dem}}{{#sauf type_fixe=deb}}    <div class="field" data-km>
       <label class="flabel" for="km">Distance</label>
       <div class="km">
-        <input class="range" type="range" id="km-range" min="0" max="100" step="1" value="15" aria-label="Distance en kilomètres" data-en-aria-label="Distance in kilometres" style="--p:15%">
-        <div class="kmbox"><input id="km" type="number" inputmode="numeric" min="0" max="500" step="1" value="15"><span>km</span></div>
+        <div class="route" style="--t:.15">
+          <span class="route__voie" aria-hidden="true"></span>
+          <span class="route__zone" aria-hidden="true"></span>
+          <span class="route__faisceau" aria-hidden="true"></span>
+          <span class="route__sortie" aria-hidden="true"></span>
+          <svg class="route__camion" aria-hidden="true" focusable="false"><use href="#i-camion"/></svg>
+          <input class="range" type="range" id="km-range" min="0" max="100" step="1" value="15" aria-label="Distance en kilomètres" data-en-aria-label="Distance in kilometres" style="--p:15%">
+          <span class="route__bornes num" aria-hidden="true"><i style="--k:0">0</i><i class="route__inclus" style="--k:.25"><b data-en="25&nbsp;km included">25&nbsp;km inclus</b><span>25</span></i><i style="--k:.5">50</i><i style="--k:.75">75</i><i style="--k:1">100&nbsp;km</i></span>
+        </div>
+        <p class="hint" data-km-hint></p>
+        <div class="kmbox"><input id="km" type="number" inputmode="numeric" min="0" max="500" step="1" value="15" aria-label="Distance en kilomètres" data-en-aria-label="Distance in kilometres"><span>km</span></div>
       </div>
-      <p class="hint" data-km-hint></p>
     </div>
 {{/sauf type_fixe=deb}}  </form>
 
-  <div class="est__result on-green">
-    <p class="est__label" data-en="Your estimate">Votre estimation</p>
-    <p class="est__price num" data-price aria-hidden="true">{{est_prix}}</p>
-    <p class="sr" aria-live="polite" data-price-live>{{est_prix}}</p>
+  <div class="est__result" aria-label="Votre estimation" data-en-aria-label="Your estimate" role="group">
+    <div class="est__tete">
+      <span class="est__marque"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-camion"/></svg>Mobilo</span>
+      <span class="est__titre" data-en="Estimate">Estimation</span>
+      <time class="est__date num" data-est-date></time>
+    </div>
+    <p class="est__service" data-est-service>{{#sauf type_fixe}}Déménagement{{/sauf type_fixe}}{{#si type_fixe=dem}}Déménagement{{/si type_fixe=dem}}{{#si type_fixe=deb}}Désencombrement{{/si type_fixe=deb}}{{#si type_fixe=liv}}Petite livraison{{/si type_fixe=liv}}</p>
     <dl class="est__calc num" data-calc></dl>
-    <p class="est__fine" data-en="Approximate estimate, taxes not included. Final price confirmed at booking.">Estimation approximative, taxes en sus. Prix final confirmé à la réservation.</p>
-    <a class="btn btn--lime" href="#contact" data-est-cta data-en="Get my real quote">Obtenir mon vrai devis</a>
+    <div class="est__total">
+      <p class="est__label" data-en="Estimated total">Total estimé</p>
+      <p class="est__price num" data-price aria-hidden="true">{{est_prix}}</p>
+      <p class="sr" aria-live="polite" data-price-live>{{est_prix}}</p>
+    </div>
+{{#sauf type_fixe=deb}}{{#sauf type_fixe=liv}}    <div class="est__inclus" data-inclus="dem">
+      <p data-en="Included">Inclus</p>
+      <ul>
+        <li data-en="2&nbsp;movers and the truck">2&nbsp;déménageurs et le camion</li>
+        <li data-en="Furniture wrapped and protected">Meubles emballés et protégés</li>
+        <li data-en="Loading and unloading">Chargement et déchargement</li>
+        <li data-en="Disassembly and reassembly (beds, wardrobes, tables)">Démontage et remontage (lits, armoires, tables)</li>
+      </ul>
+    </div>
+{{/sauf type_fixe=liv}}{{/sauf type_fixe=deb}}{{#sauf type_fixe=dem}}{{#sauf type_fixe=liv}}    <div class="est__inclus" data-inclus="deb"{{#sauf type_fixe}} hidden{{/sauf type_fixe}}>
+      <p data-en="Included">Inclus</p>
+      <ul>
+        <li data-en="We pick up and load everything">On ramasse et on charge tout</li>
+        <li data-en="We leave the place clear">On vous laisse la place nette</li>
+        <li data-en="A 16&nbsp;× 7&nbsp;× 4&nbsp;ft trailer">Une remorque de 16&nbsp;× 7&nbsp;× 4&nbsp;pi</li>
+      </ul>
+    </div>
+{{/sauf type_fixe=liv}}{{/sauf type_fixe=dem}}{{#sauf type_fixe=dem}}{{#sauf type_fixe=deb}}    <div class="est__inclus" data-inclus="liv"{{#sauf type_fixe}} hidden{{/sauf type_fixe}}>
+      <p data-en="Included">Inclus</p>
+      <ul>
+        <li data-en="Pickup directly from the seller">Ramassage directement chez le vendeur</li>
+        <li data-en="Blankets and straps">Couvertures et sangles</li>
+        <li data-en="25&nbsp;km of delivery">25&nbsp;km de livraison</li>
+        <li data-en="We can pay the seller (you pay us back by Interac)">Paiement au vendeur possible (vous nous remboursez par Interac)</li>
+      </ul>
+    </div>
+{{/sauf type_fixe=deb}}{{/sauf type_fixe=dem}}    <p class="est__fine" data-en="Approximate estimate, taxes not included. Final price confirmed at booking.">Estimation approximative, taxes en sus. Prix final confirmé à la réservation.</p>
+    <a class="btn btn--primary est__cta" href="#contact" data-est-cta data-en="Get my real quote">Obtenir mon vrai devis</a>
   </div>
 </div>
