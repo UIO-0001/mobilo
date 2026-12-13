@@ -352,22 +352,30 @@ input,textarea{caret-color:var(--green)}
 .svc.is-show .zoom{transform:scale(1.08);transition:transform 1.3s var(--ease)}
 .svc.is-show .svc__media.is-on .zoom{transform:none}
 .svc.is-show .svc__spec{flex:none;height:var(--spec-h,auto)}
-/* Le camion du tunnel (seulement dans la vitrine collante de l’ordi) : JS donne la route (--ty), le bord gauche de la photo (--px),
-   le bord gauche de l’écran (--ex), la route qui se trace (--r), la place du camion (--x), ses phares (--f) et la lueur du tunnel (--g).
-   Ordre de dessin : route, arche et ouverture, camion, puis l’ombre et la moitié droite de l’arche, qui le cachent quand il entre. */
+/* Les tunnels de l’accueil (ordi) : un décor vu de biais (colline, arche, intérieur), une route et le camion du logo.
+   Dans la vitrine des services, il y entre ; sous les questions fréquentes, il en ressort vers la gauche (tunnel--sortie).
+   JS donne la longueur de la scène depuis le bord de l’écran (--tl), sa place (--ex), l’échelle (--s), la route des services
+   (--ty), la route qui se trace (--r), la place du camion (--x), ses phares (--f) et la lueur dans le tunnel (--g).
+   Ordre de dessin : décor, route, camion (coupé au bord droit de l’ouverture), ombre de l’entrée, puis le même décor coupé
+   à gauche de ce bord : le côté proche de l’arche et la colline passent devant le camion quand il entre. */
 .tunnel{display:none}
-.svc.is-show .svc__grid{position:relative}
-.svc.is-show .tunnel{--tw:81px;--th:50px;--pw:86px;--ph:77px;display:block;position:absolute;z-index:1;left:var(--ex,0px);top:calc(var(--ty,0px) - 96px);width:calc(var(--px,0px) - var(--ex,0px) - 1px);height:96px;pointer-events:none;opacity:0;transition:opacity .45s var(--ease)}
-.svc.is-show .tunnel.is-on{opacity:1}
-.tunnel__route{position:absolute;left:0;right:calc(var(--pw) / 2);bottom:0;height:9px;border-radius:2px 0 0 2px;background:#37423B;transform-origin:0 50%;transform:scaleX(var(--r,0))}
+.svc.is-show .svc__grid,.faq.tun-ok .duo__intro{position:relative}
+.svc.is-show .tunnel,.faq.tun-ok .tunnel{--aw:calc(300px * var(--s,1));--ah:calc(170px * var(--s,1));--tw:calc(81px * var(--s,1));--th:calc(50px * var(--s,1));display:block;position:absolute;z-index:1;left:var(--ex,0px);width:var(--tl,0px);height:var(--ah);pointer-events:none;opacity:0;transition:opacity .45s var(--ease)}
+.svc.is-show .tunnel{top:calc(var(--ty,0px) - var(--ah))}
+.faq.tun-ok .tunnel{bottom:0}
+.svc.is-show .tunnel.is-on,.faq.tun-ok .tunnel.is-on{opacity:1}
+.tunnel__decor,.tunnel__ombre,.tunnel__devant{position:absolute;right:0;bottom:0;width:var(--aw);height:var(--ah);overflow:visible}
+.tunnel__devant{clip-path:inset(0 0 0 33.333%)}
+.tunnel__route{position:absolute;left:0;right:calc(var(--aw) * .62);bottom:0;height:9px;border-radius:2px 0 0 2px;background:#37423B;transform-origin:0 50%;transform:scaleX(var(--r,1))}
 .tunnel__route::after{content:"";position:absolute;left:0;right:0;top:4px;height:1px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.7) 0 10px,transparent 10px 20px)}
-.tunnel__portail,.tunnel__devant{position:absolute;right:0;bottom:0;width:var(--pw);height:var(--ph);overflow:visible;transform-origin:50% 100%;transform:scale(calc(.6 + .4 * var(--r,0)))}
-.tunnel__lueur{opacity:var(--g,0)}
-/* la piste du camion s’arrête sous le pied droit de l’arche (il y est déjà caché) */
-.tunnel__piste{position:absolute;left:0;bottom:0;top:-40px;right:6px;overflow:hidden}
-.tunnel__camion{position:absolute;bottom:5px;left:0;width:var(--tw);height:var(--th);transform:translate3d(var(--x,-120px),0,0);will-change:transform}
+/* la piste du camion s’arrête au bord droit de l’ouverture : au-delà, il est dans la colline */
+.tunnel__piste{position:absolute;left:0;bottom:0;top:-40px;right:calc(var(--aw) * .66667 - 1px);overflow:hidden}
+.tunnel__camion{position:absolute;bottom:calc(5px * var(--s,1));left:0;width:var(--tw);height:var(--th);transform:translate3d(var(--x,-240px),0,0);will-change:transform}
 .tunnel__camion svg{position:relative;display:block;width:100%;height:100%;fill:var(--green)}
-.tunnel__phare{position:absolute;left:calc(100% - 7px);bottom:4px;width:150px;height:36px;opacity:var(--f,1);background:linear-gradient(90deg,rgba(255,206,84,.55),rgba(255,214,110,.18) 55%,rgba(255,214,110,0));clip-path:polygon(0 42%,100% 0,100% 100%,0 70%)}
+.tunnel__phare{position:absolute;left:calc(100% - 7px * var(--s,1));bottom:calc(4px * var(--s,1));width:calc(150px * var(--s,1));height:calc(36px * var(--s,1));opacity:var(--f,1);background:linear-gradient(90deg,rgba(255,206,84,.55),rgba(255,214,110,.18) 55%,rgba(255,214,110,0));clip-path:polygon(0 42%,100% 0,100% 100%,0 70%)}
+.tunnel--sortie .tunnel__camion svg{transform:scaleX(-1)}
+.tunnel--sortie .tunnel__phare{left:auto;right:calc(100% - 7px * var(--s,1));transform:scaleX(-1)}
+@media print{.tunnel{display:none!important}}
 
 
 /* ============ Estimateur : un panneau clair, une feuille d’estimation et la route du camion ============ */
@@ -438,7 +446,7 @@ input,textarea{caret-color:var(--green)}
 
 /* Le résultat : une feuille d’estimation, comme celle qu’on vous remettrait (date du jour, détail, ce qui est inclus) */
 .est__result{container-type:inline-size;position:relative;isolation:isolate;color:var(--ink);border-radius:var(--r-card);padding:clamp(22px,2.6vw,34px);display:flex;flex-direction:column;gap:0;background:#fff;box-shadow:0 0 0 1px var(--line),0 2px 4px rgba(15,27,19,.05),0 24px 48px -28px rgba(15,27,19,.32)}
-.est__tete{display:flex;align-items:baseline;gap:10px 14px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.est__tete{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .est__marque{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:.9375rem;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
 .est__marque .ico{width:27px;height:17px;fill:currentColor;align-self:center}
 .est__titre{font-size:.9375rem;color:var(--ink-2)}

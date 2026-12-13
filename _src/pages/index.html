@@ -157,13 +157,15 @@ apercu_desc: Aperçu du nouveau site du déménageur Mobilo, page d’accueil : 
         </div>
 
         <!-- Le camion du tunnel (ordi) : dans l’espace blanc sous « Petites livraisons », il roule au défilement jusqu’au tunnel
-             creusé à gauche de la photo et du prix, et s’y enfonce : il passe devant la moitié gauche de l’arche et devant le noir
-             de l’ouverture, puis la moitié droite de l’arche (dessinée par-dessus) le cache. C’est un décor : rien à lire ni à cliquer. -->
+             creusé dans la colline, à gauche de la photo et du prix, et s’y enfonce. Le décor est dans tunnel-decor.html.
+             C’est un décor : rien à lire ni à cliquer. -->
+{{> tunnel-decor}}
         <div class="tunnel" aria-hidden="true">
+          <svg class="tunnel__decor" focusable="false"><use href="#t-decor"/></svg>
           <span class="tunnel__route"></span>
-          <svg class="tunnel__portail" viewBox="0 0 86 77" focusable="false"><defs><linearGradient id="tun-trou" x1="8" x2="78" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#18271D"/><stop offset="1" stop-color="#08110B"/></linearGradient><radialGradient id="tun-lueur" cx="34" cy="66" r="44" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFD66E" stop-opacity=".62"/><stop offset=".55" stop-color="#FFD66E" stop-opacity=".16"/><stop offset="1" stop-color="#FFD66E" stop-opacity="0"/></radialGradient><linearGradient id="tun-sol" x1="8" x2="70" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#37423B"/><stop offset="1" stop-color="#37423B" stop-opacity="0"/></linearGradient></defs><path d="M0 77V43a43 43 0 0 1 86 0v34z" fill="#B9C5BC"/><path d="M2.5 77V43a40.5 40.5 0 0 1 81 0v34" fill="none" stroke="#fff" stroke-opacity=".38"/><path d="M8 77V43a35 35 0 0 1 70 0v34z" fill="url(#tun-trou)"/><path class="tunnel__lueur" d="M8 77V43a35 35 0 0 1 70 0v34z" fill="url(#tun-lueur)"/><rect x="8" y="68" width="70" height="9" fill="url(#tun-sol)"/><path d="M37 .4l1.1 7.9M21.5 5.8l4 6.9M5.8 21.5l6.9 4M0 43h8" stroke="#A2AFA5" stroke-width="1.2" fill="none"/><path d="M0 75.5h8" stroke="#9AA79E" stroke-width="3"/></svg>
-          <span class="tunnel__piste"><span class="tunnel__camion"><span class="tunnel__phare"></span><svg><use href="#i-camion"/></svg></span></span>
-          <svg class="tunnel__devant" viewBox="0 0 86 77" focusable="false"><defs><linearGradient id="tun-ombre" x1="8" x2="78" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#07100A" stop-opacity="0"/><stop offset=".5" stop-color="#07100A" stop-opacity=".16"/><stop offset="1" stop-color="#07100A" stop-opacity=".78"/></linearGradient></defs><path d="M8 77V43a35 35 0 0 1 70 0v34z" fill="url(#tun-ombre)"/><path d="M40 .1A43 43 0 0 1 86 43v34h-8V43A35 35 0 0 0 40 8.1z" fill="#B9C5BC"/><path d="M40 2.61A40.5 40.5 0 0 1 83.5 43v34" fill="none" stroke="#fff" stroke-opacity=".38"/><path d="M49 .4l-1.1 7.9M64.5 5.8l-4 6.9M80.2 21.5l-6.9 4M78 43h8" stroke="#A2AFA5" stroke-width="1.2" fill="none"/><path d="M78 75.5h8" stroke="#9AA79E" stroke-width="3"/></svg>
+          <span class="tunnel__piste"><span class="tunnel__camion"><span class="tunnel__phare"></span><svg focusable="false"><use href="#i-camion"/></svg></span></span>
+          <svg class="tunnel__ombre" focusable="false"><use href="#t-ombre"/></svg>
+          <svg class="tunnel__devant" focusable="false"><use href="#t-decor"/></svg>
         </div>
 
         <div class="svc__foot">
@@ -252,6 +254,15 @@ apercu_desc: Aperçu du nouveau site du déménageur Mobilo, page d’accueil : 
     <div class="duo__intro">
       <h2 class="h2" id="faq-title" data-en="Frequently asked questions.">Questions fréquentes.</h2>
       <p><span data-en="Another question? Call us at">Une autre question&#8239;? Appelez-nous au</span> <a class="tl num" href="tel:4388738605">(438)&nbsp;873-8605</a>.</p>
+      <!-- La sortie du tunnel (ordi) : le camion entré dans la colline des services ressort ici et repart vers la gauche,
+           au défilement. Même décor ; un décor seulement. -->
+      <div class="tunnel tunnel--sortie" aria-hidden="true">
+        <svg class="tunnel__decor" focusable="false"><use href="#t-decor"/></svg>
+        <span class="tunnel__route"></span>
+        <span class="tunnel__piste"><span class="tunnel__camion"><span class="tunnel__phare"></span><svg focusable="false"><use href="#i-camion"/></svg></span></span>
+        <svg class="tunnel__ombre" focusable="false"><use href="#t-ombre"/></svg>
+        <svg class="tunnel__devant" focusable="false"><use href="#t-decor"/></svg>
+      </div>
     </div>
     <div class="faq__list">
       <details class="faq__item" name="faq">

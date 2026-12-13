@@ -153,7 +153,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" href="favicon-192.png">
 <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/mobilo.css?v=96005da8">
+<link rel="stylesheet" href="assets/mobilo.css?v=630440e6">
 <script>
 /* Langue : ?lang=en ou ?lang=fr dans l'adresse, sinon le dernier choix du visiteur, sinon la langue du navigateur. */
 (function (d) {
@@ -166,7 +166,7 @@
   if (l === 'en') { h.classList.add('en-attente'); setTimeout(function () { h.classList.remove('en-attente'); }, 1500); }
 })(document);
 </script>
-<script src="assets/mobilo.js?v=aa2c5c8a" defer></script>
+<script src="assets/mobilo.js?v=2617dbd3" defer></script>
 </head>
 <body>
 
@@ -382,13 +382,46 @@
         </div>
 
         <!-- Le camion du tunnel (ordi) : dans l’espace blanc sous « Petites livraisons », il roule au défilement jusqu’au tunnel
-             creusé à gauche de la photo et du prix, et s’y enfonce : il passe devant la moitié gauche de l’arche et devant le noir
-             de l’ouverture, puis la moitié droite de l’arche (dessinée par-dessus) le cache. C’est un décor : rien à lire ni à cliquer. -->
+             creusé dans la colline, à gauche de la photo et du prix, et s’y enfonce. Le décor est dans tunnel-decor.html.
+             C’est un décor : rien à lire ni à cliquer. -->
+<!-- Le décor des deux tunnels de l’accueil (vitrine des services et questions fréquentes), dessiné une fois.
+     Vu de biais : l’ouverture regarde vers la gauche, d’où vient le camion ; on voit l’épaisseur de l’arche à droite
+     et la colline derrière. Le camion passe devant le côté gauche de l’arche (plus loin que lui), entre dans le noir
+     et disparaît derrière le côté droit (plus près de nous), redessiné par-dessus lui (tunnel__devant). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="t-decor" viewBox="0 0 300 170">
+  <defs>
+    <linearGradient id="t-colline" x1="0" y1="24" x2="0" y2="170" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#DCE6DE"/><stop offset="1" stop-color="#C9D6CC"/></linearGradient>
+    <linearGradient id="t-dedans" x1="52" y1="0" x2="100" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3A4B40"/><stop offset=".4" stop-color="#1B271F"/><stop offset="1" stop-color="#09100B"/></linearGradient>
+    <linearGradient id="t-crete" x1="190" y1="0" x2="268" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="t-lueur" cx="66" cy="150" r="50" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFD66E" stop-opacity=".72"/><stop offset=".5" stop-color="#FFD66E" stop-opacity=".2"/><stop offset="1" stop-color="#FFD66E" stop-opacity="0"/></radialGradient>
+  </defs>
+  <!-- une colline plus loin, plus pâle, puis la colline du tunnel -->
+  <path d="M128 170C156 126 190 82 230 74C258 69 280 92 290 128C294 144 297 158 300 170Z" fill="#E3EBE4"/>
+  <path d="M0 170C14 166 28 152 36 134C46 112 50 72 66 52C82 34 106 28 132 27C160 26 180 30 200 40C226 54 252 92 270 124C282 146 290 160 300 170Z" fill="url(#t-colline)"/>
+  <path d="M36 134C46 112 50 72 66 52C82 34 106 28 132 27C160 26 180 30 200 40C226 54 252 92 270 124" fill="none" stroke="url(#t-crete)" stroke-width="1.4"/>
+  <!-- l'épaisseur de l'arche (vue de biais), puis sa face -->
+  <path d="M60 170V106A30 50 0 0 1 120 106V170Z" fill="#A8B6AC"/>
+  <path d="M46 170V106A30 50 0 0 1 106 106V170Z" fill="#C7D1C9"/>
+  <path d="M48.5 170V106A27.5 47.5 0 0 1 103.5 106V170" fill="none" stroke="#fff" stroke-opacity=".5"/>
+  <!-- l'intérieur : le mur du fond, plus sombre en profondeur, et ses lampes -->
+  <path d="M52 170V106A24 40 0 0 1 100 106V170Z" fill="url(#t-dedans)"/>
+  <g fill="#FFE29A"><circle cx="58" cy="104" r="1.7"/><circle cx="70" cy="104" r="1.4" opacity=".7"/><circle cx="82" cy="104" r="1.15" opacity=".45"/><circle cx="93" cy="104" r=".95" opacity=".25"/></g>
+  <path d="M52 170V106A24 40 0 0 1 100 106V170Z" fill="url(#t-lueur)" style="opacity:var(--g,0)"/>
+  <!-- joints de l'arche -->
+  <path d="M76 56v10M58.6 70.6l5.2 6.2M93.4 70.6l-5.2 6.2M46 106h6M100 106h6" stroke="#B0BCB3" stroke-width="1.1"/>
+</symbol>
+<symbol id="t-ombre" viewBox="0 0 300 170">
+  <defs><linearGradient id="t-ombre-g" x1="52" y1="0" x2="100" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#07100A" stop-opacity="0"/><stop offset=".45" stop-color="#07100A" stop-opacity=".25"/><stop offset="1" stop-color="#07100A" stop-opacity=".8"/></linearGradient></defs>
+  <path d="M52 170V106A24 40 0 0 1 100 106V170Z" fill="url(#t-ombre-g)"/>
+</symbol>
+</svg>
         <div class="tunnel" aria-hidden="true">
+          <svg class="tunnel__decor" focusable="false"><use href="#t-decor"/></svg>
           <span class="tunnel__route"></span>
-          <svg class="tunnel__portail" viewBox="0 0 86 77" focusable="false"><defs><linearGradient id="tun-trou" x1="8" x2="78" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#18271D"/><stop offset="1" stop-color="#08110B"/></linearGradient><radialGradient id="tun-lueur" cx="34" cy="66" r="44" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFD66E" stop-opacity=".62"/><stop offset=".55" stop-color="#FFD66E" stop-opacity=".16"/><stop offset="1" stop-color="#FFD66E" stop-opacity="0"/></radialGradient><linearGradient id="tun-sol" x1="8" x2="70" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#37423B"/><stop offset="1" stop-color="#37423B" stop-opacity="0"/></linearGradient></defs><path d="M0 77V43a43 43 0 0 1 86 0v34z" fill="#B9C5BC"/><path d="M2.5 77V43a40.5 40.5 0 0 1 81 0v34" fill="none" stroke="#fff" stroke-opacity=".38"/><path d="M8 77V43a35 35 0 0 1 70 0v34z" fill="url(#tun-trou)"/><path class="tunnel__lueur" d="M8 77V43a35 35 0 0 1 70 0v34z" fill="url(#tun-lueur)"/><rect x="8" y="68" width="70" height="9" fill="url(#tun-sol)"/><path d="M37 .4l1.1 7.9M21.5 5.8l4 6.9M5.8 21.5l6.9 4M0 43h8" stroke="#A2AFA5" stroke-width="1.2" fill="none"/><path d="M0 75.5h8" stroke="#9AA79E" stroke-width="3"/></svg>
-          <span class="tunnel__piste"><span class="tunnel__camion"><span class="tunnel__phare"></span><svg><use href="#i-camion"/></svg></span></span>
-          <svg class="tunnel__devant" viewBox="0 0 86 77" focusable="false"><defs><linearGradient id="tun-ombre" x1="8" x2="78" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#07100A" stop-opacity="0"/><stop offset=".5" stop-color="#07100A" stop-opacity=".16"/><stop offset="1" stop-color="#07100A" stop-opacity=".78"/></linearGradient></defs><path d="M8 77V43a35 35 0 0 1 70 0v34z" fill="url(#tun-ombre)"/><path d="M40 .1A43 43 0 0 1 86 43v34h-8V43A35 35 0 0 0 40 8.1z" fill="#B9C5BC"/><path d="M40 2.61A40.5 40.5 0 0 1 83.5 43v34" fill="none" stroke="#fff" stroke-opacity=".38"/><path d="M49 .4l-1.1 7.9M64.5 5.8l-4 6.9M80.2 21.5l-6.9 4M78 43h8" stroke="#A2AFA5" stroke-width="1.2" fill="none"/><path d="M78 75.5h8" stroke="#9AA79E" stroke-width="3"/></svg>
+          <span class="tunnel__piste"><span class="tunnel__camion"><span class="tunnel__phare"></span><svg focusable="false"><use href="#i-camion"/></svg></span></span>
+          <svg class="tunnel__ombre" focusable="false"><use href="#t-ombre"/></svg>
+          <svg class="tunnel__devant" focusable="false"><use href="#t-decor"/></svg>
         </div>
 
         <div class="svc__foot">
@@ -882,6 +915,15 @@
     <div class="duo__intro">
       <h2 class="h2" id="faq-title" data-en="Frequently asked questions.">Questions fréquentes.</h2>
       <p><span data-en="Another question? Call us at">Une autre question&#8239;? Appelez-nous au</span> <a class="tl num" href="tel:4388738605">(438)&nbsp;873-8605</a>.</p>
+      <!-- La sortie du tunnel (ordi) : le camion entré dans la colline des services ressort ici et repart vers la gauche,
+           au défilement. Même décor ; un décor seulement. -->
+      <div class="tunnel tunnel--sortie" aria-hidden="true">
+        <svg class="tunnel__decor" focusable="false"><use href="#t-decor"/></svg>
+        <span class="tunnel__route"></span>
+        <span class="tunnel__piste"><span class="tunnel__camion"><span class="tunnel__phare"></span><svg focusable="false"><use href="#i-camion"/></svg></span></span>
+        <svg class="tunnel__ombre" focusable="false"><use href="#t-ombre"/></svg>
+        <svg class="tunnel__devant" focusable="false"><use href="#t-decor"/></svg>
+      </div>
     </div>
     <div class="faq__list">
       <details class="faq__item" name="faq">

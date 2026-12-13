@@ -277,6 +277,71 @@
     el.addEventListener('animationend', () => el.classList.remove('hint'));
   });
 
+  /* ---------- Les tunnels (ordi) ----------
+     Le décor fait 300 × 170 unités, posé au bout droit de la scène, à l’échelle s ; l’ouverture va de 52 à 100 unités
+     (100 : le côté proche de l’arche, qui cache le camion). Le camion (81 × 50 unités) suit une cible k de 0 à 1 donnée
+     par le défilement, lissée : une molette qui saute de 100 px le fait glisser au lieu de le téléporter.
+     Entrée : il arrive de la gauche, allume ses phares en approchant et s’enfonce dans la colline.
+     Sortie : il ressort de la colline vers la gauche, éteint ses phares une fois dehors et quitte l’écran. */
+  const Tunnel = (el, sortie) => {
+    const doux = v => { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); };
+    let L = 0, s = 1, vu = false, cible = 0, k = 0, raf = 0, avant = 0;
+    const mesures = () => {
+      const TW = 81 * s, art = L - 300 * s;
+      return { TW, g: art + 52 * s, d: art + 100 * s };
+    };
+    const poser = () => {
+      const { TW, g, d } = mesures();
+      let x, f, lueur;
+      if (!sortie) {
+        const nez = k * (d + TW);                                   // l’avant du camion, depuis le bord de l’écran
+        x = nez - TW;
+        f = reduce.matches ? 1 : doux((nez - Math.max(TW, g - 300 * s)) / (140 * s));
+        // ses phares éclairent l’intérieur pendant qu’il entre, puis la lueur s’en va avec lui
+        lueur = doux((nez - (g - 24 * s)) / (d - g + 24 * s)) * (1 - doux((nez - TW - g) / (d - g)));
+      } else {
+        const fond = d + 0.8 * TW;                                  // il part de plus loin dans la colline (caché)
+        x = fond - k * (fond + TW + 24 * s);                        // l’avant (le bord gauche) du camion qui repart
+        f = reduce.matches ? 0 : 1 - doux((g - TW - x) / (180 * s));
+        lueur = doux((d + 0.6 * TW - x) / (0.6 * TW)) * (1 - doux((g - x) / TW));
+      }
+      el.style.setProperty('--x', x.toFixed(1) + 'px');
+      el.style.setProperty('--f', f.toFixed(3));
+      el.style.setProperty('--g', lueur.toFixed(3));
+    };
+    const glisser = now => {
+      raf = 0;
+      const dt = avant ? Math.min(now - avant, 50) : 16;
+      avant = now;
+      k += (cible - k) * (1 - Math.exp(-dt / 110));
+      if (Math.abs(cible - k) < 0.0006) k = cible;
+      poser();
+      if (k !== cible) raf = requestAnimationFrame(glisser); else avant = 0;
+    };
+    return {
+      regler(longueur, echelle) {
+        L = longueur; s = echelle;
+        el.style.setProperty('--tl', Math.round(L) + 'px');
+        el.style.setProperty('--s', s.toFixed(3));
+        if (vu) poser();
+      },
+      montrer(oui) { el.classList.toggle('is-on', oui); if (!oui) vu = false; },
+      // en mouvement réduit, le camion reste arrêté : devant le tunnel, ou juste sorti
+      repos() {
+        if (!sortie) return 0.55;
+        const { TW, g, d } = mesures();
+        const fond = d + 0.8 * TW;
+        return clamp((fond - (g - TW - 30 * s)) / (fond + TW + 24 * s), 0, 1);
+      },
+      aller(c) {
+        cible = clamp(c, 0, 1);
+        // en arrivant sur la scène (ou en mouvement réduit), le camion est déjà à sa place
+        if (!vu || reduce.matches) { vu = true; k = cible; if (raf) { cancelAnimationFrame(raf); raf = 0; avant = 0; } poser(); return; }
+        if (!raf) raf = requestAnimationFrame(glisser);
+      }
+    };
+  };
+
   /* ---------- Services : vitrine collante ---------- */
   const svc = $('[data-svc]');
   if (svc) {
@@ -306,8 +371,10 @@
       medias.forEach((m, k) => m.classList.toggle('is-on', k === i));
       if (ba && i !== 1) ba.user = false;
     };
-    // le camion du tunnel : où est la route (entre la photo et le prix) et s'il y a la place sous « Petites livraisons »
+    // le tunnel : la scène va dans l’espace blanc sous le texte ouvert de « Petites livraisons » (son contenu complet, même
+    // replié) et au-dessus de « Combien ça coûte ? », plutôt vers le bas ; la colline s’arrête avant la photo et le prix
     const tun = $('.tunnel', svc);
+    const tunnel = tun ? Tunnel(tun, false) : null;
     let tunOk = false;
     const placeTunnel = () => {
       tunOk = false;
@@ -318,59 +385,29 @@
       const lt = texts[2];
       const ft = $('.svc__foot', svc);
       if (!ph || !lt || !ft) return;
-      const pr = ph.getBoundingClientRect();
-      const px = pr.left - g.left;
-      // la route passe dans l'espace blanc sous le texte ouvert de « Petites livraisons » (on mesure son contenu complet, même
-      // s'il est replié) et au-dessus de « Combien ça coûte ? » ; le tunnel est contre la photo, à la hauteur où elle rejoint le prix,
-      // sinon le plus près possible. Il peut déborder sous la colonne du texte : à cette hauteur, il n'y a que du blanc.
+      const px = ph.getBoundingClientRect().left - g.left;
+      // (mesuré comme si « Petites livraisons » était ouvert et les deux autres repliés, quel que soit le défilement)
       const more = $('.svc__more', lt);
-      const basTexte = lt.getBoundingClientRect().top - g.top + (lt.offsetHeight - more.offsetHeight) + more.firstElementChild.scrollHeight;
-      const hautPied = ft.getBoundingClientRect().top - g.top;
-      const lo = basTexte + 28 + 64, hi = hautPied - 16;
-      const ty = clamp(pr.bottom + 6 - g.top, lo, hi);
-      tunOk = lo <= hi && px > 220;
-      tunL = Math.round(px) - Math.round(-g.left) - 1;   // la largeur de la scène, du bord de l’écran à la photo
-      tun.style.setProperty('--ty', Math.round(ty) + 'px');
-      tun.style.setProperty('--px', Math.round(px) + 'px');
-      tun.style.setProperty('--ex', Math.round(-g.left) + 'px');
-      if (tunVu) poserCamion(kVu);
-    };
-    // Le camion suit le défilement, lissé : une molette qui saute de 100 px le fait glisser au lieu de le téléporter.
-    // Mesures en px (comme dans le CSS) : camion de 81 px, ouverture de 8 à 78 px dans l’arche de 86 px collée à la photo.
-    const TW = 81, ARCHE = 86;
-    let tunL = 0, tunVu = false, kCible = 0, kVu = 0, kRaf = 0, kAvant = 0;
-    const doux = v => { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); };
-    const poserCamion = k => {
-      const piste = tunL - 6;
-      const avant = k * (piste + TW);                  // l’avant du camion, depuis le bord gauche
-      const trouG = tunL - ARCHE + 8, trouD = tunL - 8;
-      tun.style.setProperty('--x', (avant - TW).toFixed(1) + 'px');
-      // il allume ses phares en approchant du tunnel
-      tun.style.setProperty('--f', reduce.matches ? '1' : doux((avant - (trouG - 300)) / 140).toFixed(3));
-      // ses phares éclairent l’intérieur pendant qu’il entre, puis la lueur s’en va avec lui
-      const g = doux((avant - (trouG - 24)) / (trouD - trouG + 24)) * (1 - doux((avant - TW - trouG) / (trouD - trouG)));
-      tun.style.setProperty('--g', g.toFixed(3));
-    };
-    const glisser = now => {
-      kRaf = 0;
-      const dt = kAvant ? Math.min(now - kAvant, 50) : 16;
-      kAvant = now;
-      kVu += (kCible - kVu) * (1 - Math.exp(-dt / 110));
-      if (Math.abs(kCible - kVu) < 0.0006) kVu = kCible;
-      poserCamion(kVu);
-      if (kVu !== kCible) kRaf = requestAnimationFrame(glisser); else kAvant = 0;
+      const ouverts = texts.slice(0, 2).reduce((h, t) => h + $('.svc__more', t).offsetHeight, 0);
+      const haut = lt.getBoundingClientRect().top - g.top - ouverts + (lt.offsetHeight - more.offsetHeight) + more.firstElementChild.scrollHeight + 24;
+      const bas = ft.getBoundingClientRect().top - g.top - 40;
+      const ex = -g.left;
+      const L = px - clamp(innerWidth * 0.033, 28, 56) - ex;     // du bord de l’écran au pied de la colline
+      // la colline et 40 px d’air au-dessus ; au moins 180 px de route avant elle
+      const s = Math.min(1.1, (bas - haut - 40) / 170, (L - 180) / 300);
+      tunOk = s >= 0.7;
+      if (!tunOk) return;
+      tun.style.setProperty('--ty', Math.round(bas - (bas - haut - 40 - 170 * s) * 0.35) + 'px');
+      tun.style.setProperty('--ex', Math.round(ex) + 'px');
+      tunnel.regler(L, s);
     };
     const driveTunnel = p => {
       if (!tun) return;
       const vis = tunOk && p >= 0.76;
-      tun.classList.toggle('is-on', vis);
-      if (!vis) { tunVu = false; return; }
-      const r = reduce.matches ? 1 : clamp((p - 0.76) / 0.06, 0, 1);
-      tun.style.setProperty('--r', r.toFixed(3));
-      kCible = reduce.matches ? 0.55 : clamp((p - 0.8) / 0.17, 0, 1);
-      // en arrivant sur la scène (ou en mouvement réduit), le camion est déjà à sa place
-      if (!tunVu || reduce.matches) { tunVu = true; kVu = kCible; if (kRaf) { cancelAnimationFrame(kRaf); kRaf = 0; kAvant = 0; } poserCamion(kVu); return; }
-      if (!kRaf) kRaf = requestAnimationFrame(glisser);
+      tunnel.montrer(vis);
+      if (!vis) return;
+      tun.style.setProperty('--r', (reduce.matches ? 1 : clamp((p - 0.76) / 0.06, 0, 1)).toFixed(3));
+      tunnel.aller(reduce.matches ? tunnel.repos() : clamp((p - 0.8) / 0.17, 0, 1));
     };
     const update = () => {
       raf = 0;
@@ -714,6 +751,44 @@
     if (kmRange) syncRange(km());
     update(false);
     if (Rig && type() === 'deb') Rig.relabel();
+  }
+
+  /* ---------- La sortie du tunnel, sous les questions fréquentes (ordi) ----------
+     La route est au bas de la colonne du titre, à la hauteur du dernier trait des questions ; le pied de la colline est au
+     bord droit de cette colonne. Le camion sort quand la route monte dans l’écran et part à gauche. */
+  const faqEl = $('.faq');
+  const tunSortie = faqEl && $('.tunnel--sortie', faqEl);
+  if (tunSortie) {
+    const sortie = Tunnel(tunSortie, true);
+    const intro = tunSortie.parentElement;
+    const phrase = tunSortie.previousElementSibling;
+    const deuxCol = matchMedia('(min-width: 960px)');
+    let ok = false, raf = 0;
+    const suivre = () => {
+      raf = 0;
+      if (!ok) return;
+      const route = intro.getBoundingClientRect().bottom;
+      const vis = route > navH() && route - 200 < innerHeight;
+      sortie.montrer(vis);
+      if (!vis) return;
+      sortie.aller(reduce.matches ? sortie.repos() : clamp((innerHeight * 0.95 - route) / (innerHeight * 0.6), 0, 1));
+    };
+    const placer = () => {
+      const r = intro.getBoundingClientRect();
+      const s = Math.min(1.1, (r.bottom - phrase.getBoundingClientRect().bottom - 28) / 170, (r.right - 180) / 300);
+      ok = deuxCol.matches && !root.classList.contains('capture') && s >= 0.7;
+      faqEl.classList.toggle('tun-ok', ok);
+      if (!ok) return;
+      tunSortie.style.setProperty('--ex', Math.round(-r.left) + 'px');
+      sortie.regler(r.right, s);
+      suivre();
+    };
+    addEventListener('scroll', () => { if (ok && !raf) raf = requestAnimationFrame(suivre); }, { passive: true });
+    addEventListener('resize', placer);
+    deuxCol.addEventListener('change', placer);
+    if ('ResizeObserver' in window) new ResizeObserver(placer).observe(intro);
+    placer();
+    if (document.fonts) document.fonts.ready.then(placer);
   }
 
   /* ---------- Avis : défilement par flèches ---------- */

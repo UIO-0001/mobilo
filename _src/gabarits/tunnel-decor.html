@@ -1,0 +1,32 @@
+<!-- Le décor des deux tunnels de l’accueil (vitrine des services et questions fréquentes), dessiné une fois.
+     Vu de biais : l’ouverture regarde vers la gauche, d’où vient le camion ; on voit l’épaisseur de l’arche à droite
+     et la colline derrière. Le camion passe devant le côté gauche de l’arche (plus loin que lui), entre dans le noir
+     et disparaît derrière le côté droit (plus près de nous), redessiné par-dessus lui (tunnel__devant). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="t-decor" viewBox="0 0 300 170">
+  <defs>
+    <linearGradient id="t-colline" x1="0" y1="24" x2="0" y2="170" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#DCE6DE"/><stop offset="1" stop-color="#C9D6CC"/></linearGradient>
+    <linearGradient id="t-dedans" x1="52" y1="0" x2="100" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3A4B40"/><stop offset=".4" stop-color="#1B271F"/><stop offset="1" stop-color="#09100B"/></linearGradient>
+    <linearGradient id="t-crete" x1="190" y1="0" x2="268" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="t-lueur" cx="66" cy="150" r="50" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFD66E" stop-opacity=".72"/><stop offset=".5" stop-color="#FFD66E" stop-opacity=".2"/><stop offset="1" stop-color="#FFD66E" stop-opacity="0"/></radialGradient>
+  </defs>
+  <!-- une colline plus loin, plus pâle, puis la colline du tunnel -->
+  <path d="M128 170C156 126 190 82 230 74C258 69 280 92 290 128C294 144 297 158 300 170Z" fill="#E3EBE4"/>
+  <path d="M0 170C14 166 28 152 36 134C46 112 50 72 66 52C82 34 106 28 132 27C160 26 180 30 200 40C226 54 252 92 270 124C282 146 290 160 300 170Z" fill="url(#t-colline)"/>
+  <path d="M36 134C46 112 50 72 66 52C82 34 106 28 132 27C160 26 180 30 200 40C226 54 252 92 270 124" fill="none" stroke="url(#t-crete)" stroke-width="1.4"/>
+  <!-- l'épaisseur de l'arche (vue de biais), puis sa face -->
+  <path d="M60 170V106A30 50 0 0 1 120 106V170Z" fill="#A8B6AC"/>
+  <path d="M46 170V106A30 50 0 0 1 106 106V170Z" fill="#C7D1C9"/>
+  <path d="M48.5 170V106A27.5 47.5 0 0 1 103.5 106V170" fill="none" stroke="#fff" stroke-opacity=".5"/>
+  <!-- l'intérieur : le mur du fond, plus sombre en profondeur, et ses lampes -->
+  <path d="M52 170V106A24 40 0 0 1 100 106V170Z" fill="url(#t-dedans)"/>
+  <g fill="#FFE29A"><circle cx="58" cy="104" r="1.7"/><circle cx="70" cy="104" r="1.4" opacity=".7"/><circle cx="82" cy="104" r="1.15" opacity=".45"/><circle cx="93" cy="104" r=".95" opacity=".25"/></g>
+  <path d="M52 170V106A24 40 0 0 1 100 106V170Z" fill="url(#t-lueur)" style="opacity:var(--g,0)"/>
+  <!-- joints de l'arche -->
+  <path d="M76 56v10M58.6 70.6l5.2 6.2M93.4 70.6l-5.2 6.2M46 106h6M100 106h6" stroke="#B0BCB3" stroke-width="1.1"/>
+</symbol>
+<symbol id="t-ombre" viewBox="0 0 300 170">
+  <defs><linearGradient id="t-ombre-g" x1="52" y1="0" x2="100" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#07100A" stop-opacity="0"/><stop offset=".45" stop-color="#07100A" stop-opacity=".25"/><stop offset="1" stop-color="#07100A" stop-opacity=".8"/></linearGradient></defs>
+  <path d="M52 170V106A24 40 0 0 1 100 106V170Z" fill="url(#t-ombre-g)"/>
+</symbol>
+</svg>
