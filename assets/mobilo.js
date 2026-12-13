@@ -791,31 +791,252 @@
     if (document.fonts) document.fonts.ready.then(placer);
   }
 
-  /* ---------- Avis : défilement par flèches ---------- */
-  const sc = $('.avis__scroller');
-  if (sc) {
-    const prev = $('[data-prev]'), next = $('[data-next]');
-    const stepW = () => {
-      const c = $('.review', sc);
-      const gap = parseFloat(getComputedStyle($('.avis__list', sc)).columnGap) || 16;
-      return c ? c.getBoundingClientRect().width + gap : sc.clientWidth * 0.8;
+  /* ---------- Rangées qui défilent toutes seules, sans fin (avis, « En action ») ----------
+     La série est copiée une fois avant et au moins une fois après : la rangée glisse d'une copie à l'autre sans qu'on voie
+     le raccord. Les copies sont cachées des lecteurs d'écran et du clavier. Une rangée s'arrête quand la souris est dessus,
+     quand on la touche ou la tire, quand le clavier est dans sa section, hors de l'écran, avec son bouton Pause et avec
+     moins de mouvement. Les flèches (boutons et clavier) avancent d'un élément ; on peut aussi la tirer ou la pousser au
+     pavé tactile. Sans ce script, chaque rangée défile à la main.
+     o : liste, items (la série d'origine), sens (1 : vers la gauche, -1 : vers la droite), zone (le clavier y arrête tout),
+         copie (classe des copies), prev / next (boutons). Rend { arreter(oui), reduit() }. */
+  const Defile = (sc, o) => {
+    const liste = o.liste, originaux = o.items, n = originaux.length, sens = o.sens || 1, zone = o.zone || sc;
+    // une copie garde le français d'origine de chaque élément (la page a pu commencer en anglais)
+    const copier = el => {
+      const c = el.cloneNode(true);
+      const a = [el].concat($$('*', el)), b = [c].concat($$('*', c));
+      a.forEach((x, i) => Object.keys(x).forEach(k => { if (k.indexOf('__fr') === 0 && b[i]) b[i][k] = x[k]; }));
+      c.classList.add(o.copie || 'defile-copie');
+      c.setAttribute('aria-hidden', 'true');
+      c.setAttribute('inert', '');
+      return c;
     };
-    const go = dir => sc.scrollBy({ left: dir * stepW(), behavior: smooth() });
-    prev.addEventListener('click', () => go(-1));
-    next.addEventListener('click', () => go(1));
-    sc.addEventListener('keydown', e => {
-      if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
-    });
-    let raf = 0;
-    const state = () => {
+    // assez de copies après pour couvrir le plus large écran de l'appareil
+    const g0 = originaux[0].getBoundingClientRect(), g1 = originaux[n - 1].getBoundingClientRect();
+    const ecart = n > 1 ? originaux[1].getBoundingClientRect().left - g0.right : 0;
+    const serie = g1.right - g0.left + ecart;
+    const apres = serie > 0 ? clamp(Math.ceil(Math.max(innerWidth, (screen && screen.width) || 0, 1920) / serie), 1, 6) : 1;
+    const avantF = document.createDocumentFragment(), apresF = document.createDocumentFragment();
+    originaux.forEach(el => avantF.appendChild(copier(el)));
+    for (let k = 0; k < apres; k++) originaux.forEach(el => apresF.appendChild(copier(el)));
+    liste.insertBefore(avantF, liste.firstChild);
+    liste.appendChild(apresF);
+    sc.classList.add('is-boucle');
+    sc.scrollLeft = 0;
+
+    // x : de combien la rangée a avancé vers la gauche (px) ; W : la longueur d'une série ; pas : un élément et son espace
+    // (en moyenne) ; pts : où commence chaque élément dans sa série (les photos n'ont pas toutes la même largeur)
+    let x = 0, W = 0, pas = 1, pts = [0];
+    const mod = (a, m) => ((a % m) + m) % m;
+    const mesurer = () => {
+      const g = originaux[0].getBoundingClientRect().left;
+      const w = liste.children[2 * n].getBoundingClientRect().left - g;
+      if (w > 0) { W = w; pas = w / n; pts = originaux.map(el => el.getBoundingClientRect().left - g); }
+    };
+    // les débuts d'éléments qui entourent v : a <= v < b (la suite se répète à chaque série)
+    const voisins = v => {
+      const k = Math.floor(v / W), r = v - k * W;
+      let i = pts.length - 1;
+      while (i > 0 && pts[i] > r) i--;
+      return [k * W + pts[i], i + 1 < pts.length ? k * W + pts[i + 1] : (k + 1) * W];
+    };
+    const caler = v => { const [a, b] = voisins(v); return v - a <= b - v ? a : b; };
+    const poser = () => {
+      if (!(W > 0)) return;
+      const d = window.devicePixelRatio || 1;
+      liste.style.transform = 'translate3d(' + (-Math.round((W + mod(x, W)) * d) / d) + 'px,0,0)';
+    };
+    const VITESSE = () => clamp(innerWidth * 0.018, 14, 30);   // px par seconde
+    let v = 0, raf = 0, dernier = 0, anim = null, tire = null;
+    let survol = false, tenu = false, clavier = false, vue = !('IntersectionObserver' in window), arret = false;
+    let attente = 0, minuterie = 0, demarre = false;
+    const roule = () => !reduce.matches && !arret && !survol && !tenu && !clavier && vue && !document.hidden && performance.now() >= attente;
+    const tick = now => {
       raf = 0;
-      prev.disabled = sc.scrollLeft <= 4;
-      next.disabled = sc.scrollLeft >= sc.scrollWidth - sc.clientWidth - 4;
+      const dt = dernier ? Math.min(0.05, Math.max(0, (now - dernier) / 1000)) : 0;
+      dernier = now;
+      if (anim) {
+        const p = Math.min(1, (now - anim.t0) / anim.duree);
+        x = anim.de + (anim.a - anim.de) * (1 - Math.pow(1 - p, 3));
+        if (p >= 1) anim = null;
+        v = 0;
+      } else if (!tire) {
+        const cible = roule() ? VITESSE() : 0;
+        v += (cible - v) * (1 - Math.exp(-dt / (cible > v ? 0.6 : 0.25)));
+        if (!cible && v < 0.5) v = 0;
+        x += sens * v * dt;
+      }
+      poser();
+      if (anim || v > 0 || roule()) raf = requestAnimationFrame(tick);
+      else dernier = 0;
     };
-    sc.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(state); }, { passive: true });
-    addEventListener('resize', state);
-    state();
+    const reveiller = () => { if (!raf && vue && !document.hidden) raf = requestAnimationFrame(tick); };
+    // après un geste, la rangée attend un peu avant de repartir
+    const attendre = ms => {
+      attente = Math.max(attente, performance.now() + ms);
+      clearTimeout(minuterie);
+      minuterie = setTimeout(reveiller, attente - performance.now() + 30);
+    };
+    const glisserVers = (cible, max) => {
+      if (reduce.matches) { anim = null; v = 0; x = cible; poser(); return; }
+      anim = { de: x, a: cible, t0: performance.now(), duree: clamp(Math.abs(cible - x) * 1.6, 260, max) };
+      v = 0;
+      reveiller();
+    };
+    // un élément de plus (vers la gauche) ou de moins, toujours aligné au bord (au moins un tiers d'élément de mouvement)
+    const aller = dir => {
+      if (!(W > 0)) return;
+      const base = anim ? anim.a : x;
+      const cible = dir > 0 ? voisins(base + pas * 0.35)[1] : voisins(base - pas * 0.35)[0];
+      attendre(4000);
+      glisserVers(cible, 700);
+    };
+    if (o.prev) o.prev.addEventListener('click', () => aller(-1));
+    if (o.next) o.next.addEventListener('click', () => aller(1));
+    sc.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); aller(1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); aller(-1); }
+    });
+
+    // la souris dessus : elle ralentit et s'arrête, le temps de regarder
+    sc.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') survol = true; });
+    sc.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { survol = false; attendre(500); } });
+    // le clavier dans la section (rangée, flèches, Pause, liens) : rien ne bouge
+    const auClavier = el => { try { return el.matches(':focus-visible'); } catch (_) { return false; } };
+    zone.addEventListener('focusin', e => { clavier = auClavier(e.target); if (!clavier) reveiller(); });
+    zone.addEventListener('focusout', e => { if (!zone.contains(e.relatedTarget)) { clavier = false; attendre(800); } });
+
+    // la tirer au doigt ou à la souris ; lâchée, elle se cale sur un élément en gardant son élan
+    sc.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      tenu = true; v = 0; anim = null;
+      tire = { id: e.pointerId, x0: e.clientX, xs: x, actif: false, pts: [[performance.now(), e.clientX]] };
+    });
+    sc.addEventListener('pointermove', e => {
+      if (!tire || e.pointerId !== tire.id) return;
+      const dx = e.clientX - tire.x0;
+      if (!tire.actif) {
+        if (Math.abs(dx) < 6) return;
+        tire.actif = true;
+        sc.classList.add('is-tire');
+        try { sc.setPointerCapture(e.pointerId); } catch (_) {}
+        const sel = window.getSelection && getSelection();
+        if (sel && sel.removeAllRanges) sel.removeAllRanges();
+      }
+      const now = performance.now();
+      x = tire.xs - dx;
+      tire.pts.push([now, e.clientX]);
+      while (tire.pts.length > 2 && now - tire.pts[0][0] > 100) tire.pts.shift();
+      poser();
+    });
+    const lacher = e => {
+      if (!tire || e.pointerId !== tire.id) return;
+      const t0 = tire;
+      tire = null; tenu = false;
+      sc.classList.remove('is-tire');
+      attendre(e.pointerType === 'mouse' ? 1200 : 3000);
+      if (!t0.actif) { reveiller(); return; }
+      const a = t0.pts[0], b = t0.pts[t0.pts.length - 1];
+      const elan = b[0] - a[0] > 8 ? -(b[1] - a[1]) / (b[0] - a[0]) * 1000 : 0;   // px/s, positif = vers la gauche
+      if (W > 0) glisserVers(caler(x + clamp(elan, -3000, 3000) * 0.3), 900);
+    };
+    sc.addEventListener('pointerup', lacher);
+    sc.addEventListener('pointercancel', lacher);
+    sc.addEventListener('lostpointercapture', lacher);
+    // une image tirée ne part pas en glisser-déposer
+    sc.addEventListener('dragstart', e => e.preventDefault());
+    // pavé tactile ou molette de côté
+    let roueT = 0;
+    sc.addEventListener('wheel', e => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      anim = null; v = 0;
+      x += e.deltaX * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? sc.clientWidth : 1);
+      poser();
+      attendre(2500);
+      clearTimeout(roueT);
+      roueT = setTimeout(() => { if (W > 0) glisserVers(caler(x), 600); }, 160);
+    }, { passive: false });
+    // la recherche du navigateur (Ctrl+F) fait défiler la rangée : on le reporte sur x, et elle attend
+    sc.addEventListener('scroll', () => {
+      const s = sc.scrollLeft;
+      if (!s) return;
+      sc.scrollLeft = 0;
+      anim = null; v = 0;
+      x += s;
+      poser();
+      attendre(8000);
+    }, { passive: true });
+
+    // elle ne roule qu'à l'écran, et part un peu après l'arrivée de la section ; ses images se chargent un peu avant
+    if (!vue) new IntersectionObserver(es => {
+      vue = es[es.length - 1].isIntersecting;
+      if (vue && !demarre) { demarre = true; attendre(1200); }
+      if (vue) reveiller();
+    }, { rootMargin: '80px 0px' }).observe(sc);
+    const images = $$('img[loading="lazy"]', liste);
+    if (images.length && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => {
+        if (es.some(e => e.isIntersecting)) { io.disconnect(); images.forEach(i => { i.loading = 'eager'; }); }
+      }, { rootMargin: '600px 0px' });
+      io.observe(sc);
+    }
+    document.addEventListener('visibilitychange', () => { dernier = 0; if (!document.hidden) reveiller(); });
+    // une autre largeur d'écran : la rangée garde sa place
+    const remesurer = () => {
+      const avant = pas;
+      mesurer();
+      if (avant > 1 && pas !== avant) x = x / avant * pas;
+      if (anim) { x = anim.a / avant * pas; anim = null; }
+      poser();
+    };
+    if ('ResizeObserver' in window) new ResizeObserver(remesurer).observe(liste); else addEventListener('resize', remesurer);
+    mesurer();
+    poser();
+    return {
+      arreter(oui) { arret = !!oui; if (!arret) { attente = 0; reveiller(); } },
+      reduit() { if (reduce.matches) { anim = null; v = 0; if (W > 0) x = caler(x); poser(); } else { attente = 0; reveiller(); } }
+    };
+  };
+  // un bouton Pause pour une ou plusieurs rangées (caché avec moins de mouvement : rien n'y bouge tout seul)
+  const pauseDefile = (btn, rangees, arreter, lancer) => {
+    let arret = false;
+    const etiquette = () => {
+      if (btn) {
+        btn.hidden = reduce.matches;
+        btn.setAttribute('aria-label', arret ? t(lancer[0], lancer[1]) : t(arreter[0], arreter[1]));
+        const u = $('use', btn);
+        if (u) u.setAttribute('href', arret ? '#i-play' : '#i-pause');
+      }
+    };
+    if (btn) btn.addEventListener('click', () => {
+      arret = !arret;
+      rangees.forEach(r => r.arreter(arret));
+      etiquette();
+    });
+    Lang.suivre(etiquette);
+    const surReduce = () => { etiquette(); rangees.forEach(r => r.reduit()); };
+    if (reduce.addEventListener) reduce.addEventListener('change', surReduce); else if (reduce.addListener) reduce.addListener(surReduce);
+    etiquette();
+  };
+
+  /* Avis : vers la gauche, avec les flèches de la section */
+  const avisEl = $('.avis');
+  const avisSc = avisEl && $('.avis__scroller', avisEl);
+  if (avisSc && $$('.review', avisSc).length > 2) {
+    const r = Defile(avisSc, { liste: $('.avis__list', avisSc), items: $$('.review', avisSc), sens: 1, zone: avisEl, copie: 'review--copie',
+      prev: $('[data-prev]', avisEl), next: $('[data-next]', avisEl) });
+    pauseDefile($('[data-pause]', avisEl), [r], ['Arrêter le défilement des avis', 'Stop the reviews from scrolling'], ['Faire défiler les avis', 'Scroll the reviews']);
+  }
+
+  /* « En action » (accueil) : les photos vers la droite */
+  const actionEl = $('[data-action]');
+  if (actionEl) {
+    const rangees = $$('[data-defile]', actionEl).map(sc => {
+      const items = $$(':scope > ul > li', sc);
+      return items.length > 2 ? Defile(sc, { liste: $('ul', sc), items, sens: sc.dataset.defile === 'droite' ? -1 : 1, zone: actionEl, copie: 'defile-copie' }) : null;
+    }).filter(Boolean);
+    if (rangees.length) pauseDefile($('[data-pause]', actionEl), rangees, ['Arrêter le défilement des photos', 'Stop the photos from scrolling'], ['Faire défiler les photos', 'Scroll the photos']);
   }
 
   /* ---------- Demande de devis : 3 étapes, puis l'envoi ----------
@@ -1445,7 +1666,15 @@
     });
     root.classList.add('rv');
     const ouvrir = lot => {
-      lot.sort(avant).forEach((el, k) => el.style.setProperty('--rv-d', Math.min(k, 6) * 80 + 'ms'));
+      lot.sort(avant);
+      // dans une rangée qui défile (copiée avant et après), l'ordre est celui de l'écran : de gauche à droite
+      const places = [], avis = [];
+      lot.forEach((el, i) => { if (el.closest('.avis__scroller, .defile')) { places.push(i); avis.push(el); } });
+      if (avis.length > 1) {
+        const g = new Map(avis.map(el => { const r = el.getBoundingClientRect(); return [el, (r.right <= 0 || r.left >= innerWidth ? 1e9 : 0) + r.left]; }));
+        avis.sort((a, b) => g.get(a) - g.get(b)).forEach((el, k) => { lot[places[k]] = el; });
+      }
+      lot.forEach((el, k) => el.style.setProperty('--rv-d', Math.min(k, 6) * 80 + 'ms'));
       void document.body.offsetWidth;
       lot.forEach((el, k) => {
         el.classList.add('rv-ok');
@@ -1457,7 +1686,7 @@
     // une rangée qui défile de côté (avis, galerie au téléphone) s'ouvre en entier dès qu'elle arrive :
     // ce qui est encore hors de l'écran est prêt quand on la fait glisser
     const rangee = el => {
-      const r = el.closest('.avis__scroller, .gallery');
+      const r = el.closest('.avis__scroller, .defile, .gallery');
       return r && r.scrollWidth > r.clientWidth + 4 ? r : null;
     };
     const rvIO = new IntersectionObserver(es => {

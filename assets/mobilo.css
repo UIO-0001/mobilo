@@ -500,18 +500,19 @@ html:not(.js) .est__price{white-space:normal}
 @media (min-width:640px){.points{grid-template-columns:1fr 1fr}}
 @media (min-width:960px){.about__grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(40px,5.5vw,104px)}}
 @media (max-width:959px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
-/* Accueil, « En action » : grandes photos en mosaïque (deux larges en diagonale) sur ordi */
-@media (min-width:960px){
-  .gallery--mosaique{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .gallery--mosaique li{aspect-ratio:4/5}
-  .gallery--mosaique li.is-large{grid-column:span 2;aspect-ratio:auto}
-}
-@media (min-width:640px) and (max-width:959px){.gallery--mosaique li{aspect-ratio:4/5}}
+/* Accueil, « En action » : une rangée de photos sur toute la largeur de l'écran, à leur format, qui défile toute seule
+   vers la droite (le script la copie et la fait boucler, voir .is-boucle ; sans lui, elle défile à la main). */
+.gallery-head__fin{display:flex;align-items:center;gap:14px 18px}
+.defile{overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.defile::-webkit-scrollbar{display:none}
+.defile:focus-visible{outline-offset:-3px}
+.gallery.gallery--defile{display:flex;gap:var(--gap);width:max-content;margin:0;padding:0 var(--edge);overflow:visible;scroll-snap-type:none}
+.gallery.gallery--defile li{flex:0 0 auto;height:clamp(280px,26vw,440px);aspect-ratio:auto;scroll-snap-align:none}
+.gallery.gallery--defile img{position:static;display:block;width:auto;height:100%}
 @media (max-width:639px){
   .gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1 * var(--gutter));padding:0 var(--gutter) 8px;scroll-padding-inline:var(--gutter)}
   .gallery::-webkit-scrollbar{display:none}
   .gallery li{flex:0 0 62%;scroll-snap-align:start}
-  .gallery--mosaique li{flex-basis:76%;aspect-ratio:4/5}
 }
 
 /* ============ Fin de page ============ */
@@ -731,6 +732,17 @@ html:not(.js) .est__price{white-space:normal}
 .review__name{font-weight:600;line-height:1.3}
 .review__meta{font-size:.875rem;color:var(--ink-3)}
 .avis__more{margin-top:clamp(20px,2.6vw,32px)}
+/* La rangée qui défile toute seule (classe posée par le script ; sans lui, elle défile à la main comme avant).
+   Les bords s'estompent dans le fond de la section : les avis y entrent et en sortent en douceur. */
+.sq[hidden]{display:none}
+.is-boucle{position:relative;overflow:hidden;scroll-snap-type:none;touch-action:pan-y;cursor:grab}
+.is-tire{cursor:grabbing;-webkit-user-select:none;user-select:none}
+.is-boucle > ul{will-change:transform}
+.is-boucle .review{scroll-snap-align:none}
+.is-boucle::before,.is-boucle::after{content:"";position:absolute;top:0;bottom:0;z-index:1;width:var(--edge);pointer-events:none}
+.is-boucle::before{left:0;background:linear-gradient(90deg,var(--mist),rgb(243 246 243 / 0))}
+.is-boucle::after{right:0;background:linear-gradient(270deg,var(--mist),rgb(243 246 243 / 0))}
+@media print{.is-boucle > ul{transform:none!important}.review--copie,.defile-copie{display:none!important}}
 
 /* ============ Questions fréquentes ============ */
 .faq{background:#fff}

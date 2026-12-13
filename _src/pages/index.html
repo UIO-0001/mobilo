@@ -189,7 +189,7 @@ apercu_desc: Aperçu du nouveau site du déménageur Mobilo, page d’accueil : 
 </section>
 
 <!-- ============ Équipe ============ -->
-<section class="sec about" id="about" aria-labelledby="about-title">
+<section class="sec about" id="about" aria-labelledby="about-title" data-action>
   <div class="wrap">
     <div class="about__grid">
       <div class="about__text">
@@ -216,15 +216,21 @@ apercu_desc: Aperçu du nouveau site du déménageur Mobilo, page d’accueil : 
 
     <div class="gallery-head" id="galerie">
       <h3 data-en="In action">En action</h3>
-      <a class="go" href="https://instagram.com/mobilo.co" target="_blank" rel="noopener" data-en="@mobilo.co on Instagram">@mobilo.co sur Instagram</a>
+      <div class="gallery-head__fin">
+        <a class="go" href="https://instagram.com/mobilo.co" target="_blank" rel="noopener" data-en="@mobilo.co on Instagram">@mobilo.co sur Instagram</a>
+        <button class="sq" type="button" data-pause hidden aria-controls="action-photos" aria-label="Arrêter le défilement des photos"><svg class="ico"><use href="#i-pause"/></svg></button>
+      </div>
     </div>
-    <ul class="gallery gallery--mosaique">
-      <li class="is-large"><div class="px" data-px="14"><img src="img/pickup-meubles.webp" width="1051" height="1400" loading="lazy" alt="Le pick-up blanc de Mobilo, logo sur la vitre arrière, chargé de meubles emballés devant des maisons en rangée." data-en-alt="Mobilo’s white pickup, logo on the rear window, loaded with wrapped furniture in front of row houses." style="object-position:50% 56%"></div></li>
-      <li><div class="px" data-px="14"><img src="img/equipe-camion.webp" width="791" height="1400" loading="lazy" alt="Un déménageur de Mobilo, pouce levé, dans un camion chargé de boîtes et de matelas." data-en-alt="A Mobilo mover giving a thumbs-up in a truck loaded with boxes and mattresses." style="object-position:50% 70%"></div></li>
-      <li><div class="px" data-px="14"><img src="img/camion-boites.webp" width="1055" height="1400" loading="lazy" alt="Boîtes et meubles emballés, bien empilés dans le camion." data-en-alt="Boxes and wrapped furniture neatly stacked in the truck."></div></li>
-      <li><div class="px" data-px="14"><img src="img/debarras-camion.webp" width="1058" height="1400" loading="lazy" alt="Le camion rempli de boîtes et de sacs lors d’un désencombrement." data-en-alt="The truck full of boxes and bags during a junk removal."></div></li>
-      <li><div class="px" data-px="14"><img src="img/pickup-divan.webp" width="1120" height="1400" loading="lazy" alt="Le pick-up blanc avec un divan attaché dans la boîte." data-en-alt="The white pickup with a couch strapped in the box." style="object-position:50% 62%"></div></li>
-      <li class="is-large"><div class="px" data-px="14"><img src="img/debarras-remorque.webp" width="1061" height="1400" loading="lazy" alt="Une remorque remplie de sacs de déchets, attachés avec des sangles." data-en-alt="A trailer full of garbage bags, secured with straps." style="object-position:50% 64%"></div></li>
+  </div>
+  <!-- Les photos défilent toutes seules vers la droite (le script copie la série et la fait boucler) ; sans script, à la main -->
+  <div class="defile" id="action-photos" data-defile="droite" tabindex="0" role="region" aria-label="Photos de Mobilo en action, à faire défiler avec les flèches" data-en-aria-label="Photos of Mobilo in action, scroll with the arrow keys">
+    <ul class="gallery gallery--defile">
+      <li><img src="img/pickup-meubles.webp" width="1051" height="1400" loading="lazy" alt="Le pick-up blanc de Mobilo, logo sur la vitre arrière, chargé de meubles emballés devant des maisons en rangée." data-en-alt="Mobilo’s white pickup, logo on the rear window, loaded with wrapped furniture in front of row houses." draggable="false"></li>
+      <li><img src="img/equipe-camion.webp" width="791" height="1400" loading="lazy" alt="Un déménageur de Mobilo, pouce levé, dans un camion chargé de boîtes et de matelas." data-en-alt="A Mobilo mover giving a thumbs-up in a truck loaded with boxes and mattresses." draggable="false"></li>
+      <li><img src="img/camion-boites.webp" width="1055" height="1400" loading="lazy" alt="Boîtes et meubles emballés, bien empilés dans le camion." data-en-alt="Boxes and wrapped furniture neatly stacked in the truck." draggable="false"></li>
+      <li><img src="img/debarras-camion.webp" width="1058" height="1400" loading="lazy" alt="Le camion rempli de boîtes et de sacs lors d’un désencombrement." data-en-alt="The truck full of boxes and bags during a junk removal." draggable="false"></li>
+      <li><img src="img/pickup-divan.webp" width="1120" height="1400" loading="lazy" alt="Le pick-up blanc avec un divan attaché dans la boîte." data-en-alt="The white pickup with a couch strapped in the box." draggable="false"></li>
+      <li><img src="img/debarras-remorque.webp" width="1061" height="1400" loading="lazy" alt="Une remorque remplie de sacs de déchets, attachés avec des sangles." data-en-alt="A trailer full of garbage bags, secured with straps." draggable="false"></li>
     </ul>
   </div>
 </section>
