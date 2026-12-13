@@ -1010,6 +1010,27 @@
   (() => {
     let mk = $('.speed .mk');
     if (!mk) return;
+    // Les quatre traits du logo : un seul tracé, dans le même SVG que la cabine, allongé de E unités vers la gauche
+    // (E = 126 : le logo tel quel). Pour chacun : haut, bout du trait, fin de la partie mince, et son décalage à gauche.
+    const TRAITS = [
+      [7, 301.5, 295, 35.4, 238.5, 219, 17.1, 0],
+      [46.1, 293.8, 287.4, 75, 225.4, 205.6, 56.4, 15.7],
+      [85.9, 285.5, 279.2, 114.8, 211.2, 191.8, 96.1, 31.5],
+      [125, 276.9, 270.4, 154.4, 198.2, 177.9, 135.8, 47.5]
+    ];
+    const n1 = v => Math.round(v * 10) / 10;
+    let dejaE = -1;
+    const tracer = largeur => {
+      const p = $('.mk__traits', mk);
+      if (!p || !(g.H > 1)) return;
+      const E = n1(Math.max(0, largeur / (g.H / 155.4) - 252));
+      if (E === dejaE && p.__mk === mk) return;
+      dejaE = E; p.__mk = mk;
+      p.setAttribute('d', TRAITS.map(([y0, a, b, y1, c, e, y2, dec]) => {
+        const x0 = n1(Math.min(175, 175 - E + dec));
+        return 'M' + n1(x0 + Math.min(2.3, 175 - x0)) + ' ' + y0 + 'H' + a + 'L' + b + ' ' + y1 + 'H' + c + 'L' + e + ' ' + y2 + 'H' + x0 + 'Z';
+      }).join(''));
+    };
     let etat = 'la';                 // la, depart, parti, retour
     let raf = 0, t0 = 0, duree = 1, attend = false;
     const g = { A: 0, W0: 0, C: 0, H: 1, bord: 0, fin: 0 };
@@ -1017,7 +1038,7 @@
       const sp = mk.parentElement;
       const r = sp.getBoundingClientRect();
       const hero = mk.closest('.hero');
-      g.H = mk.offsetHeight || 1;
+      g.H = mk.getBoundingClientRect().height || 1;
       const u = g.H / 155.4;          // une unité du dessin du logo
       g.A = r.width;                  // la place au bout des mots
       g.W0 = Math.min(g.A, 378 * u);  // le camion et ses traits, comme dans le logo
@@ -1029,10 +1050,11 @@
       mk.style.setProperty('--x', x.toFixed(1) + 'px');
       if (long == null) mk.style.removeProperty('--long');
       else mk.style.setProperty('--long', long.toFixed(1) + 'px');
+      tracer(long == null ? g.W0 : long);
     };
     const repos = () => {
       if (etat === 'parti') poser(g.bord + 4, g.W0);
-      else { mk.style.removeProperty('--x'); mk.style.removeProperty('--long'); }
+      else { mk.style.removeProperty('--x'); mk.style.removeProperty('--long'); tracer(g.W0); }
     };
     const image = now => {
       raf = 0;
@@ -1075,7 +1097,8 @@
     }
     const arreter = () => { if (raf) cancelAnimationFrame(raf); raf = 0; if (etat === 'depart') etat = 'parti'; if (etat === 'retour') etat = 'la'; };
     mesurer();
-    if (scrollY > 6 && !reduce.matches) { etat = 'parti'; mk.style.animation = 'none'; repos(); }
+    if (scrollY > 6 && !reduce.matches) { etat = 'parti'; mk.style.animation = 'none'; }
+    repos();
     addEventListener('scroll', decider, { passive: true });
     addEventListener('resize', () => { if (!raf) { mesurer(); repos(); } });
     Lang.suivre(() => {
@@ -1090,162 +1113,6 @@
     const moins = () => {
       arreter();
       if (reduce.matches) { etat = 'la'; repos(); } else decider();
-    };
-    if (reduce.addEventListener) reduce.addEventListener('change', moins);
-  })();
-
-  /* ---------- La carte des zones ----------
-     Une vraie carte de la région : l'eau vient des cartes CanVec de Ressources naturelles Canada (_src/carte/). Trois
-     camions Mobilo, vus de haut, y font leur tournée d'un endroit à l'autre. La route du trajet en cours apparaît en
-     pointillé ; le camion démarre doucement, ralentit dans les virages, tourne avec la route et freine avant de
-     s'arrêter (il traverse la rivière seulement sur les vrais ponts). À l'arrêt, il se tourne lentement vers son
-     prochain trajet. Ça ne roule que quand la carte est à l'écran et que l'onglet est visible. Moins de mouvement :
-     les camions restent garés. */
-  (() => {
-    const fig = $('[data-zmap]');
-    if (!fig) return;
-    const plan = $('.zmap__plan', fig);
-    const svg = $('.zmap__geo', fig);
-    const vb = svg && svg.viewBox && svg.viewBox.baseVal;
-    if (!plan || !vb || !vb.width) return;
-    // en unités de la carte (1 unité = 111 m) et en secondes
-    const VMAX = 30;      // vitesse de croisière
-    const VMIN = 7;       // jamais plus lent en roulant (un coin serré)
-    const ACC = 16;       // accélération au départ
-    const FREIN = 12;     // freinage avant l'arrêt
-    const VIRAGE = 30;    // plus le virage est serré, plus il ralentit (v² × courbure ≤ VIRAGE)
-    const PAS = 1.2;      // un point de la route toutes les 1,2 unités
-    const TOUR = 2 * Math.PI;
-    const ecart = a => a - TOUR * Math.floor((a + Math.PI) / TOUR);   // un angle ramené entre -π et π
-    const cap = (dx, dy) => Math.atan2(dy, dx);
-    // Chaque trajet est lu une fois : ses points, la direction de la route en chaque point, et l'heure où le camion y
-    // passe, d'après une vitesse permise par les virages, une accélération et un freinage réalistes.
-    const preparer = el => {
-      let long = 0;
-      try { long = el.getTotalLength(); } catch (e) { return null; }
-      if (!(long > 0)) return null;
-      const n = Math.max(6, Math.ceil(long / PAS)), ds = long / n;
-      const x = new Float64Array(n + 1), y = new Float64Array(n + 1), c = new Float64Array(n + 1);
-      const v = new Float64Array(n + 1), t = new Float64Array(n + 1);
-      for (let i = 0; i <= n; i++) { const q = el.getPointAtLength(i * ds); x[i] = q.x; y[i] = q.y; }
-      for (let i = 0; i <= n; i++) {
-        const a = Math.max(0, i - 2), b = Math.min(n, i + 2);
-        c[i] = cap(x[b] - x[a], y[b] - y[a]);
-      }
-      for (let i = 0; i <= n; i++) {
-        const a = Math.max(0, i - 3), b = Math.min(n, i + 3);
-        const k = a < i && i < b ? Math.abs(ecart(cap(x[b] - x[i], y[b] - y[i]) - cap(x[i] - x[a], y[i] - y[a]))) / ((b - a) * ds / 2) : 0;
-        v[i] = clamp(Math.sqrt(VIRAGE / Math.max(k, 1e-6)), VMIN, VMAX);
-      }
-      v[0] = 0;
-      for (let i = 1; i <= n; i++) v[i] = Math.min(v[i], Math.sqrt(v[i - 1] * v[i - 1] + 2 * ACC * ds));
-      v[n] = 0;
-      for (let i = n - 1; i >= 0; i--) v[i] = Math.min(v[i], Math.sqrt(v[i + 1] * v[i + 1] + 2 * FREIN * ds));
-      for (let i = 1; i <= n; i++) t[i] = t[i - 1] + 2 * ds / Math.max(v[i - 1] + v[i], .05);
-      return { el, n, x, y, c, t, de: el.dataset.de, a: el.dataset.a };
-    };
-    const legs = {};
-    $$('.zmap__leg', fig).forEach(el => {
-      const l = preparer(el);
-      if (l) (legs[el.dataset.camion] = legs[el.dataset.camion] || [])[+el.dataset.i] = l;
-    });
-    const lieux = {};
-    $$('.zmap__lieu', fig).forEach(li => { lieux[li.dataset.lieu] = li; });
-    const camions = $$('.zmap__camion', fig).map((el, n) => {
-      const l = (legs[el.dataset.camion] || []).filter(Boolean);
-      return { el, des: $('svg', el), l, n, i: Math.min(+el.dataset.depart || 0, Math.max(l.length - 1, 0)), phase: 'arret', t0: -n * 1300, j: 0, arrets: 0, px: 0, py: 0, h: 0, plan: null };
-    }).filter(k => k.l.length && k.des);
-    if (!camions.length) return;
-    let W = 0, H = 0;
-    const mesurer = () => { W = plan.clientWidth; H = plan.clientHeight; };
-    const poser = (k, px, py, h) => {
-      k.px = px; k.py = py; k.h = h;
-      const sx = W / vb.width, sy = H / vb.height;
-      k.el.style.transform = 'translate3d(' + ((px - vb.x) * sx).toFixed(1) + 'px,' + ((py - vb.y) * sy).toFixed(1) + 'px,0)';
-      // la carte garde ses proportions ; le calcul reste juste même si elle était étirée
-      const deg = Math.atan2(Math.sin(h) * sy, Math.cos(h) * sx) * 180 / Math.PI;
-      k.des.style.transform = 'rotate(' + deg.toFixed(1) + 'deg)';
-    };
-    // un camion garé à un endroit pousse un peu son nom, pour ne pas le cacher
-    const marquer = (li, d) => {
-      if (!li) return;
-      li.__n = Math.max(0, (li.__n || 0) + d);
-      li.classList.toggle('is-la', li.__n > 0);
-    };
-    const arriver = li => {
-      if (!li) return;
-      li.classList.toggle('is-arrive', false);
-      void li.offsetWidth;
-      li.classList.toggle('is-arrive', true);
-      setTimeout(() => li.classList.toggle('is-arrive', false), 1200);
-    };
-    const garer = () => camions.forEach((k, n) => {
-      if (!n) Object.keys(lieux).forEach(c => { lieux[c].__n = 0; lieux[c].classList.toggle('is-la', false); });
-      const leg = k.l[k.i];
-      marquer(lieux[leg.de], 1);
-      k.plan = null;
-      poser(k, leg.x[0], leg.y[0], leg.c[0]);
-    });
-    const doux = f => .5 - .5 * Math.cos(Math.PI * f);
-    // À l'arrêt : un moment sur place, puis il se tourne vers son prochain trajet (plus le tour est grand, plus il prend
-    // son temps) et repart.
-    const planifier = k => {
-      const leg = k.l[k.i];
-      const dh = ecart(leg.c[0] - k.h);
-      const tour = 380 + 680 * Math.abs(dh) / Math.PI;
-      const pause = 1400 + ((k.i * 5 + k.n * 3 + k.arrets) % 7) * 170;
-      k.plan = { h0: k.h, dh, tour, pause: Math.max(pause, tour + 700) };
-    };
-    const etape = (k, t) => {
-      const leg = k.l[k.i];
-      if (k.phase === 'arret') {
-        if (!k.plan) planifier(k);
-        const p = k.plan, e = t - k.t0;
-        const f = clamp((e - (p.pause - p.tour - 150)) / p.tour, 0, 1);
-        if (f > 0) poser(k, k.px, k.py, p.h0 + p.dh * doux(f));
-        if (e < p.pause) return;
-        k.phase = 'route'; k.t0 = t; k.j = 0; k.plan = null;
-        leg.el.classList.toggle('is-actif', true);
-        marquer(lieux[leg.de], -1);
-      }
-      const e = (t - k.t0) / 1000;
-      while (k.j < leg.n && leg.t[k.j + 1] <= e) k.j++;
-      if (k.j >= leg.n) {
-        poser(k, leg.x[leg.n], leg.y[leg.n], leg.c[leg.n]);
-        leg.el.classList.toggle('is-actif', false);
-        arriver(lieux[leg.a]);
-        marquer(lieux[leg.a], 1);
-        k.i = (k.i + 1) % k.l.length; k.arrets++; k.phase = 'arret'; k.t0 = t;
-        return;
-      }
-      const j = k.j, f = (e - leg.t[j]) / (leg.t[j + 1] - leg.t[j]);
-      poser(k, leg.x[j] + (leg.x[j + 1] - leg.x[j]) * f, leg.y[j] + (leg.y[j + 1] - leg.y[j]) * f, leg.c[j] + ecart(leg.c[j + 1] - leg.c[j]) * f);
-    };
-    // une horloge qui n'avance que pendant que la carte roule : en revenant, chacun reprend où il était
-    let raf = 0, vu = false, horloge = 0, avant = 0;
-    const boucle = now => {
-      raf = 0;
-      if (!vu || document.hidden || reduce.matches) { avant = 0; return; }
-      if (avant) horloge += Math.min(now - avant, 60);
-      avant = now;
-      camions.forEach(k => etape(k, horloge));
-      raf = requestAnimationFrame(boucle);
-    };
-    const lancer = () => { if (!raf && vu && !document.hidden && !reduce.matches) raf = requestAnimationFrame(boucle); };
-    const replacer = () => { mesurer(); camions.forEach(k => poser(k, k.px, k.py, k.h)); };
-    mesurer();
-    garer();
-    if ('ResizeObserver' in window) new ResizeObserver(replacer).observe(plan); else addEventListener('resize', replacer);
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(es => { vu = es[es.length - 1].isIntersecting; if (vu) lancer(); }, { rootMargin: '60px 0px' }).observe(fig);
-    } else { vu = true; lancer(); }
-    document.addEventListener('visibilitychange', lancer);
-    const moins = () => {
-      if (reduce.matches) {
-        $$('.zmap__leg.is-actif', fig).forEach(el => el.classList.toggle('is-actif', false));
-        camions.forEach(k => { k.phase = 'arret'; k.t0 = horloge; });
-        garer();
-      } else lancer();
     };
     if (reduce.addEventListener) reduce.addEventListener('change', moins);
   })();

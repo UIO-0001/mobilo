@@ -6,8 +6,6 @@
   ouvert – Canada. Le masque d'eau (4 tuiles PNG assemblées, voir LISEZMOI.md) est tracé en contours lissés.
 - Les villes : coordonnées de la Base de données toponymiques du Canada (geogratis), sauf Ottawa (centre-ville) et
   Nepean (Centrepointe), placés au cœur de ce que les gens appellent ainsi.
-- Les trajets des camions : des courbes douces qui passent par les vrais ponts (Champlain, du Portage,
-  Macdonald-Cartier) ; le script vérifie qu'aucun trajet ne traverse la rivière des Outaouais ailleurs.
 
 - La petite carte « longue distance » (Québec et Ontario) : Natural Earth 1/50 000 000, domaine public
   (ne_50m_admin_1_states_provinces_lakes.geojson), dans _src/gabarits/carte-loin.html.
@@ -58,60 +56,9 @@ LIEUX = {
     'orleans': ('Orléans', 45.4728, -75.5217, 's', False),
     'rockland': ('Rockland', 45.5458, -75.2923, 's', False),
 }
-# Les ponts sur la rivière des Outaouais (Base de données toponymiques ; deux points, un sur chaque rive).
-PONTS = {
-    'champlain': [(45.4113, -75.7620), (45.3978, -75.7572)],
-    'portage': [(45.4268, -75.7160), (45.4198, -75.7125)],
-    'macdonald': [(45.4415, -75.7068), (45.4335, -75.6990)],
-    # et sur la rivière Gatineau
-    'alonzo-wright': [(45.4871, -75.7487)],
-    'lady-aberdeen': [(45.4569, -75.7008)],
-    # et sur le ruisseau de la Brasserie, à Hull (boulevard des Allumettières)
-    'allumettieres': [(45.4445, -75.7228)],
-}
-
-L = LIEUX
 
 
-def p(k):
-    return (L[k][1], L[k][2])
-
-
-# Les camions : chacun fait sa boucle, d'un endroit à l'autre (points de passage en lat, lon).
-CAMIONS = {
-    'a': [
-        [p('aylmer'), (45.4030, -75.7950), *PONTS['champlain'], (45.3745, -75.7700), (45.3400, -75.8300), p('kanata')],
-        [p('kanata'), (45.3360, -75.8300), p('nepean')],
-        [p('nepean'), (45.3700, -75.7620), *PONTS['champlain'][::-1], (45.4280, -75.7560), p('hull')],
-        [p('hull'), (45.4300, -75.7900), (45.4110, -75.8200), p('aylmer')],
-    ],
-    'b': [
-        [p('ottawa'), (45.4320, -75.6400), (45.4520, -75.5750), p('orleans')],
-        [p('orleans'), (45.4950, -75.4400), (45.5100, -75.3600), (45.5320, -75.3000), p('rockland')],
-        [p('rockland'), (45.4900, -75.3600), (45.4400, -75.4900), (45.4100, -75.6000), p('ottawa')],
-        [p('ottawa'), *PONTS['portage'][::-1], (45.4350, -75.7300), p('hull')],
-        [p('hull'), (45.4460, -75.7150), *PONTS['lady-aberdeen'], (45.4700, -75.6800), p('gatineau')],
-        [p('gatineau'), (45.4700, -75.6800), *PONTS['lady-aberdeen'], (45.4480, -75.7080), *PONTS['macdonald'], p('ottawa')],
-    ],
-    'c': [
-        [p('buckingham'), (45.5850, -75.5500), (45.5700, -75.7000), p('cantley')],
-        [p('cantley'), (45.5250, -75.7550), (45.4950, -75.7350), p('chelsea')],
-        [p('chelsea'), (45.4930, -75.7700), *PONTS['alonzo-wright'], (45.4850, -75.7100), p('gatineau')],
-        [p('gatineau'), (45.5050, -75.5500), (45.5400, -75.4550), (45.5800, -75.4350), p('buckingham')],
-    ],
-}
-DEPART = {'a': 0, 'b': 3, 'c': 0}
-# Un camion Mobilo vu de haut, l'avant vers la droite (le script le tourne avec la route) : la caisse verte avec les
-# quatre traits du logo sur le toit, la cabine plus claire, son pare-brise et ses rétroviseurs.
-CAMION_DE_HAUT = ('<svg viewBox="0 0 40 18" focusable="false">'
-                  '<rect x=".5" y=".5" width="27.6" height="17" rx="2.4" fill="#2C6035" stroke="#fff"/>'
-                  '<path d="M4.2 4.6h19.4M6.4 7.6h17.2M8.6 10.5h15M10.8 13.4h12.8" stroke="#fff" stroke-opacity=".55" stroke-width="1.15" stroke-linecap="round"/>'
-                  '<path d="M29 2.6h6.2a4.3 4.3 0 0 1 4.3 4.3v4.2a4.3 4.3 0 0 1-4.3 4.3H29z" fill="#4A8551" stroke="#fff"/>'
-                  '<rect x="34.6" y="4.5" width="2.7" height="9" rx="1.2" fill="#D9EADC"/>'
-                  '<rect x="32.4" y=".9" width="2.4" height="2.2" rx=".7" fill="#2C6035" stroke="#fff" stroke-width=".6"/>'
-                  '<rect x="32.4" y="14.9" width="2.4" height="2.2" rx=".7" fill="#2C6035" stroke="#fff" stroke-width=".6"/>'
-                  '</svg>')
-TEL = {'buckingham': 'o', 'hull': 'n'}   # sur un téléphone, ces étiquettes changent de côté   # la boucle de chaque camion commence à ce trajet
+TEL = {'buckingham': 'o', 'hull': 'n'}   # sur un téléphone, ces étiquettes changent de côté
 
 
 def lire_masque(chemin):
@@ -188,21 +135,6 @@ def sgn(s):
     return s if s.startswith('-') else ' ' + s
 
 
-def catmull(pts, pas=16):
-    """Courbe douce qui passe par tous les points (Catmull-Rom centripète simplifiée) → liste de points."""
-    pts = [np.array(q, dtype=float) for q in pts]
-    ext = [pts[0] * 2 - pts[1]] + pts + [pts[-1] * 2 - pts[-2]]
-    out = []
-    for i in range(1, len(ext) - 2):
-        p0, p1, p2, p3 = ext[i - 1], ext[i], ext[i + 1], ext[i + 2]
-        for k in range(pas):
-            t = k / pas
-            t2, t3 = t * t, t * t * t
-            out.append(.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3))
-    out.append(pts[-1])
-    return np.array(out)
-
-
 def bezier_d(pts):
     """Les mêmes points en courbes de Bézier (une par segment), pour un chemin SVG léger."""
     pts = [np.array(q, dtype=float) for q in pts]
@@ -214,32 +146,6 @@ def bezier_d(pts):
         c2 = p2 - (p3 - p1) / 6
         d += 'C%.1f,%.1f %.1f,%.1f %.1f,%.1f' % (*c1, *c2, *p2)
     return d
-
-
-def verifier_trajet(cle, i, pts_xy, eau, taille):
-    """Aucun trajet ne traverse une étendue d'eau large de plus de 300 m, sauf sur un pont."""
-    w, h = taille
-    courbe = catmull(pts_xy, pas=60)
-    ponts = [np.array([X(lo), Y(la)]) for v in PONTS.values() for (la, lo) in v]
-    run, run_debut, erreurs = 0.0, None, []
-    for k in range(1, len(courbe)):
-        a, b = courbe[k - 1], courbe[k]
-        lon = LON0 + b[0] / (1000 * COS)
-        lat = LAT1 - b[1] / 1000
-        c = int((lon - LON0) / (LON1 - LON0) * w / 2)
-        r = int((LAT1 - lat) / (LAT1 - LAT0) * h / 2)
-        mouille = bool(eau[r, c])
-        if mouille:
-            run += float(np.linalg.norm(b - a))
-            if run_debut is None:
-                run_debut = b
-        else:
-            if run > 2.7:   # 1 unité = 111 m
-                pres = min(np.linalg.norm(run_debut - q) for q in ponts)
-                if pres > 6:
-                    erreurs.append('%s/%d : %.0f m d’eau traversés hors d’un pont près de (%.4f, %.4f)' % (cle, i, run * 111, lat, lon))
-            run, run_debut = 0.0, None
-    return erreurs
 
 
 def ligne_riviere(eau, taille, lon_a, lon_b, lat_n, lat_s):
@@ -279,17 +185,6 @@ def main():
     taille = (5860, 4260)
     d_eau = ''.join(d_relatif(c) for c in chemins)
 
-    erreurs = []
-    trajets_svg = []
-    for cle, legs in CAMIONS.items():
-        for i, leg in enumerate(legs):
-            xy = [(X(lo), Y(la)) for (la, lo) in leg]
-            erreurs += verifier_trajet(cle, i, xy, eau, taille)
-            trajets_svg.append('<path class="zmap__leg" data-camion="%s" data-i="%d" data-de="%s" data-a="%s" d="%s"/>' % (
-                cle, i, cle_lieu(leg[0]), cle_lieu(leg[-1]), bezier_d(xy)))
-    if erreurs:
-        raise SystemExit('Trajets à revoir :\n' + '\n'.join(erreurs))
-
     riv = ligne_riviere(eau, taille, -75.640, -75.445, 45.53, 45.44)
     km10 = 10 / 0.111 / VB[2]   # 10 km, en part de la largeur de la carte
 
@@ -305,7 +200,6 @@ def main():
 
     tel_l = (X(VUE_TEL['o']) - VB[0]) / VB[2]
     tel_w = (X(VUE_TEL['e']) - X(VUE_TEL['o'])) / VB[2]
-    camions = ''.join('<span class="zmap__camion" data-camion="%s" data-depart="%d">%s</span>' % (c, DEPART[c], CAMION_DE_HAUT) for c in CAMIONS)
 
     html = f'''<!-- Fabriqué par _src/carte/construire_carte.py : ne pas modifier à la main. -->
 <figure class="zmap" data-zmap style="--km10:{km10:.4f};--tel-l:{tel_l:.4f};--tel-w:{tel_w:.4f};--ratio:{VB[2]:.1f} / {VB[3]:.1f};--ratio-tel:{VB[2] * tel_w:.1f} / {VB[3]:.1f}">
@@ -315,12 +209,10 @@ def main():
         <path class="zmap__eau" fill-rule="evenodd" d="{d_eau}"/>
         <path id="zmap-riv" class="zmap__rivligne" d="{riv}"/>
         <text class="zmap__riv" dy=".34em"><textPath href="#zmap-riv" startOffset="50%" text-anchor="middle" data-en="Ottawa River">Rivière des Outaouais</textPath></text>
-        <g class="zmap__legs">{''.join(trajets_svg)}</g>
       </svg>
       {prov('qc', 45.606, -75.595, 'Québec', 'Quebec')}
       {prov('on', 45.338, -75.470, 'Ontario', 'Ontario')}
       <ul class="zmap__lieux" aria-hidden="true">{''.join(lieux)}</ul>
-      {camions}
     </div>
     <span class="zmap__echelle" aria-hidden="true"><i></i>10&nbsp;km</span>
   </div>
@@ -381,13 +273,6 @@ def carte_loin(chemin):
             f'<path class="loin__qc" d="{d_poly(formes["Québec"])}"/>'
             f'<circle class="loin__halo" cx="{gx:.0f}" cy="{gy:.0f}" r="27"/>'
             f'<circle class="loin__point" cx="{gx:.0f}" cy="{gy:.0f}" r="12"/></svg>')
-
-
-def cle_lieu(pt):
-    for k, v in LIEUX.items():
-        if abs(v[1] - pt[0]) < 1e-6 and abs(v[2] - pt[1]) < 1e-6:
-            return k
-    return ''
 
 
 if __name__ == '__main__':

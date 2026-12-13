@@ -163,14 +163,11 @@ input,textarea{caret-color:var(--green)}
 .menu__cta .btn{padding:0 12px}
 
 /* ============ Le camion du logo (cabine + caisse en quatre traits) ============ */
-/* --mk-h : hauteur du camion. --u : une unité du dessin d’origine (155,4 u de haut ; 252 u de long sans les traits, 378 u avec). */
+/* --mk-h : hauteur du camion. --u : une unité du dessin d’origine (155,4 u de haut ; 252 u de long sans les traits, 378 u avec).
+   Le SVG fait 252 u (la cabine et le bout des traits) ; ses quatre traits (.mk__traits) sont un seul tracé qui déborde à
+   gauche jusqu’au bout de .mk : le script les allonge en même temps que .mk, sans aucune jonction entre deux formes. */
 .mk{--u:calc(var(--mk-h) / 155.4);position:relative;display:block;height:var(--mk-h);color:var(--mark)}
 .mk svg{position:absolute;right:0;top:0;width:calc(252 * var(--u));height:var(--mk-h);fill:currentColor;overflow:visible}
-.mk i{position:absolute;right:calc(251 * var(--u));height:calc(10.3 * var(--u));background:currentColor;clip-path:polygon(calc(2.3 * var(--u)) 0,100% 0,100% 100%,0 100%)}
-.mk i:nth-of-type(1){top:0;left:0}
-.mk i:nth-of-type(2){top:calc(39.1 * var(--u));left:calc(15.7 * var(--u))}
-.mk i:nth-of-type(3){top:calc(78.9 * var(--u));left:calc(31.5 * var(--u))}
-.mk i:nth-of-type(4){top:calc(118 * var(--u));left:calc(47.5 * var(--u))}
 
 /* ============ Haut de page ============ */
 .hero{position:relative;isolation:isolate;overflow:hidden;overflow:clip;color:#fff;background:var(--night);
@@ -536,6 +533,9 @@ html:not(.js) .est__price{white-space:normal}
 .end__copy a{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-underline-offset:.2em}
 .end__copy a:hover{text-decoration-color:#fff}
 @media (min-width:960px){.end__grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(40px,5.5vw,104px);align-items:end}}
+/* Ordi et tablette : la dernière ligne du pied (« Site par Agence UIO ») s’arrête avant le bouton du clavardage, posé
+   dans le coin en bas à droite (82 px du bord, plus un peu d’air). Au téléphone, le texte passe déjà à la ligne avant lui. */
+@media (min-width:640px){.end__foot{padding-right:max(0px,calc(104px - max(var(--gutter),(100vw - var(--maxw)) / 2)))}}
 @media (max-width:759px){.end{padding-bottom:calc(96px + env(safe-area-inset-bottom))}}
 
 /* ============ Barre d’appel fixe (téléphone) : une vraie barre, pleine largeur ============ */
@@ -680,8 +680,6 @@ html:not(.js) .est__price{white-space:normal}
 .zmap__eau{fill:#C9DCE0;stroke:#AFC7CD;stroke-width:1px;vector-effect:non-scaling-stroke;stroke-linejoin:round}
 .zmap__rivligne{fill:none;stroke:none}
 .zmap__riv{font-size:6.6px;font-style:italic;font-weight:500;letter-spacing:.16em;fill:#56767E}
-.zmap__leg{fill:none;stroke:var(--green-logo);stroke-width:2.4px;stroke-linecap:round;stroke-dasharray:0 6;vector-effect:non-scaling-stroke;opacity:0;transition:opacity .45s var(--ease)}
-.zmap__leg.is-actif{opacity:.9}
 .zmap__lieux{list-style:none;margin:0;padding:0}
 .zmap__lieu{position:absolute;left:var(--x);top:var(--y);width:0;height:0;font-size:.8125rem;font-weight:600;line-height:1;color:var(--ink-2)}
 .zmap__lieu i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--green),0 1px 3px rgba(15,27,19,.22)}
@@ -694,20 +692,10 @@ html:not(.js) .est__price{white-space:normal}
 .zmap__lieu[data-cote="o"] span{right:11px;top:0;transform:translateY(-50%)}
 .zmap__lieu.is-main[data-cote="n"] span{bottom:12px}
 .zmap__lieu.is-main[data-cote="s"] span{top:12px}
-.zmap__lieu span{transition:transform .4s var(--ease)}
-.zmap__lieu.is-la[data-cote="n"] span{transform:translate(-50%,-10px)}
-.zmap__lieu.is-la[data-cote="s"] span{transform:translate(-50%,9px)}
-.zmap__lieu.is-la[data-cote="e"] span{transform:translate(10px,-50%)}
-.zmap__lieu.is-la[data-cote="o"] span{transform:translate(-10px,-50%)}
-.zmap__lieu i::after{content:"";position:absolute;inset:-7px;border-radius:50%;box-shadow:0 0 0 2px var(--green-logo);opacity:0;transform:scale(.4)}
-.zmap__lieu.is-arrive i::after{animation:zmap-arrive 1.1s var(--ease)}
-@keyframes zmap-arrive{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(1.5)}}
 .zmap__prov{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);font-size:.6875rem;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:#5F6F63;white-space:nowrap;text-shadow:0 0 2px var(--terre),0 0 3px var(--terre),0 0 5px var(--terre)}
 .zmap__echelle{position:absolute;right:14px;bottom:11px;z-index:1;width:calc(var(--km10) * 100%);padding-top:7px;font-size:.6875rem;font-weight:600;line-height:1;color:var(--ink-3);text-align:right;text-shadow:0 0 2px var(--terre),0 0 4px var(--terre)}
 .zmap__echelle i{position:absolute;left:0;right:0;top:0;height:4px;border:1.5px solid var(--ink-3);border-top:0}
 /* Le camion vu de haut : le script place la boîte (son centre sur la route) et tourne le dessin ; l’ombre reste vers le bas. */
-.zmap__camion{position:absolute;left:0;top:0;z-index:2;width:36px;height:16.2px;margin:-8.1px 0 0 -18px;pointer-events:none;transform:translate3d(-200px,-200px,0);will-change:transform;filter:drop-shadow(0 1.5px 1.5px rgba(15,27,19,.3))}
-.zmap__camion svg{display:block;width:100%;height:100%;overflow:visible}
 .zmap__credit{margin:10px 0 0;font-size:.75rem;line-height:1.4;color:var(--ink-3)}
 @media (min-width:960px){.zmap__credit{text-align:right}}
 @media (max-width:639px){
@@ -718,12 +706,8 @@ html:not(.js) .est__price{white-space:normal}
   .zmap__lieu{font-size:.75rem}
   .zmap__lieu.is-main{font-size:.9375rem}
   .zmap__lieu[data-tel="o"] span{left:auto;right:11px;top:0;bottom:auto;transform:translateY(-50%)}
-  .zmap__lieu.is-la[data-tel="o"] span{transform:translate(-10px,-50%)}
   .zmap__lieu[data-tel="n"] span{left:0;right:auto;top:auto;bottom:10px;transform:translateX(-50%)}
-  .zmap__lieu.is-la[data-tel="n"] span{transform:translate(-50%,-10px)}
-  .zmap__camion{width:29px;height:13px;margin:-6.5px 0 0 -14.5px}
 }
-@media (prefers-reduced-motion:reduce){.zmap__leg,.zmap__lieu span{transition:none}.zmap__lieu.is-arrive i::after{animation:none}}
 
 /* ============ Avis ============ */
 .avis{background:var(--mist);overflow:hidden}

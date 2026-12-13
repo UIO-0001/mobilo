@@ -2,7 +2,7 @@
 
 `construire_carte.py` fabrique deux morceaux de page :
 
-- `_src/gabarits/carte-zones.html` : la carte de la région (eau, villes, trajets des 3 camions) ;
+- `_src/gabarits/carte-zones.html` : la carte de la région (eau, nom de la rivière, villes) ;
 - `_src/gabarits/carte-loin.html` : la petite carte Québec-Ontario à côté de « Longue distance ».
 
 Ne pas modifier ces deux fichiers à la main : changer le script, puis le relancer, puis `python3 _src/construire.py`.
@@ -32,9 +32,7 @@ Ne pas modifier ces deux fichiers à la main : changer le script, puis le relanc
 
 2. **Les villes** : Base de données toponymiques du Canada (`https://geogratis.gc.ca/services/geoname/fr/geonames.json?q=…&province=24`
    pour le Québec, `35` pour l'Ontario). Ottawa est placé au centre-ville et Nepean à Centrepointe.
-3. **Les ponts** : même base (Champlain, du Portage, Macdonald-Cartier, Alonzo-Wright, Lady-Aberdeen). Le script refuse
-   tout trajet qui traverse plus de 300 m d'eau ailleurs qu'à un pont.
-4. **Québec et Ontario en petit** : Natural Earth, `ne_50m_admin_1_states_provinces_lakes.geojson` (domaine public).
+3. **Québec et Ontario en petit** : Natural Earth, `ne_50m_admin_1_states_provinces_lakes.geojson` (domaine public).
 
 ## Relancer
 
@@ -44,5 +42,4 @@ python3 _src/carte/construire_carte.py masque-eau.npy ne_50m_admin_1_states_prov
 python3 _src/construire.py
 ```
 
-Dans la page, `assets/mobilo.js` (« La carte des zones ») fait rouler les camions : seulement quand la carte est à
-l'écran et que l'onglet est visible ; avec « moins de mouvement », ils restent garés.
+La carte ne bouge pas : aucun script ne s'en sert (les camions qui y roulaient ont été retirés le 13 décembre 2026).
