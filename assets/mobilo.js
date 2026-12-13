@@ -587,27 +587,49 @@
   })() : null;
 
   /* ---------- La remorque en 3D (assets/remorque3d.js, environ 150 Ko compressés) ----------
-     Chargée seulement quand l’estimateur de désencombrement arrive à l’écran, jamais sans WebGL ni avec
-     « économie de données ». En attendant (ou sans 3D), le dessin reste ; l’étiquette du niveau ne change pas. */
+     Jamais sans WebGL ni avec « économie de données ». Quand la 3D va venir (classe r3d posée sur <html> dès
+     le <head>), l’ancien dessin 2D ne se montre jamais : une image de ce même rendu (img/remorque-3d*.webp)
+     tient sa place, puis la 3D vient en fondu par-dessus dès sa première image. Le script se charge à
+     l’approche de la remorque, l’image un peu avant. Si la 3D ne peut pas venir, le dessin revient. */
   const Rig3D = (() => {
-    if (!rigEl || !('IntersectionObserver' in window)) return null;
+    const html = document.documentElement;
+    const sans3D = () => { html.classList.remove('r3d'); return null; };
+    if (!rigEl || !('IntersectionObserver' in window)) return sans3D();
     const cx = navigator.connection;
-    if (cx && cx.saveData) return null;
+    if (cx && cx.saveData) return sans3D();
     try {
       const essai = document.createElement('canvas');
       const gl = essai.getContext('webgl2') || essai.getContext('webgl');
-      if (!gl) return null;
+      if (!gl) return sans3D();
       const perdre = gl.getExtension('WEBGL_lose_context');
       if (perdre) perdre.loseContext();
-    } catch (_) { return null; }
+    } catch (_) { return sans3D(); }
+    html.classList.add('r3d');
+    const affiche = $('.rig__affiche img', rigEl);
     let ctrl = null, demande = false;
     const brancher = () => {
       const R3 = window.MobiloRemorque3D;
-      if (!R3) return;
-      R3.monter(rigEl, { niveau: Rig.level, reduit: reduce.matches, perdu: () => { ctrl = null; rigEl.classList.remove('is-3d'); } })
-        .then(c => { if (!c) return; ctrl = c; requestAnimationFrame(() => rigEl.classList.add('is-3d')); })
-        .catch(() => {});
+      if (!R3) { sans3D(); return; }
+      R3.monter(rigEl, {
+        niveau: Rig.level,
+        reduit: reduce.matches,
+        // l’image était déjà là : la remorque est à sa place, elle ne pivote pas en arrivant
+        arrivee: !(affiche && affiche.complete && affiche.naturalWidth),
+        pret: () => rigEl.classList.add('is-3d'),
+        perdu: () => { ctrl = null; rigEl.classList.remove('is-3d'); sans3D(); }
+      })
+        .then(c => { if (c) ctrl = c; else sans3D(); })
+        .catch(() => sans3D());
     };
+    // l’image d’attente se charge un peu avant (aussi quand le panneau est encore caché, à l’accueil)
+    if (affiche) {
+      const pres = new IntersectionObserver(es => {
+        if (!es.some(e => e.isIntersecting)) return;
+        pres.disconnect();
+        affiche.loading = 'eager';
+      }, { rootMargin: '1400px 0px' });
+      pres.observe(rigEl.closest('[data-est]') || rigEl);
+    }
     const io = new IntersectionObserver(es => {
       if (demande || !es.some(e => e.isIntersecting)) return;
       demande = true;
@@ -616,8 +638,9 @@
       s.src = 'assets/remorque3d.js';
       s.async = true;
       s.onload = brancher;
+      s.onerror = sans3D;
       document.head.appendChild(s);
-    }, { rootMargin: '300px 0px' });
+    }, { rootMargin: '900px 0px' });
     io.observe(rigEl);
     return { niveau: (L, anime) => { if (ctrl) ctrl.niveau(L, anime); } };
   })();

@@ -25,12 +25,14 @@
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" href="favicon-192.png">
 <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/mobilo.css?v=c26c3b80">
+<link rel="stylesheet" href="assets/mobilo.css?v=e7399c16">
 <script>
 /* Langue : ?lang=en ou ?lang=fr dans l'adresse, sinon le dernier choix du visiteur, sinon la langue du navigateur. */
 (function (d) {
   var h = d.documentElement, l = null;
   h.classList.add('js');
+  /* Remorque 3D attendue : l'ancien dessin de l'estimateur ne s'affiche pas (assets/mobilo.js enlève la classe si la 3D ne peut pas venir). */
+  try { if (window.WebGLRenderingContext && window.IntersectionObserver && !(navigator.connection && navigator.connection.saveData)) h.classList.add('r3d'); } catch (e) {}
   try { l = new URLSearchParams(location.search).get('lang'); } catch (e) {}
   if (l !== 'en' && l !== 'fr') { l = null; try { l = localStorage.getItem('mobilo-langue'); } catch (e) {} }
   if (l !== 'en' && l !== 'fr') l = (navigator.language || 'fr').toLowerCase().indexOf('en') === 0 ? 'en' : 'fr';
@@ -38,7 +40,7 @@
   if (l === 'en') { h.classList.add('en-attente'); setTimeout(function () { h.classList.remove('en-attente'); }, 1500); }
 })(document);
 </script>
-<script src="assets/mobilo.js?v=aedf0144" defer></script>
+<script src="assets/mobilo.js?v=ec657376" defer></script>
 </head>
 <body>
 
@@ -399,6 +401,7 @@
     <path d="M291 176C295 174 302 173.3 310 173.3H400C408 173.3 415 174 419 176" stroke="#fff" stroke-opacity=".7" fill="none"/>
   </g>
 </svg>
+          <picture class="rig__affiche" aria-hidden="true"><source media="(max-width:559px)" srcset="img/remorque-3d-tel.webp"><img src="img/remorque-3d.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" draggable="false"></picture>
           <span class="rig__tag num" aria-hidden="true"><span data-gauge-num>50&nbsp;%</span></span>
         </div>
       </div>

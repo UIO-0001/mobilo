@@ -862,8 +862,14 @@ input[type="date"].input{-webkit-appearance:none;appearance:none;min-width:0}
 .rig__3d.is-tire{cursor:grabbing}
 .rig.is-3d .rig__3d{opacity:1}
 .rig__svg > :not(defs){transition:opacity .5s var(--ease)}
-.rig.is-3d .rig__svg > :not(defs){opacity:0}
-.rig.is-3d .rig__tag{z-index:2;left:10px;top:8px;bottom:auto;transform:none}
+/* 3D attendue (classe r3d sur <html>, posée dès le <head>) : l’ancien dessin ne se montre jamais ; l’image du
+   même rendu 3D tient sa place, puis se cache une fois le canevas venu en fondu par-dessus. */
+.rig__affiche{display:none}
+.r3d .rig__affiche{display:block;position:absolute;inset:0;z-index:0;pointer-events:none}
+.rig__affiche img{display:block;width:100%;height:100%}
+.rig.is-3d .rig__affiche{visibility:hidden;transition:visibility 0s .6s}
+.r3d .rig__svg > :not(defs),.rig.is-3d .rig__svg > :not(defs){opacity:0}
+.r3d .rig__tag,.rig.is-3d .rig__tag{z-index:2;left:10px;top:8px;bottom:auto;transform:none}
 .rig__dim{margin-top:10px;font-size:.875rem;color:var(--ink-3)}
 
 /* ============ Pied : liens vers les pages ============ */

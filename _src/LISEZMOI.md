@@ -52,8 +52,9 @@ L'estimateur de désencombrement montre la vraie remorque de Mobilo en 3D (noire
     cd _src/remorque3d
     npm ci
     node construire.mjs
+    node affiches.mjs
 
-`assets/mobilo.js` ne charge ce fichier que lorsque l'estimateur de désencombrement est à l'écran (jamais sur un appareil sans WebGL ni en mode économie de données). En attendant, ou s'il ne peut pas se charger, le dessin de la remorque reste. Les objets de chaque niveau (« 1 meuble » à « Pleine ») sont dans `construireCharge()`.
+`assets/mobilo.js` charge ce fichier à l'approche de l'estimateur de désencombrement (jamais sur un appareil sans WebGL ni en mode économie de données). En attendant, l'ancien dessin de la remorque ne se montre pas : une image du même rendu 3D tient sa place (`img/remorque-3d.webp` sur ordinateur, `img/remorque-3d-tel.webp` sur téléphone), puis la 3D vient en fondu par-dessus sans que rien ne bouge. `affiches.mjs` refait ces deux images avec le vrai site (il faut Playwright avec Chromium) : à relancer après chaque changement du modèle ou de la vitrine. Sans WebGL, ou si la 3D ne peut pas se charger, le dessin revient. Les objets de chaque niveau (« 1 meuble » à « Pleine ») sont dans `construireCharge()`.
 
 ## Le carton du clavardage
 

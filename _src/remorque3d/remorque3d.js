@@ -1,14 +1,15 @@
 /* La remorque de Mobilo en 3D (estimateur de désencombrement).
    Source : _src/remorque3d/remorque3d.js → assets/remorque3d.js (node construire.mjs, voir _src/LISEZMOI.md).
-   Chargée par assets/mobilo.js seulement quand l'estimateur de désencombrement est à l'écran ; sans WebGL,
-   le dessin de la remorque reste. Unités : le pied (la remorque fait 16 × 7 × 4 pi).
+   Chargée par assets/mobilo.js quand l'estimateur de désencombrement approche de l'écran ; en attendant, une
+   image de ce même rendu (img/remorque-3d*.webp, faite par affiches.mjs) tient sa place, et la 3D vient en fondu
+   par-dessus. Sans WebGL, le dessin de la remorque reste. Unités : le pied (la remorque fait 16 × 7 × 4 pi).
    Repère : x le long de la remorque (avant = timon à -x, arrière = rampe à +x), y vers le haut (sol = 0),
    z en travers (+z = le côté qu'on voit, avec la bannière). Rendu seulement quand quelque chose change. */
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, BoxGeometry, CylinderGeometry, TorusGeometry,
   PlaneGeometry, SphereGeometry, ExtrudeGeometry, Shape, MeshStandardMaterial, MeshBasicMaterial, ShadowMaterial,
   CanvasTexture, DirectionalLight, HemisphereLight, PMREMGenerator, SRGBColorSpace, RepeatWrapping,
-  ACESFilmicToneMapping, PCFShadowMap, DoubleSide, AdditiveBlending, Vector3
+  ACESFilmicToneMapping, PCFShadowMap, DoubleSide, AdditiveBlending, Vector3, Color
 } from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
@@ -588,6 +589,18 @@ const facile = {
   entree: t => t * t * t
 };
 
+// La couleur unie derrière la remorque (celle de la vitrine), pour le fond du canevas
+function couleurDuFond(el) {
+  for (let e = el && el.parentElement; e && e !== document.body; e = e.parentElement) {
+    const m = /rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:\s*[,/]\s*([\d.]+)(%?))?\s*\)/.exec(getComputedStyle(e).backgroundColor || '');
+    if (!m) return null;
+    const a = m[4] == null ? 1 : parseFloat(m[4]) / (m[5] ? 100 : 1);
+    if (a === 0) continue;
+    return a >= 0.999 ? new Color().setRGB(m[1] / 255, m[2] / 255, m[3] / 255, SRGBColorSpace) : null;
+  }
+  return null;
+}
+
 export async function monter(rig, opts = {}) {
   const reduit = !!opts.reduit;
   const canvas = document.createElement('canvas');
@@ -604,7 +617,10 @@ export async function monter(rig, opts = {}) {
   renderer.toneMappingExposure = 1.05;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFShadowMap;
-  renderer.setClearColor(0x000000, 0);
+  // Fond opaque, de la couleur de la vitrine : l'image d'attente (le même rendu) reste dessous pendant le fondu
+  // sans que les ombres et la lueur comptent deux fois. Fond introuvable ou transparent : canevas transparent.
+  const fond = couleurDuFond(rig);
+  renderer.setClearColor(fond || 0x000000, fond ? 1 : 0);
 
   const scene = new Scene();
   const pmrem = new PMREMGenerator(renderer);
@@ -648,6 +664,9 @@ export async function monter(rig, opts = {}) {
   scene.add(cle, contre, ciel);
 
   const camera = new PerspectiveCamera(17, 2, 1, 300);
+  // Shaders compilés avant la première image, sans bloquer la page quand le navigateur le permet
+  // (KHR_parallel_shader_compile) ; rien n'est encore observé ni dessiné pendant ce temps.
+  try { await renderer.compileAsync(scene, camera); } catch (_) { }
   const vue = { az: 0.36, el: 0.37, cible: new Vector3(0, 2.6, 0), d: 40, ...(opts.vue || {}) };
   const cadre = { x0: 0.03, x1: 0.97, y0: 0.05, y1: 0.975, ...(opts.cadre || {}) };   // où mettre la remorque dans le canevas (0 = en haut)
   const coins = [];
@@ -683,7 +702,7 @@ export async function monter(rig, opts = {}) {
   };
 
   // ---------- rendu sur demande ----------
-  let largeur = 0, hauteur = 0, raf = 0, vivant = true;
+  let largeur = 0, hauteur = 0, raf = 0, vivant = true, montree = false;
   const anims = new Set();
   const rendre = () => { if (!raf && vivant) raf = requestAnimationFrame(image); };
   const image = t => {
@@ -695,7 +714,11 @@ export async function monter(rig, opts = {}) {
       if (t >= a.debut) a.pas(a.facile ? a.facile(p) : p);
       if (p >= 1) { anims.delete(a); if (a.fin) a.fin(); }
     });
-    if (largeur && hauteur) renderer.render(scene, camera);
+    if (largeur && hauteur) {
+      renderer.render(scene, camera);
+      // la première vraie image est dessinée : la page peut faire venir le canevas en fondu
+      if (!montree) { montree = true; if (opts.pret) opts.pret(); }
+    }
     if (anims.size) rendre();
   };
   const animer = a => { anims.add(a); rendre(); };
@@ -788,10 +811,10 @@ export async function monter(rig, opts = {}) {
     rendre();
   };
 
-  // arrivée : la remorque pivote doucement jusqu'à sa place
+  // arrivée : la remorque pivote doucement jusqu'à sa place (sauf si son image était déjà là : rien ne doit bouger)
   taille();
   niveau(opts.niveau == null ? 2 : opts.niveau, false);
-  if (!reduit) {
+  if (!reduit && opts.arrivee !== false) {
     tout.rotation.y = -0.24;
     animer({ duree: 1300, facile: facile.sortie, pas: p => { if (!tire) tout.rotation.y = -0.24 * (1 - p); } });
   }
