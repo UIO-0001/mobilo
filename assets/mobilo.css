@@ -152,8 +152,7 @@ input,textarea{caret-color:var(--green)}
 .menu-btn .i-close,.menu-btn[aria-expanded="true"] .i-open{display:none}
 .menu-btn[aria-expanded="true"] .i-close{display:block}
 @media (max-width:1279px){.nav__tel span{display:none}.nav__tel{padding:0}}
-/* barre : les trois services sur toutes les pages ; à l’accueil, À propos, Zones et Contact seulement sur les grands écrans */
-@media (max-width:1499px){.nav__grand{display:none}}
+/* barre : la même sur toutes les pages (Accueil, les trois services, Prix, Contact) ; le menu ☰ la remplace sous 1140 px */
 @media (max-width:1139px){.nav__links{display:none}.menu-btn{display:grid}}
 @media (max-width:759px){.nav__cta{display:none}}
 .menu{position:fixed;inset:var(--nav-h) 0 auto 0;z-index:59;max-height:calc(100svh - var(--nav-h));overflow:auto;background:var(--night);color:#fff;padding:4px var(--gutter) 24px;box-shadow:0 -1px 0 var(--line-night),0 24px 40px -24px rgba(0,0,0,.55);opacity:0;transform:translateY(-8px);transition:opacity .3s var(--ease),transform .4s var(--ease)}
