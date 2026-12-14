@@ -1,0 +1,114 @@
+acc: index.html
+est_prix: 450&nbsp;$
+apercu_desc: Aperçu du nouveau site du déménageur Mobilo, page Désencombrement : photo avant/après d’un garage vidé, prix selon le volume dans la remorque (de 100 $ à 640 $), ce qu’on peut enlever, astuce de l’écocentre pour les résidents de Gatineau, estimateur avec une remorque qui se remplit, réalisations et formulaire de devis en trois étapes. Version de démonstration : le formulaire n’envoie rien.
+---
+{{> tete}}
+
+{{> barre}}
+
+<main id="main">
+
+<!-- ============ Haut de page ============ -->
+<section class="hero on-night" id="hero" aria-labelledby="hero-title" data-dark>
+  <div class="wrap">
+    <div class="hero__head">
+      <nav aria-label="Fil d’Ariane" data-en-aria-label="Breadcrumb">
+        <ol class="fil">
+          <li><a href="index.html" data-en="Home">Accueil</a></li>
+          <li><a href="index.html#services">Services</a></li>
+          <li aria-current="page" data-en="Junk removal">Désencombrement</li>
+        </ol>
+      </nav>
+      <h1 class="hero__title hero__title--mot" id="hero-title" style="--tw:10.7" data-en-style="--tw:7.9" data-en="<span class='l l1'><span class='w'>Junk removal</span><span class='speed' aria-hidden='true'><span class='mk'><svg viewBox='175 7 252 155.4'><path class='mk__traits' d='M51.3 7H301.5L295 35.4H238.5L219 17.1H49ZM67 46.1H293.8L287.4 75H225.4L205.6 56.4H64.7ZM82.8 85.9H285.5L279.2 114.8H211.2L191.8 96.1H80.5ZM98.8 125H276.9L270.4 154.4H198.2L177.9 135.8H96.5Z'/><use href='#i-cabine' x='175' y='7' width='252' height='155.4'/></svg></span></span></span>"><span class="l l1"><span class="w">Désencombrement</span><span class="speed" aria-hidden="true"><span class="mk"><svg viewBox="175 7 252 155.4"><path class="mk__traits" d="M51.3 7H301.5L295 35.4H238.5L219 17.1H49ZM67 46.1H293.8L287.4 75H225.4L205.6 56.4H64.7ZM82.8 85.9H285.5L279.2 114.8H211.2L191.8 96.1H80.5ZM98.8 125H276.9L270.4 154.4H198.2L177.9 135.8H96.5Z"/><use href="#i-cabine" x="175" y="7" width="252" height="155.4"/></svg></span></span></span></h1>
+      <div class="hero__row">
+        <p class="hero__sub" data-en="Furniture, appliances, renovation debris: we come and pick it up, and we take care of the rest.">Meubles, électros, débris de rénovation&nbsp;: on vient ramasser et on s’occupe du reste.</p>
+        <div class="hero__cta" data-cta-watch>
+          <a class="btn btn--lime" href="#contact" data-en="Free quote">Devis gratuit</a>
+          <a class="btn btn--line" href="tel:4388738605"><svg class="ico"><use href="#i-phone"/></svg><span><span data-en="Call">Appeler</span> <span class="num">(438)&nbsp;873-8605</span></span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="bento bento--page">
+      <figure class="tile tile--photo tile--a tile--ba" style="--d:0">
+        <div class="ba" data-ba style="--ba:50">
+          <img src="img/debarras-garage-vide.webp" width="1057" height="1400" draggable="false" fetchpriority="high" alt="Après : le garage vidé, plancher dégagé et tablettes vides." data-en-alt="After: the garage emptied, floor cleared and shelves empty.">
+          <div class="ba__top"><img src="img/debarras-avant.webp" width="1055" height="1400" draggable="false" alt="Avant : le garage encombré de meubles, d’équipement et de boîtes." data-en-alt="Before: the garage cluttered with furniture, equipment and boxes."></div>
+          <span class="ba__tag ba__tag--l" aria-hidden="true" data-en="Before">Avant</span>
+          <span class="ba__tag ba__tag--r" aria-hidden="true" data-en="After">Après</span>
+          <span class="ba__line" aria-hidden="true"><span class="ba__knob"><svg class="ico"><use href="#i-grip"/></svg></span></span>
+          <input class="ba__range" type="range" min="0" max="100" step="1" value="50" aria-label="Comparer avant et après : glissez vers la gauche pour voir l’après" data-en-aria-label="Compare before and after: slide left to see the after">
+        </div>
+      </figure>
+      <div class="tile tile--tarif" style="--d:1">
+        <p class="t-k" data-en="Price based on the volume in the trailer">Prix selon le volume dans la remorque</p>
+        <p class="t-p num" data-en="<small class='from'>From</small>$100"><small class="from">Dès</small>100&nbsp;$</p>
+        <dl class="prices num">
+          <div><dt data-en="1 item">1 meuble</dt><dd data-en="$100">100&nbsp;$</dd></div>
+          <div><dt data-en="¼ trailer">¼ de remorque</dt><dd data-en="$250">250&nbsp;$</dd></div>
+          <div><dt data-en="½ trailer">½ remorque</dt><dd data-en="$450">450&nbsp;$</dd></div>
+          <div><dt data-en="¾ trailer">¾ de remorque</dt><dd data-en="$550">550&nbsp;$</dd></div>
+          <div><dt data-en="Full trailer">Remorque pleine</dt><dd data-en="$640">640&nbsp;$</dd></div>
+        </dl>
+        <a class="tl tl--w" href="#calculator" data-en="Fill the trailer">Remplir la remorque</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Ce qu’on peut enlever, astuce écocentre ============ -->
+<section class="sec blanc" id="inclus" aria-labelledby="inclus-title">
+  <div class="wrap duo duo--plus">
+    <div class="duo__intro">
+      <h2 class="h2" id="inclus-title" data-en="What we can take away.">Ce qu’on peut enlever.</h2>
+      <p class="lead" data-en="We pick up, load and leave the place clear.">On ramasse, on charge et on vous laisse la place nette.</p>
+    </div>
+    <ul class="rows inclus duo__liste">
+      <li><strong data-en="Furniture">Meubles</strong><span data-en="Sofas, beds, wardrobes, tables, chairs.">Sofas, lits, armoires, tables, chaises.</span></li>
+      <li><strong data-en="Appliances">Électroménagers</strong><span data-en="Fridges, washers, dryers, microwaves.">Frigos, laveuses, sécheuses, micro-ondes.</span></li>
+      <li><strong data-en="Renovation debris">Débris de rénovation</strong><span data-en="Wood, drywall, ceramic, metal.">Bois, gypse, céramique, métal.</span></li>
+      <li><strong data-en="Marketplace items">Articles Marketplace</strong><span data-en="We can also pick up your Facebook Marketplace purchases.">On peut aussi ramasser vos achats Facebook Marketplace.</span></li>
+      <li><strong data-en="Old equipment">Vieil équipement</strong><span data-en="Electronics, sports gear and other bulky items.">Électronique, équipement sportif et autres objets encombrants.</span></li>
+    </ul>
+    <aside class="astuce duo__plus" aria-labelledby="astuce-title">
+      <svg class="ico"><use href="#i-bulb"/></svg>
+      <h3 id="astuce-title" data-en="A tip for Gatineau residents">Une astuce pour les résidents de Gatineau</h3>
+      <p data-en="You can avoid the high ecocentre fees: if we go there with you and you show your driver’s licence with a Gatineau address, you get 3&nbsp;free drop-offs per year. A good way to save while getting rid of your clutter.">Vous pouvez éviter les frais élevés de l’écocentre&nbsp;: si on vous y accompagne et que vous présentez votre permis de conduire avec une adresse à Gatineau, vous avez droit à 3&nbsp;dépôts gratuits par année. Une bonne façon d’économiser tout en vous débarrassant de vos encombrants.</p>
+      <small data-en="Conditions apply.">Des conditions s’appliquent.</small>
+    </aside>
+  </div>
+</section>
+
+
+<!-- ============ Estimateur, avec la remorque ============ -->
+<section class="sec brume" id="calculator" aria-labelledby="prix-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2" id="prix-title" data-en="Calculate your junk removal.">Calculez votre désencombrement.</h2>
+      <p class="lead" data-en="The price depends on the volume in the trailer: fill it to see.">Le prix dépend du volume dans la remorque&nbsp;: remplissez-la pour voir.</p>
+    </div>
+    {{> estimateur type_fixe="deb"}}
+  </div>
+</section>
+
+<!-- ============ Réalisations ============ -->
+<section class="sec blanc" id="galerie" aria-labelledby="gal-title">
+  <div class="wrap">
+    <div class="sec-head sec-head--row">
+      <h2 class="h2" id="gal-title" data-en="Our work.">Nos réalisations.</h2>
+      <a class="go" href="https://instagram.com/mobilo.co" target="_blank" rel="noopener" data-en="@mobilo.co on Instagram">@mobilo.co sur Instagram</a>
+    </div>
+    <ul class="gallery gallery--3">
+      <li><div class="px" data-px="14"><img src="img/debarras-camion.webp" width="1058" height="1400" loading="lazy" alt="Le camion rempli de boîtes et de sacs lors d’un désencombrement." data-en-alt="The truck full of boxes and bags during a junk removal."></div></li>
+      <li><div class="px" data-px="14"><img src="img/debarras-remorque.webp" width="1061" height="1400" loading="lazy" alt="Une remorque remplie de sacs de déchets, attachés avec des sangles." data-en-alt="A trailer full of garbage bags, secured with straps."></div></li>
+      <li><div class="px" data-px="14"><img src="img/pickup-divan.webp" width="1120" height="1400" loading="lazy" alt="Le pick-up blanc avec un divan attaché dans la boîte." data-en-alt="The white pickup with a couch strapped in the box." style="object-position:50% 62%"></div></li>
+    </ul>
+    <p class="gallery-cap" data-en="Residential junk removal&nbsp;· Gatineau&nbsp;· Outaouais">Désencombrement résidentiel&nbsp;· Gatineau&nbsp;· Outaouais</p>
+  </div>
+</section>
+
+{{> devis service_defaut="deb"}}
+
+</main>
+
+{{> pied fin_titre="Prêt à vider&#8239;?" fin_titre_en="Ready to clear your space?" fin_sub="Appelez-nous pour un devis rapide&nbsp;: on s’occupe du reste." fin_sub_en="Call us or fill out the form: the quote is free."}}

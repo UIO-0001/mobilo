@@ -1,0 +1,112 @@
+<div class="est" data-est{{#si type_fixe}} data-type="{{type_fixe}}"{{/si type_fixe}}>
+  <form class="est__controls" aria-label="Estimateur de prix" data-en-aria-label="Price estimator" onsubmit="return false">
+{{#sauf type_fixe}}    <fieldset class="field">
+      <legend class="sr" data-en="Service">Service</legend>
+      <div class="seg seg--type" data-seg>
+        <span class="seg__thumb" aria-hidden="true"></span>
+        <label><input type="radio" name="type" value="dem" checked><span data-en="Moving">Déménagement</span></label>
+        <label><input type="radio" name="type" value="deb"><span data-en="Junk removal">Désencombrement</span></label>
+        <label><input type="radio" name="type" value="liv"><span data-en="Small delivery">Petite livraison</span></label>
+      </div>
+    </fieldset>
+
+{{/sauf type_fixe}}{{#sauf type_fixe=deb}}{{#sauf type_fixe=liv}}    <div class="est__panel" data-panel="dem">
+      <fieldset class="field">
+        <legend data-en="Home size">Taille du logement</legend>
+        <div class="seg seg--wrap" data-seg>
+          <span class="seg__thumb" aria-hidden="true"></span>
+          <label><input type="radio" name="taille" value="0"><span>Studio / 1½</span></label>
+          <label><input type="radio" name="taille" value="1" checked><span>2½ / 3½</span></label>
+          <label><input type="radio" name="taille" value="2"><span>4½ / 5½</span></label>
+          <label><input type="radio" name="taille" value="3"><span data-en="6½ and up">6½ et plus</span></label>
+        </div>
+      </fieldset>
+    </div>
+
+{{/sauf type_fixe=liv}}{{/sauf type_fixe=deb}}{{#sauf type_fixe=dem}}{{#sauf type_fixe=liv}}    <div class="est__panel" data-panel="deb"{{#sauf type_fixe}} hidden{{/sauf type_fixe}}>
+      <div class="stage">
+        <div class="rig" data-rig style="--f:.5">
+          {{> remorque}}
+          <picture class="rig__affiche" aria-hidden="true"><source media="(max-width:559px)" srcset="img/remorque-3d-tel.webp"><img src="img/remorque-3d.webp" alt="" loading="lazy" decoding="async" fetchpriority="low" draggable="false"></picture>
+          <span class="rig__tag num" aria-hidden="true"><span data-gauge-num>50&nbsp;%</span></span>
+        </div>
+      </div>
+      <fieldset class="field">
+        <legend data-en="Fill the trailer">Remplissez la remorque</legend>
+        <div class="seg seg--auto" data-seg>
+          <span class="seg__thumb" aria-hidden="true"></span>
+          <label><input type="radio" name="volume" value="0"><span data-en="1 item">1 meuble</span></label>
+          <label><input type="radio" name="volume" value="1" aria-label="Un quart de remorque" data-en-aria-label="A quarter of the trailer"><span>¼</span></label>
+          <label><input type="radio" name="volume" value="2" checked aria-label="Une demi-remorque" data-en-aria-label="Half the trailer"><span>½</span></label>
+          <label><input type="radio" name="volume" value="3" aria-label="Trois quarts de remorque" data-en-aria-label="Three quarters of the trailer"><span>¾</span></label>
+          <label><input type="radio" name="volume" value="4"><span data-en="Full">Pleine</span></label>
+        </div>
+        <p class="rig__dim num" data-en="The trailer is 16&nbsp;ft long, 7&nbsp;ft wide and 4&nbsp;ft high.">La remorque fait 16&nbsp;pi de long, 7&nbsp;pi de large et 4&nbsp;pi de haut.</p>
+      </fieldset>
+    </div>
+
+{{/sauf type_fixe=liv}}{{/sauf type_fixe=dem}}{{#sauf type_fixe=dem}}{{#sauf type_fixe=deb}}    <div class="est__panel" data-panel="liv"{{#sauf type_fixe}} hidden{{/sauf type_fixe}}>
+      <fieldset class="field">
+        <legend data-en="Number of items">Nombre d’articles</legend>
+        <div class="seg" data-seg>
+          <span class="seg__thumb" aria-hidden="true"></span>
+          <label><input type="radio" name="items" value="1" checked><span data-en="1 item">1 article</span></label>
+          <label><input type="radio" name="items" value="2"><span data-en="2 items">2 articles</span></label>
+          <label><input type="radio" name="items" value="3"><span data-en="3 items">3 articles</span></label>
+        </div>
+      </fieldset>
+    </div>
+
+{{/sauf type_fixe=deb}}{{/sauf type_fixe=dem}}{{#sauf type_fixe=deb}}    <div class="field" data-km>
+      <label class="flabel" for="km">Distance</label>
+      <div class="km">
+        <input class="range" type="range" id="km-range" min="0" max="100" step="1" value="15" aria-label="Distance en kilomètres" data-en-aria-label="Distance in kilometres" style="--p:15%">
+        <div class="kmbox"><input id="km" type="number" inputmode="numeric" min="0" max="500" step="1" value="15" aria-describedby="km-hint"><span>km</span></div>
+      </div>
+      <p class="hint" id="km-hint" data-km-hint></p>
+    </div>
+{{/sauf type_fixe=deb}}  </form>
+
+  <div class="est__result" aria-label="Votre estimation" data-en-aria-label="Your estimate" role="group">
+    <div class="est__tete">
+      <span class="est__marque"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-camion"/></svg>Mobilo</span>
+      <span class="est__titre" data-en="Estimate">Estimation</span>
+      <time class="est__date num" data-est-date></time>
+    </div>
+    <p class="est__service" data-est-service>{{#sauf type_fixe}}Déménagement{{/sauf type_fixe}}{{#si type_fixe=dem}}Déménagement{{/si type_fixe=dem}}{{#si type_fixe=deb}}Désencombrement{{/si type_fixe=deb}}{{#si type_fixe=liv}}Petite livraison{{/si type_fixe=liv}}</p>
+    <dl class="est__calc num" data-calc></dl>
+    <div class="est__total">
+      <p class="est__label" data-en="Estimated total">Total estimé</p>
+      <p class="est__price num" data-price aria-hidden="true">{{est_prix}}</p>
+      <p class="sr" aria-live="polite" data-price-live>{{est_prix}}</p>
+    </div>
+{{#sauf type_fixe=deb}}{{#sauf type_fixe=liv}}    <div class="est__inclus" data-inclus="dem">
+      <p data-en="Included">Inclus</p>
+      <ul>
+        <li data-en="2&nbsp;movers and the truck">2&nbsp;déménageurs et le camion</li>
+        <li data-en="Furniture wrapped and protected">Meubles emballés et protégés</li>
+        <li data-en="Loading and unloading">Chargement et déchargement</li>
+        <li data-en="Disassembly and reassembly (beds, wardrobes, tables)">Démontage et remontage (lits, armoires, tables)</li>
+      </ul>
+    </div>
+{{/sauf type_fixe=liv}}{{/sauf type_fixe=deb}}{{#sauf type_fixe=dem}}{{#sauf type_fixe=liv}}    <div class="est__inclus" data-inclus="deb"{{#sauf type_fixe}} hidden{{/sauf type_fixe}}>
+      <p data-en="Included">Inclus</p>
+      <ul>
+        <li data-en="We pick up and load everything">On ramasse et on charge tout</li>
+        <li data-en="We leave the place clear">On vous laisse la place nette</li>
+        <li data-en="A 16&nbsp;× 7&nbsp;× 4&nbsp;ft trailer">Une remorque de 16&nbsp;× 7&nbsp;× 4&nbsp;pi</li>
+      </ul>
+    </div>
+{{/sauf type_fixe=liv}}{{/sauf type_fixe=dem}}{{#sauf type_fixe=dem}}{{#sauf type_fixe=deb}}    <div class="est__inclus" data-inclus="liv"{{#sauf type_fixe}} hidden{{/sauf type_fixe}}>
+      <p data-en="Included">Inclus</p>
+      <ul>
+        <li data-en="Pickup directly from the seller">Ramassage directement chez le vendeur</li>
+        <li data-en="Blankets and straps">Couvertures et sangles</li>
+        <li data-en="25&nbsp;km of delivery">25&nbsp;km de livraison</li>
+        <li data-en="We can pay the seller (you pay us back by Interac)">Paiement au vendeur possible (vous nous remboursez par Interac)</li>
+      </ul>
+    </div>
+{{/sauf type_fixe=deb}}{{/sauf type_fixe=dem}}    <p class="est__fine" data-en="Approximate estimate, taxes not included. Final price confirmed at booking.">Estimation approximative, taxes en sus. Prix final confirmé à la réservation.</p>
+    <a class="btn btn--primary est__cta" href="#contact" data-est-cta data-en="Get my real quote">Obtenir mon vrai devis</a>
+  </div>
+</div>
