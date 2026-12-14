@@ -151,8 +151,10 @@ input,textarea{caret-color:var(--green)}
 .menu-btn .ico{width:22px;height:22px}
 .menu-btn .i-close,.menu-btn[aria-expanded="true"] .i-open{display:none}
 .menu-btn[aria-expanded="true"] .i-close{display:block}
-@media (max-width:1219px){.nav__tel span{display:none}.nav__tel{padding:0}}
-@media (max-width:979px){.nav__links{display:none}.menu-btn{display:grid}}
+@media (max-width:1279px){.nav__tel span{display:none}.nav__tel{padding:0}}
+/* barre : les trois services sur toutes les pages ; à l’accueil, À propos, Zones et Contact seulement sur les grands écrans */
+@media (max-width:1499px){.nav__grand{display:none}}
+@media (max-width:1139px){.nav__links{display:none}.menu-btn{display:grid}}
 @media (max-width:759px){.nav__cta{display:none}}
 .menu{position:fixed;inset:var(--nav-h) 0 auto 0;z-index:59;max-height:calc(100svh - var(--nav-h));overflow:auto;background:var(--night);color:#fff;padding:4px var(--gutter) 24px;box-shadow:0 -1px 0 var(--line-night),0 24px 40px -24px rgba(0,0,0,.55);opacity:0;transform:translateY(-8px);transition:opacity .3s var(--ease),transform .4s var(--ease)}
 .menu.is-open{opacity:1;transform:none}
@@ -746,7 +748,7 @@ html:not(.js) .est__price{white-space:normal}
 @media print{.is-boucle > ul{transform:none!important}.review--copie,.defile-copie{display:none!important}}
 
 /* ============ Questions fréquentes ============ */
-.faq{background:#fff}
+.faq{background:var(--mist)}
 .faq__list{border-bottom:1px solid var(--line-2)}
 .faq__item{border-top:1px solid var(--line-2)}
 .faq__item summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px;padding:14px 0;cursor:pointer;font-size:clamp(1.0625rem,1rem + .3vw,1.25rem);font-weight:600;letter-spacing:-.015em;line-height:1.3;transition:color .2s}
@@ -760,6 +762,9 @@ html:not(.js) .est__price{white-space:normal}
 
 /* ============ Demande de devis : le formulaire en 3 étapes ============ */
 .devis{background:var(--mist)}
+/* accueil : le devis vient après les avis (brume) et avant les questions (brume) ; bande blanche, boîte en panneau clair comme l’estimateur */
+.devis--blanc{background:#fff}
+.devis--blanc .formbox{background:var(--mist);box-shadow:inset 0 0 0 1px var(--line)}
 .devis .lead{max-width:36ch}
 .coord{list-style:none;margin:14px 0 0;padding:0;max-width:26rem}
 .coord li{display:grid;gap:2px;padding:14px 0;border-top:1px solid var(--line-2)}
@@ -930,8 +935,6 @@ input[type="date"].input{-webkit-appearance:none;appearance:none;min-width:0}
 .en-attente body{visibility:hidden}
 
 /* ============ Compléments ============ */
-/* Pages de service : la barre a des liens plus longs, le menu replié arrive plus tôt */
-@media (max-width:1139px){.nav--long .nav__links{display:none}.nav--long .menu-btn{display:grid}}
 /* Titre d’un seul mot (pages de service) : le camion roule au bout du mot ; sur un écran étroit, il passe dessous */
 .hero__title--mot{font-size:min(5.5rem,calc(100cqi / (var(--tw) + 2.9)))}
 @container (max-width:639px){
