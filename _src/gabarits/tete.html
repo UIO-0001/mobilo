@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Page générée par _src/construire.py à partir de _src/pages/{{fichier}}. Ne pas la modifier ici : changer la source, puis relancer le script (voir _src/LISEZMOI.md). -->
-<html lang="fr-CA" prefix="og: https://ogp.me/ns#">
+<html lang="{{html_lang}}" data-langue="{{langue}}" data-autre="{{autre}}" data-base="{{base}}" prefix="og: https://ogp.me/ns#">
 <head>
 <meta charset="utf-8">
 {{#sauf apercu}}<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">{{/sauf apercu}}{{#si apercu}}<meta name="viewport" content="width=device-width, initial-scale=1">{{/si apercu}}
@@ -13,38 +13,36 @@
 {{#sauf apercu}}<link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/mobilo.css?v={{v_css}}">{{/sauf apercu}}{{#si apercu}}<link rel="stylesheet" href="assets/mobilo.css">{{/si apercu}}
 {{#si apercu}}<script>
-/* Aperçu seulement. La copie de démonstration est servie comme de simples fichiers, parfois sans mémoire du navigateur :
-   les liens entre les pages partent donc sans « ?lang= », et la langue choisie suit d'une page à l'autre par window.name.
-   La page dit aussi son nom au cadre à onglets qui la montre, s'il y en a un. */
-(function (w, d) {
-  var h = d.documentElement;
-  var noter = function () { w.name = 'mobilo-langue=' + (h.getAttribute('data-langue') === 'en' ? 'en' : 'fr'); };
-  if (w.MutationObserver) new MutationObserver(noter).observe(h, { attributes: true, attributeFilter: ['data-langue'] });
-  d.addEventListener('click', function (e) {
-    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-    var m = a && /^([a-z-]+\.html)(?:\?lang=(?:en|fr))?(#.*)?$/.exec(a.getAttribute('href'));
-    if (!m || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    e.preventDefault();
-    noter();
-    location.href = m[1] + (m[2] || '');
-  });
-  try { if (w.parent !== w) w.parent.postMessage({ mobiloApercu: '{{page}}' }, '*'); } catch (e) {}
-})(window, document);
+/* Aperçu seulement : la page dit son nom et sa langue au cadre à onglets qui la montre, s'il y en a un. */
+(function (w) {
+  try { if (w.parent !== w) w.parent.postMessage({ mobiloApercu: '{{page}}', langue: '{{langue}}' }, '*'); } catch (e) {}
+})(window);
 </script>
 {{/si apercu}}<script>
-/* Langue : ?lang=en ou ?lang=fr dans l'adresse, sinon le dernier choix du visiteur, sinon la langue du navigateur. */
-(function (d) {
-  var h = d.documentElement, l = null;
+/* Langue : chaque langue a ses propres pages (le français à la racine, l'anglais dans en/), pour que Google et les IA
+   trouvent les deux. Un robot reçoit toujours la page demandée. Sur une page française, un visiteur qui a choisi l'anglais
+   (bouton EN), dont l'adresse dit ?lang=en, ou dont le navigateur est en anglais et qui n'a rien choisi, va tout de suite
+   à la même page en anglais. Une page anglaise reste en anglais (elle remplace l'ancienne adresse ?lang=en). */
+(function (w, d) {
+  var h = d.documentElement, n = w.navigator || {};
   h.classList.add('js');
   /* Remorque 3D attendue : l'ancien dessin de l'estimateur ne s'affiche pas (assets/mobilo.js enlève la classe si la 3D ne peut pas venir). */
-  try { if (window.WebGLRenderingContext && window.IntersectionObserver && !(navigator.connection && navigator.connection.saveData)) h.classList.add('r3d'); } catch (e) {}
+  try { if (w.WebGLRenderingContext && w.IntersectionObserver && !(n.connection && n.connection.saveData)) h.classList.add('r3d'); } catch (e) {}
+{{#sauf en}}  var robot = !!n.webdriver || /bot|crawl|spider|slurp|lighthouse|google|bing|yandex|baidu|duckduck|facebookexternalhit|preview|headless/i.test(n.userAgent || '');
+  var l = null;
   try { l = new URLSearchParams(location.search).get('lang'); } catch (e) {}
-{{#si apercu}}  if (l !== 'en' && l !== 'fr') { var n = /^mobilo-langue=(en|fr)$/.exec(window.name || ''); l = n ? n[1] : null; }
-{{/si apercu}}  if (l !== 'en' && l !== 'fr') { l = null; try { l = localStorage.getItem('mobilo-langue'); } catch (e) {} }
-  if (l !== 'en' && l !== 'fr') l = (navigator.language || 'fr').toLowerCase().indexOf('en') === 0 ? 'en' : 'fr';
-  h.setAttribute('data-langue', l);
-  if (l === 'en') { h.classList.add('en-attente'); setTimeout(function () { h.classList.remove('en-attente'); }, 1500); }
-})(document);
+  if (l !== 'en' && l !== 'fr' && !robot) {
+    try { l = localStorage.getItem('mobilo-langue'); } catch (e) {}
+    if (l !== 'en' && l !== 'fr') l = (n.language || 'fr').toLowerCase().indexOf('en') === 0 ? 'en' : 'fr';
+  }
+  if (l === 'en') {
+    w.mobiloAilleurs = true;
+    h.classList.add('en-attente');
+    setTimeout(function () { h.classList.remove('en-attente'); }, 3000);
+    var q = location.search.replace(/([?&])lang=[^&#]*&?/, '$1').replace(/[?&]$/, '');
+    location.replace('{{autre}}' + q + location.hash);
+  }
+{{/sauf en}}})(window, document);
 </script>
 {{#sauf apercu}}<script src="assets/mobilo.js?v={{v_js}}" defer></script>{{/sauf apercu}}{{#si apercu}}<script src="assets/mobilo.js" defer></script>{{/si apercu}}
 </head>

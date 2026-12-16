@@ -1,15 +1,15 @@
 <!doctype html>
 <!-- Page générée par _src/construire.py à partir de _src/pages/demenagements.html. Ne pas la modifier ici : changer la source, puis relancer le script (voir _src/LISEZMOI.md). -->
-<html lang="fr-CA" prefix="og: https://ogp.me/ns#">
+<html lang="fr-CA" data-langue="fr" data-autre="en/moving.html" data-base="" prefix="og: https://ogp.me/ns#">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title data-en="Moving Gatineau Ottawa | Mobilo — Residential & Commercial">Déménagement Gatineau Ottawa | Mobilo — Résidentiel & Commercial</title>
-<meta name="description" data-en-content="Mobilo — residential and commercial moving in Gatineau, Ottawa and the Outaouais. Professional, bilingual service, 7 days a week. Free quote. ☎ (438) 873-8605" content="Mobilo — déménagement résidentiel et commercial à Gatineau, Ottawa et Outaouais. Service professionnel, bilingue, disponible 7j/7. Devis gratuit. ☎ (438) 873-8605">
+<title>Déménagement Gatineau Ottawa | Mobilo — Résidentiel & Commercial</title>
+<meta name="description" content="Mobilo — déménagement résidentiel et commercial à Gatineau, Ottawa et Outaouais. Service professionnel, bilingue, disponible 7j/7. Devis gratuit. ☎ (438) 873-8605">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://themobilo.com/demenagements.html">
 <link rel="alternate" hreflang="fr-CA" href="https://themobilo.com/demenagements.html">
-<link rel="alternate" hreflang="en-CA" href="https://themobilo.com/demenagements.html?lang=en">
+<link rel="alternate" hreflang="en-CA" href="https://themobilo.com/en/moving.html">
 <link rel="alternate" hreflang="x-default" href="https://themobilo.com/demenagements.html">
 
 <!-- ═══ OPEN GRAPH ═══ -->
@@ -20,27 +20,40 @@
 <meta property="og:description" content="Déménagement résidentiel et commercial à Gatineau, Ottawa et Outaouais. Service bilingue, 7j/7. ☎ (438) 873-8605">
 <meta property="og:image" content="https://themobilo.com/mobilo-og.jpg">
 <meta property="og:locale" content="fr_CA">
+<meta property="og:locale:alternate" content="en_CA">
 <meta name="theme-color" content="#16301F">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" href="favicon-192.png">
 <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/mobilo.css?v=b2480b61">
+<link rel="stylesheet" href="assets/mobilo.css?v=d312d2ed">
 <script>
-/* Langue : ?lang=en ou ?lang=fr dans l'adresse, sinon le dernier choix du visiteur, sinon la langue du navigateur. */
-(function (d) {
-  var h = d.documentElement, l = null;
+/* Langue : chaque langue a ses propres pages (le français à la racine, l'anglais dans en/), pour que Google et les IA
+   trouvent les deux. Un robot reçoit toujours la page demandée. Sur une page française, un visiteur qui a choisi l'anglais
+   (bouton EN), dont l'adresse dit ?lang=en, ou dont le navigateur est en anglais et qui n'a rien choisi, va tout de suite
+   à la même page en anglais. Une page anglaise reste en anglais (elle remplace l'ancienne adresse ?lang=en). */
+(function (w, d) {
+  var h = d.documentElement, n = w.navigator || {};
   h.classList.add('js');
   /* Remorque 3D attendue : l'ancien dessin de l'estimateur ne s'affiche pas (assets/mobilo.js enlève la classe si la 3D ne peut pas venir). */
-  try { if (window.WebGLRenderingContext && window.IntersectionObserver && !(navigator.connection && navigator.connection.saveData)) h.classList.add('r3d'); } catch (e) {}
+  try { if (w.WebGLRenderingContext && w.IntersectionObserver && !(n.connection && n.connection.saveData)) h.classList.add('r3d'); } catch (e) {}
+  var robot = !!n.webdriver || /bot|crawl|spider|slurp|lighthouse|google|bing|yandex|baidu|duckduck|facebookexternalhit|preview|headless/i.test(n.userAgent || '');
+  var l = null;
   try { l = new URLSearchParams(location.search).get('lang'); } catch (e) {}
-  if (l !== 'en' && l !== 'fr') { l = null; try { l = localStorage.getItem('mobilo-langue'); } catch (e) {} }
-  if (l !== 'en' && l !== 'fr') l = (navigator.language || 'fr').toLowerCase().indexOf('en') === 0 ? 'en' : 'fr';
-  h.setAttribute('data-langue', l);
-  if (l === 'en') { h.classList.add('en-attente'); setTimeout(function () { h.classList.remove('en-attente'); }, 1500); }
-})(document);
+  if (l !== 'en' && l !== 'fr' && !robot) {
+    try { l = localStorage.getItem('mobilo-langue'); } catch (e) {}
+    if (l !== 'en' && l !== 'fr') l = (n.language || 'fr').toLowerCase().indexOf('en') === 0 ? 'en' : 'fr';
+  }
+  if (l === 'en') {
+    w.mobiloAilleurs = true;
+    h.classList.add('en-attente');
+    setTimeout(function () { h.classList.remove('en-attente'); }, 3000);
+    var q = location.search.replace(/([?&])lang=[^&#]*&?/, '$1').replace(/[?&]$/, '');
+    location.replace('en/moving.html' + q + location.hash);
+  }
+})(window, document);
 </script>
-<script src="assets/mobilo.js?v=f600bf7e" defer></script>
+<script src="assets/mobilo.js?v=aa03d47c" defer></script>
 </head>
 <body>
 
@@ -63,27 +76,27 @@
   <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.8v5M12 16.3v.1"/></symbol>
 </svg>
 
-<a class="skip" href="#main" data-en="Skip to content">Aller au contenu</a>
+<a class="skip" href="#main">Aller au contenu</a>
 
 <header class="nav" data-nav>
   <div class="wrap nav__in">
-    <a class="brand" href="index.html#hero" aria-label="Mobilo, retour à l’accueil" data-en-aria-label="Mobilo, back to the home page">
+    <a class="brand" href="index.html#hero" aria-label="Mobilo, retour à l’accueil">
       <svg class="logo" viewBox="32.31 -2.63 412.57 242.04" aria-hidden="true" focusable="false"><g class="logo__mk"><g class="logo__traits"><path class="logo__t" d="M48.2 7H301.5L295 35.4H238.5L219 17.1H45.9Z"/><path class="logo__t" d="M64.05 46.1H293.8L287.4 75H225.4L205.6 56.4H61.75Z"/><path class="logo__t" d="M79.9 85.9H285.5L279.2 114.8H211.2L191.8 96.1H77.6Z"/><path class="logo__t" d="M95.75 125H276.9L270.4 154.4H198.2L177.9 135.8H93.45Z"/></g><path class="logo__cam" fill-rule="evenodd" d="M317.8 161.9C318.8 161.5 319.1 161.1 319.9 158.5C324.4 145.2 338.1 134.9 351.3 134.9C352.6 135 356 135.2 356.6 135.4C361.2 136.6 364.2 138.2 367.1 141.1C371.6 145.6 374 152.9 373.1 159.3C372.8 161 373 161.6 373.9 161.9C374.9 162.3 416.7 162.2 417.7 161.8C421.2 160.4 422.8 158 423.9 151.8C424.1 150.9 424.4 149.6 424.6 148.9C424.7 148.2 425 147.1 425.1 146.4C425.5 144.2 426.1 141.6 426.4 140.6C427.7 135.2 426.7 132.8 422.8 131.8C420.7 131.2 420.6 130.8 421.3 127.5C421.4 126.8 421.7 125.3 421.9 124C422.2 122.8 422.4 121.6 422.5 121.4C422.6 121.1 423.3 118.1 423.9 114.9C424.1 113.8 424.4 112.3 424.6 111.6C424.7 110.8 425 109.5 425.1 108.6C425.3 107.7 425.5 106.4 425.6 105.8C425.8 104.7 425.7 104.1 425.3 102.2C425.2 101.7 425.1 101 425.1 100.5C425.1 98 423.6 93.6 421.5 90.1C421.1 89.4 420.4 88.1 420 87.3C419.7 86.6 419 85.3 418.5 84.6C418.1 83.9 417.4 82.5 416.9 81.6C416.5 80.8 415.8 79.5 415.4 78.9C415.1 78.2 414.4 77.1 414 76.3C413.6 75.5 412.9 74.2 412.4 73.4C412 72.6 411.4 71.5 411.1 71C410.8 70.4 410.3 69.5 410 69C409.7 68.5 409 67.2 408.5 66.3C408 65.3 407.3 64 406.9 63.4C406.6 62.7 406 61.7 405.7 61.1C405.4 60.5 404.8 59.4 404.3 58.7C403.9 57.9 403.2 56.7 402.8 55.9C402.4 55.1 401.8 53.9 401.3 53.2C400.9 52.4 400.2 51.1 399.7 50.2C399.3 49.3 398.6 48.1 398.3 47.6C397.9 47 397.3 45.9 396.9 45.1C396.5 44.3 395.9 43.3 395.7 43C395.5 42.6 394.9 41.6 394.4 40.7C394 39.8 393.4 38.7 393.1 38.2C392.8 37.7 392.2 36.8 391.9 36.1C389.1 31.2 384.6 28 379.6 27.3C378.7 27.2 377.7 27.1 377.3 27C375.3 26.7 319.1 26.9 317.3 27.2C310.7 28.4 308.4 31.4 306.4 41.2C305.9 43.8 305.3 46.6 305.1 47.5C304.9 48.3 304.4 50.5 304.1 52.4C303.7 54.3 303.2 56.5 303 57.4C302.8 58.3 302.3 60.6 301.9 62.6C301.5 64.5 301.1 66.5 301 67C300.9 67.5 300.3 70.1 299.8 72.7C299.3 75.3 298.7 78.3 298.4 79.3C297.8 81.9 296.9 86.3 295.7 92.3C295.1 95.1 294.5 98.1 294.3 98.8C294.2 99.6 293.8 101.1 293.6 102.1C293.4 103.2 293.1 104.8 292.8 105.6C292.6 106.5 292.3 108.1 292.1 109.3C291.1 114.2 290.8 115.5 290.4 117.6C290.1 118.8 289.7 120.7 289.5 121.7C289.3 122.7 288.9 124.3 288.7 125.1C288.5 126 288.2 127.6 288 128.6C287.3 132.4 286.9 134.5 286.4 136.6C285.7 139.5 285.2 142.1 284.9 143.8C284.8 144.5 284.5 145.5 284.4 146.1C284.1 147.1 283.7 149.3 283.1 152.4C282 157.6 284.3 161.3 288.9 162C289.9 162.2 317.4 162.1 317.8 161.9ZM321.6 94.4C319.5 93.9 317.9 91.2 318.4 88.9C318.7 87.1 319.2 84.9 319.5 83.5C319.8 82 320.3 80 321.1 75.5C321.3 74.5 321.6 73.2 321.7 72.7C321.9 72.1 322.2 70.7 322.4 69.5C323.2 65.7 323.8 62.8 323.9 62.2C324 61.8 324.2 60.7 324.4 59.8C324.9 57.9 325.5 54.7 326.1 51.7C327.6 43.6 329.1 40.8 332.6 39.9C333.8 39.5 373.9 39.5 375 39.8C378.2 40.8 381 43.5 383.2 47.8C383.7 48.8 384.5 50.2 384.8 50.8C385.2 51.4 385.9 52.7 386.4 53.6C386.8 54.5 387.5 55.8 387.9 56.4C388.2 57 389 58.3 389.5 59.2C390 60.2 390.7 61.6 391.1 62.3C391.5 62.9 392.1 64 392.4 64.6C392.8 65.3 393.4 66.4 393.8 67.2C394.3 67.9 394.9 69.1 395.3 69.9C395.7 70.7 396.4 71.9 396.8 72.7C397.3 73.4 397.8 74.4 398.1 75C398.4 75.5 398.9 76.5 399.3 77.1C405.2 86.7 405 92.7 398.9 94.3C397.9 94.5 322.7 94.6 321.6 94.4Z"/></g><g class="logo__mot"><path class="logo__l" fill-rule="evenodd" d="M80.53 212.08C80.53 201.29 80.73 193.99 81.01 193.99C81.58 193.99 82.03 195.21 88.74 214.74L94.04 230.15L98.68 230.16L103.32 230.16L109.58 212.08C113.02 202.13 116.03 193.99 116.27 193.99C116.51 193.99 116.71 202.13 116.71 212.08L116.71 230.16L121.8 230.16L126.9 230.16L126.9 202.71L126.9 175.25L120.91 175.22C117.62 175.2 114.49 175.36 113.96 175.58C113.24 175.87 111.36 180.75 106.31 195.51C102.62 206.26 99.39 215.13 99.12 215.22C98.84 215.31 95.64 206.64 92 195.95C88.36 185.27 85.07 176.22 84.7 175.83C84.2 175.32 82.34 175.14 77.44 175.14L70.85 175.14L70.85 202.65L70.85 230.16L75.69 230.16L80.53 230.16L80.53 212.08Z"/><path class="logo__l" fill-rule="evenodd" d="M173.52 230.07C182.37 228.15 188.8 221.21 190.89 211.31C192.04 205.89 191.63 195.49 190.09 190.97C186.27 179.75 176.71 173.86 163.84 174.79C151.56 175.68 143.63 183.01 141.35 195.59C140.46 200.51 140.7 208.44 141.89 212.77C145.7 226.73 157.96 233.44 173.52 230.07ZM161.13 220.53C155.95 218.74 153.28 214.68 152.33 207.15C151.97 204.24 151.98 201.61 152.37 198.42C153.54 188.76 157.82 184.31 165.93 184.31C170.75 184.31 173.13 185.16 175.85 187.88C178.89 190.91 179.9 193.82 180.25 200.68C180.88 212.6 177.49 219.34 170.06 220.97C166.6 221.72 164.25 221.61 161.13 220.53Z"/><path class="logo__l" fill-rule="evenodd" d="M238.38 228.91C241.59 227.78 245.27 224.69 246.65 221.97C248.75 217.86 248.83 211.15 246.83 206.94C245.76 204.67 242.52 201.89 239.67 200.81L237.45 199.96L240.47 197.1C243.11 194.6 243.56 193.88 244.12 191.31C244.94 187.57 244.16 183.74 241.99 180.74C240.07 178.09 236.05 176.15 231.4 175.64C227.08 175.16 208.38 175 206.67 175.43L205.36 175.76L205.36 203L205.36 230.23L220.52 230.05C233.74 229.89 236.02 229.75 238.38 228.91ZM216.57 213.29L216.57 205.07L224.36 205.28C231.34 205.47 232.35 205.61 234.01 206.64C236.44 208.14 237.74 211.35 237.27 214.72C236.52 220.24 234.06 221.48 223.83 221.49L216.57 221.5L216.57 213.29ZM216.57 190.38L216.57 183.72L223.7 183.89C230.65 184.05 230.85 184.09 232.19 185.42C233.24 186.47 233.6 187.42 233.77 189.5C234.04 192.93 233.34 194.74 231.23 196.03C229.8 196.9 228.66 197.04 223.07 197.04L216.57 197.05L216.57 190.38Z"/><path class="logo__l" fill-rule="evenodd" d="M272.11 202.96C272.11 178.62 272.02 175.72 271.3 175.45C270.26 175.05 263.26 175.05 262.22 175.45C261.49 175.72 261.41 178.62 261.41 202.96L261.41 230.16L266.76 230.16L272.11 230.16L272.11 202.96Z"/><path class="logo__l" fill-rule="evenodd" d="M324.08 225.58L324.08 220.99L311.86 220.99L299.63 220.99L299.5 198.19L299.37 175.39L294.02 175.39L288.67 175.39L288.54 202.78L288.4 230.16L306.24 230.16L324.08 230.16L324.08 225.58Z"/><path class="logo__l" fill-rule="evenodd" d="M365.09 230.06C374.02 228.11 380.36 221.26 382.47 211.31C383.62 205.89 383.21 195.49 381.67 190.97C377.84 179.75 368.28 173.86 355.42 174.79C343.13 175.68 335.21 183.01 332.92 195.59C332.04 200.47 332.29 208.36 333.47 212.77C337.21 226.7 349.57 233.45 365.09 230.06ZM352.7 220.57C347.43 218.68 344.78 214.57 343.91 206.92C343.27 201.28 344.05 194.8 345.8 191.1C347.93 186.59 351.86 184.31 357.5 184.31C362.33 184.31 364.7 185.16 367.44 187.89C370.95 191.39 371.72 194.1 371.7 202.91C371.69 209.13 371.54 210.41 370.52 212.98C369.87 214.59 368.81 216.55 368.17 217.32C365.16 220.89 357.89 222.42 352.7 220.57Z"/></g></svg>
     </a>
     <!-- La même barre sur toutes les pages (demande de Yacine, 13 déc. 23 h 05) : les trois services en un clic, Prix et Contact ;
          la page en cours est soulignée (Accueil sur l’accueil). -->
     <ul class="nav__links">
-      <li><a href="index.html" data-en="Home">Accueil</a></li>
-      <li><a href="demenagements.html" class="is-current" aria-current="page" data-en="Moving">Déménagements</a></li>
-      <li><a href="desencombrement.html" data-en="Junk removal">Désencombrement</a></li>
-      <li><a href="petites-livraisons.html" data-en="Small deliveries">Petites livraisons</a></li>
-      <li><a href="#tarifs" data-en="Pricing">Prix</a></li>
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="demenagements.html" class="is-current" aria-current="page">Déménagements</a></li>
+      <li><a href="desencombrement.html">Désencombrement</a></li>
+      <li><a href="petites-livraisons.html">Petites livraisons</a></li>
+      <li><a href="#tarifs">Prix</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="nav__right">
-      <button class="lang" type="button" data-lang lang="en" aria-label="English version">EN</button>
-      <a class="nav__tel" href="tel:4388738605" aria-label="Appeler le (438) 873-8605" data-en-aria-label="Call (438) 873-8605"><svg class="ico"><use href="#i-phone"/></svg><span class="num">(438)&nbsp;873-8605</span></a>
-      <a class="btn btn--lime btn--sm nav__cta" href="#contact" data-en="Free quote">Devis gratuit</a>
+      <a class="lang" href="en/moving.html" hreflang="en-CA" data-lang lang="en" aria-label="English version">EN</a>
+      <a class="nav__tel" href="tel:4388738605" aria-label="Appeler le (438) 873-8605"><svg class="ico"><use href="#i-phone"/></svg><span class="num">(438)&nbsp;873-8605</span></a>
+      <a class="btn btn--lime btn--sm nav__cta" href="#contact">Devis gratuit</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">
         <svg class="ico i-open"><use href="#i-menu"/></svg><svg class="ico i-close"><use href="#i-close"/></svg>
       </button>
@@ -94,17 +107,17 @@
 <div class="menu on-night" id="menu" hidden>
   <nav aria-label="Menu">
     <ul>
-      <li><a href="index.html"><span data-en="Home">Accueil</span><svg class="ico"><use href="#i-chev-r"/></svg></a></li>
-      <li><a href="demenagements.html" aria-current="page"><span data-en="Moving">Déménagements</span><svg class="ico"><use href="#i-chev-r"/></svg></a></li>
-      <li><a href="desencombrement.html"><span data-en="Junk removal">Désencombrement</span><svg class="ico"><use href="#i-chev-r"/></svg></a></li>
-      <li><a href="petites-livraisons.html"><span data-en="Small deliveries">Petites livraisons</span><svg class="ico"><use href="#i-chev-r"/></svg></a></li>
-      <li><a href="#tarifs"><span data-en="Pricing">Prix</span><svg class="ico"><use href="#i-chev-r"/></svg></a></li>
+      <li><a href="index.html"><span>Accueil</span><svg class="ico"><use href="#i-chev-r"/></svg></a></li>
+      <li><a href="demenagements.html" aria-current="page"><span>Déménagements</span><svg class="ico"><use href="#i-chev-r"/></svg></a></li>
+      <li><a href="desencombrement.html"><span>Désencombrement</span><svg class="ico"><use href="#i-chev-r"/></svg></a></li>
+      <li><a href="petites-livraisons.html"><span>Petites livraisons</span><svg class="ico"><use href="#i-chev-r"/></svg></a></li>
+      <li><a href="#tarifs"><span>Prix</span><svg class="ico"><use href="#i-chev-r"/></svg></a></li>
       <li><a href="#contact"><span>Contact</span><svg class="ico"><use href="#i-chev-r"/></svg></a></li>
     </ul>
   </nav>
   <div class="menu__cta">
-    <a class="btn btn--line" href="tel:4388738605"><svg class="ico"><use href="#i-phone"/></svg><span data-en="Call">Appeler</span></a>
-    <a class="btn btn--lime" href="#contact" data-en="Free quote">Devis gratuit</a>
+    <a class="btn btn--line" href="tel:4388738605"><svg class="ico"><use href="#i-phone"/></svg><span>Appeler</span></a>
+    <a class="btn btn--lime" href="#contact">Devis gratuit</a>
   </div>
 </div>
 
@@ -114,39 +127,39 @@
 <section class="hero on-night" id="hero" aria-labelledby="hero-title" data-dark>
   <div class="wrap">
     <div class="hero__head">
-      <nav aria-label="Fil d’Ariane" data-en-aria-label="Breadcrumb">
+      <nav aria-label="Fil d’Ariane">
         <ol class="fil">
-          <li><a href="index.html" data-en="Home">Accueil</a></li>
+          <li><a href="index.html">Accueil</a></li>
           <li><a href="index.html#services">Services</a></li>
-          <li aria-current="page" data-en="Moving">Déménagements</li>
+          <li aria-current="page">Déménagements</li>
         </ol>
       </nav>
-      <h1 class="hero__title hero__title--mot" id="hero-title" style="--tw:9.2" data-en-style="--tw:4.1" data-en="<span class='l l1'><span class='w'>Moving</span><span class='speed' aria-hidden='true'><span class='mk'><svg viewBox='175 7 252 155.4'><path class='mk__traits' d='M51.3 7H301.5L295 35.4H238.5L219 17.1H49ZM67 46.1H293.8L287.4 75H225.4L205.6 56.4H64.7ZM82.8 85.9H285.5L279.2 114.8H211.2L191.8 96.1H80.5ZM98.8 125H276.9L270.4 154.4H198.2L177.9 135.8H96.5Z'/><use href='#i-cabine' x='175' y='7' width='252' height='155.4'/></svg></span></span></span>"><span class="l l1"><span class="w">Déménagements</span><span class="speed" aria-hidden="true"><span class="mk"><svg viewBox="175 7 252 155.4"><path class="mk__traits" d="M51.3 7H301.5L295 35.4H238.5L219 17.1H49ZM67 46.1H293.8L287.4 75H225.4L205.6 56.4H64.7ZM82.8 85.9H285.5L279.2 114.8H211.2L191.8 96.1H80.5ZM98.8 125H276.9L270.4 154.4H198.2L177.9 135.8H96.5Z"/><use href="#i-cabine" x="175" y="7" width="252" height="155.4"/></svg></span></span></span></h1>
+      <h1 class="hero__title hero__title--mot" id="hero-title" style="--tw:9.2"><span class="l l1"><span class="w">Déménagements</span><span class="speed" aria-hidden="true"><span class="mk"><svg viewBox="175 7 252 155.4"><path class="mk__traits" d="M51.3 7H301.5L295 35.4H238.5L219 17.1H49ZM67 46.1H293.8L287.4 75H225.4L205.6 56.4H64.7ZM82.8 85.9H285.5L279.2 114.8H211.2L191.8 96.1H80.5ZM98.8 125H276.9L270.4 154.4H198.2L177.9 135.8H96.5Z"/><use href="#i-cabine" x="175" y="7" width="252" height="155.4"/></svg></span></span></span></h1>
       <div class="hero__row">
-        <p class="hero__sub" data-en="Residential, commercial or long distance: we handle everything, with care and efficiency.">Résidentiel, commercial ou longue distance&nbsp;: on s’occupe de tout, avec soin et efficacité.</p>
+        <p class="hero__sub">Résidentiel, commercial ou longue distance&nbsp;: on s’occupe de tout, avec soin et efficacité.</p>
         <div class="hero__cta" data-cta-watch>
-          <a class="btn btn--lime" href="#contact" data-en="Free quote">Devis gratuit</a>
-          <a class="btn btn--line" href="tel:4388738605"><svg class="ico"><use href="#i-phone"/></svg><span><span data-en="Call">Appeler</span> <span class="num">(438)&nbsp;873-8605</span></span></a>
+          <a class="btn btn--lime" href="#contact">Devis gratuit</a>
+          <a class="btn btn--line" href="tel:4388738605"><svg class="ico"><use href="#i-phone"/></svg><span><span>Appeler</span> <span class="num">(438)&nbsp;873-8605</span></span></a>
         </div>
       </div>
     </div>
 
     <div class="bento bento--page">
       <figure class="tile tile--photo tile--a" style="--d:0">
-        <div class="px" data-px="18"><img src="img/demenagement-maison.webp" width="791" height="1400" alt="L’équipe sort un meuble du garage d’une maison moderne." data-en-alt="The team carries a piece of furniture out of the garage of a modern house." fetchpriority="high" style="object-position:50% 52%"></div>
-        <figcaption class="cap"><svg class="ico"><use href="#i-pin"/></svg><span><span data-en="Residential move">Déménagement résidentiel</span><span class="cap__plus">&nbsp;· Gatineau&nbsp;· Outaouais</span></span></figcaption>
+        <div class="px" data-px="18"><img src="img/demenagement-maison.webp" width="791" height="1400" alt="L’équipe sort un meuble du garage d’une maison moderne." fetchpriority="high" style="object-position:50% 52%"></div>
+        <figcaption class="cap"><svg class="ico"><use href="#i-pin"/></svg><span><span>Déménagement résidentiel</span><span class="cap__plus">&nbsp;· Gatineau&nbsp;· Outaouais</span></span></figcaption>
       </figure>
       <div class="tile tile--tarif" style="--d:1">
-        <p class="t-k" data-en="Local move">Déménagement local</p>
-        <p class="t-p num" data-en="$120<small>/&nbsp;hour</small>">120&nbsp;$<small>/&nbsp;heure</small></p>
+        <p class="t-k">Déménagement local</p>
+        <p class="t-p num">120&nbsp;$<small>/&nbsp;heure</small></p>
         <dl class="prices num">
-          <div><dt data-en="Team">Équipe</dt><dd data-en="2&nbsp;movers and the truck">2&nbsp;déménageurs et le camion</dd></div>
-          <div><dt>Minimum</dt><dd data-en="2&nbsp;hours">2&nbsp;heures</dd></div>
-          <div><dt data-en="Furniture protection">Protection des meubles</dt><dd data-en="included">incluse</dd></div>
-          <div><dt data-en="Schedule">Horaire</dt><dd data-en="7&nbsp;days a week">7&nbsp;jours sur&nbsp;7</dd></div>
-          <div><dt data-en="Over 100&nbsp;km">Plus de 100&nbsp;km</dt><dd data-en="on request">sur demande</dd></div>
+          <div><dt>Équipe</dt><dd>2&nbsp;déménageurs et le camion</dd></div>
+          <div><dt>Minimum</dt><dd>2&nbsp;heures</dd></div>
+          <div><dt>Protection des meubles</dt><dd>incluse</dd></div>
+          <div><dt>Horaire</dt><dd>7&nbsp;jours sur&nbsp;7</dd></div>
+          <div><dt>Plus de 100&nbsp;km</dt><dd>sur demande</dd></div>
         </dl>
-        <a class="tl tl--w" href="#contact" data-en="Get my estimate">Obtenir mon estimé</a>
+        <a class="tl tl--w" href="#contact">Obtenir mon estimé</a>
       </div>
     </div>
   </div>
@@ -156,40 +169,40 @@
 <section class="sec brume" id="tarifs" aria-labelledby="tarifs-title">
   <div class="wrap">
     <div class="sec-head">
-      <h2 class="h2" id="tarifs-title" data-en="Two rates, depending on the distance.">Deux tarifs, selon la distance.</h2>
-      <p class="lead" data-en="The hourly rate includes both movers and the truck. Beyond 100&nbsp;km, we prepare an all-inclusive price for you.">Le tarif à l’heure comprend les deux déménageurs et le camion. Au-delà de 100&nbsp;km, on vous prépare un prix tout compris.</p>
+      <h2 class="h2" id="tarifs-title">Deux tarifs, selon la distance.</h2>
+      <p class="lead">Le tarif à l’heure comprend les deux déménageurs et le camion. Au-delà de 100&nbsp;km, on vous prépare un prix tout compris.</p>
     </div>
     <div class="tarifs">
       <article class="tarif" aria-labelledby="tarif-local">
         <div>
           <h3 class="tarif__t" id="tarif-local">Local</h3>
-          <p class="tarif__d" data-en="A move under 100&nbsp;km">Déménagement de moins de 100&nbsp;km</p>
+          <p class="tarif__d">Déménagement de moins de 100&nbsp;km</p>
         </div>
         <div>
-          <p class="tarif__p num" data-en="$120<small>/&nbsp;hour</small>">120&nbsp;$<small>/&nbsp;heure</small></p>
-          <p class="tarif__n" data-en="2&nbsp;movers · 2-hour minimum">2&nbsp;employés · Minimum 2&nbsp;heures</p>
+          <p class="tarif__p num">120&nbsp;$<small>/&nbsp;heure</small></p>
+          <p class="tarif__n">2&nbsp;employés · Minimum 2&nbsp;heures</p>
         </div>
         <ul class="checks">
-          <li><span data-en="2&nbsp;professional movers">2&nbsp;déménageurs professionnels</span></li>
-          <li><span data-en="Truck included">Camion inclus</span></li>
-          <li><span data-en="Furniture protection">Protection des meubles</span></li>
-          <li><span data-en="Available 7&nbsp;days a week">Disponible 7&nbsp;jours sur&nbsp;7</span></li>
+          <li><span>2&nbsp;déménageurs professionnels</span></li>
+          <li><span>Camion inclus</span></li>
+          <li><span>Protection des meubles</span></li>
+          <li><span>Disponible 7&nbsp;jours sur&nbsp;7</span></li>
         </ul>
       </article>
       <article class="tarif" aria-labelledby="tarif-longue">
         <div>
-          <h3 class="tarif__t" id="tarif-longue" data-en="Long distance">Longue distance</h3>
-          <p class="tarif__d" data-en="A move over 100&nbsp;km">Déménagement de plus de 100&nbsp;km</p>
+          <h3 class="tarif__t" id="tarif-longue">Longue distance</h3>
+          <p class="tarif__d">Déménagement de plus de 100&nbsp;km</p>
         </div>
         <div>
-          <p class="tarif__p" data-en="On request">Sur demande</p>
-          <p class="tarif__n"><span data-en="Free personalized estimate.">Estimation personnalisée gratuite.</span> <a class="tl num" href="tel:4388738605" data-en="Call us at (438)&nbsp;873-8605">Appelez-nous au (438)&nbsp;873-8605</a></p>
+          <p class="tarif__p">Sur demande</p>
+          <p class="tarif__n"><span>Estimation personnalisée gratuite.</span> <a class="tl num" href="tel:4388738605">Appelez-nous au (438)&nbsp;873-8605</a></p>
         </div>
         <ul class="checks">
-          <li><span data-en="Free detailed quote">Devis détaillé gratuit</span></li>
-          <li><span data-en="All-inclusive price, no surprises">Prix tout compris, sans surprise</span></li>
-          <li><span data-en="Experienced team">Équipe expérimentée</span></li>
-          <li><span data-en="Gatineau, Ottawa and beyond">Gatineau, Ottawa et plus loin</span></li>
+          <li><span>Devis détaillé gratuit</span></li>
+          <li><span>Prix tout compris, sans surprise</span></li>
+          <li><span>Équipe expérimentée</span></li>
+          <li><span>Gatineau, Ottawa et plus loin</span></li>
         </ul>
       </article>
     </div>
@@ -200,20 +213,20 @@
 <section class="sec blanc" id="inclus" aria-labelledby="inclus-title">
   <div class="wrap duo duo--plus">
     <div class="duo__intro">
-      <h2 class="h2" id="inclus-title" data-en="What’s included.">Ce qui est inclus.</h2>
-      <p class="lead" data-en="From the first box to the last piece of furniture put back together.">De la première boîte au dernier meuble remonté.</p>
+      <h2 class="h2" id="inclus-title">Ce qui est inclus.</h2>
+      <p class="lead">De la première boîte au dernier meuble remonté.</p>
     </div>
     <ul class="rows inclus duo__liste">
-      <li><strong data-en="Secure transport">Transport sécurisé</strong><span data-en="Your furniture is wrapped and protected in our truck.">Vos meubles sont emballés et protégés dans notre camion.</span></li>
-      <li><strong data-en="Loading and unloading">Chargement et déchargement</strong><span data-en="The team handles everything, from start to finish.">L’équipe s’occupe de tout, du départ à l’arrivée.</span></li>
-      <li><strong data-en="Furniture disassembly and reassembly">Démontage et remontage des meubles</strong><span data-en="Beds, wardrobes, tables: we take them apart and put them back together.">Lits, armoires, tables&nbsp;: on démonte et on remonte.</span></li>
-      <li><strong data-en="Bilingual service">Service bilingue</strong><span data-en="In French or in English, whichever you prefer.">En français ou en anglais, selon votre préférence.</span></li>
-      <li><strong data-en="No hidden fees">Aucuns frais cachés</strong><span data-en="The agreed price is the final price.">Le prix convenu est le prix final.</span></li>
+      <li><strong>Transport sécurisé</strong><span>Vos meubles sont emballés et protégés dans notre camion.</span></li>
+      <li><strong>Chargement et déchargement</strong><span>L’équipe s’occupe de tout, du départ à l’arrivée.</span></li>
+      <li><strong>Démontage et remontage des meubles</strong><span>Lits, armoires, tables&nbsp;: on démonte et on remonte.</span></li>
+      <li><strong>Service bilingue</strong><span>En français ou en anglais, selon votre préférence.</span></li>
+      <li><strong>Aucuns frais cachés</strong><span>Le prix convenu est le prix final.</span></li>
     </ul>
     <div class="reserver duo__plus">
-      <h3 data-en="How to book">Comment réserver</h3>
-      <p data-en="For a full estimate or to book a date, call us at <a class='tl num' href='tel:4388738605'>(438)&nbsp;873-8605</a> or fill out the form. We reply within 24&nbsp;hours, no commitment.">Pour une estimation complète ou pour réserver une date, appelez-nous au <a class="tl num" href="tel:4388738605">(438)&nbsp;873-8605</a> ou remplissez le formulaire. On vous répond en 24&nbsp;h, sans engagement.</p>
-      <a class="btn btn--primary" href="#contact" data-en="Suggest a date">Proposer une date</a>
+      <h3>Comment réserver</h3>
+      <p>Pour une estimation complète ou pour réserver une date, appelez-nous au <a class="tl num" href="tel:4388738605">(438)&nbsp;873-8605</a> ou remplissez le formulaire. On vous répond en 24&nbsp;h, sans engagement.</p>
+      <a class="btn btn--primary" href="#contact">Proposer une date</a>
     </div>
   </div>
 </section>
@@ -223,27 +236,27 @@
 <section class="sec brume" id="galerie" aria-labelledby="gal-title">
   <div class="wrap">
     <div class="sec-head sec-head--row">
-      <h2 class="h2" id="gal-title" data-en="In action.">En action.</h2>
-      <a class="go" href="https://instagram.com/mobilo.co" target="_blank" rel="noopener" data-en="@mobilo.co on Instagram">@mobilo.co sur Instagram</a>
+      <h2 class="h2" id="gal-title">En action.</h2>
+      <a class="go" href="https://instagram.com/mobilo.co" target="_blank" rel="noopener">@mobilo.co sur Instagram</a>
     </div>
     <ul class="gallery gallery--4">
-      <li><div class="px" data-px="14"><img src="img/equipe-maison.webp" width="787" height="1400" loading="lazy" alt="Deux déménageurs de Mobilo transportent un meuble emballé devant une maison neuve." data-en-alt="Two Mobilo movers carry a wrapped piece of furniture in front of a new house." style="object-position:56% 62%"></div></li>
-      <li><div class="px" data-px="14"><img src="img/equipe-camion.webp" width="791" height="1400" loading="lazy" alt="Un déménageur de Mobilo, pouce levé, dans un camion chargé de boîtes et de matelas." data-en-alt="A Mobilo mover giving a thumbs-up in a truck loaded with boxes and mattresses." style="object-position:50% 70%"></div></li>
-      <li><div class="px" data-px="14"><img src="img/camion-boites.webp" width="1055" height="1400" loading="lazy" alt="Boîtes et meubles emballés, bien empilés dans le camion." data-en-alt="Boxes and wrapped furniture neatly stacked in the truck."></div></li>
-      <li><div class="px" data-px="14"><img src="img/pickup-meubles.webp" width="1051" height="1400" loading="lazy" alt="Le pick-up blanc de Mobilo, logo sur la vitre arrière, chargé de meubles emballés devant des maisons en rangée." data-en-alt="Mobilo’s white pickup, logo on the rear window, loaded with wrapped furniture in front of row houses." style="object-position:58% 56%"></div></li>
+      <li><div class="px" data-px="14"><img src="img/equipe-maison.webp" width="787" height="1400" loading="lazy" alt="Deux déménageurs de Mobilo transportent un meuble emballé devant une maison neuve." style="object-position:56% 62%"></div></li>
+      <li><div class="px" data-px="14"><img src="img/equipe-camion.webp" width="791" height="1400" loading="lazy" alt="Un déménageur de Mobilo, pouce levé, dans un camion chargé de boîtes et de matelas." style="object-position:50% 70%"></div></li>
+      <li><div class="px" data-px="14"><img src="img/camion-boites.webp" width="1055" height="1400" loading="lazy" alt="Boîtes et meubles emballés, bien empilés dans le camion."></div></li>
+      <li><div class="px" data-px="14"><img src="img/pickup-meubles.webp" width="1051" height="1400" loading="lazy" alt="Le pick-up blanc de Mobilo, logo sur la vitre arrière, chargé de meubles emballés devant des maisons en rangée." style="object-position:58% 56%"></div></li>
     </ul>
-    <p class="gallery-cap" data-en="Residential move&nbsp;· Gatineau&nbsp;· Outaouais">Déménagement résidentiel&nbsp;· Gatineau&nbsp;· Outaouais</p>
+    <p class="gallery-cap">Déménagement résidentiel&nbsp;· Gatineau&nbsp;· Outaouais</p>
   </div>
 </section>
 
 <section class="sec devis devis--blanc" id="contact" aria-labelledby="devis-title">
   <div class="wrap duo">
     <div class="duo__intro">
-      <h2 class="h2" id="devis-title" data-en="Get your free quote.">Demandez votre devis gratuit.</h2>
-      <p class="lead" data-en="Three short steps. We reply within 24&nbsp;hours, no commitment. No spam.">Trois courtes étapes. Réponse en 24&nbsp;h, sans engagement. Pas de pourriel.</p>
+      <h2 class="h2" id="devis-title">Demandez votre devis gratuit.</h2>
+      <p class="lead">Trois courtes étapes. Réponse en 24&nbsp;h, sans engagement. Pas de pourriel.</p>
       <ul class="coord">
-        <li><small data-en="Prefer to call?">Vous préférez appeler&#8239;?</small><a class="num" href="tel:4388738605">(438)&nbsp;873-8605</a></li>
-        <li><small data-en="By email">Par courriel</small><a href="mailto:mobilomoving.co@gmail.com">mobilomoving.co@gmail.com</a></li>
+        <li><small>Vous préférez appeler&#8239;?</small><a class="num" href="tel:4388738605">(438)&nbsp;873-8605</a></li>
+        <li><small>Par courriel</small><a href="mailto:mobilomoving.co@gmail.com">mobilomoving.co@gmail.com</a></li>
       </ul>
     </div>
 
@@ -255,154 +268,154 @@
         <div class="etapes-box" aria-hidden="true">
           <div class="etapes" data-etapes>
             <div class="etapes__voie"><span class="etapes__fait"></span><i class="is-on is-fait"></i><i></i><i></i></div>
-            <ol class="etapes__noms"><li class="is-on" data-en="Contact">Coordonnées</li><li data-en="Details">Détails</li><li>Date</li></ol>
+            <ol class="etapes__noms"><li class="is-on">Coordonnées</li><li>Détails</li><li>Date</li></ol>
           </div>
         </div>
         <p class="sr" data-step-now aria-live="polite"></p>
 
         <!-- Étape 1 -->
         <fieldset class="step" data-step="0">
-          <legend data-en="Your details">Vos coordonnées</legend>
+          <legend>Vos coordonnées</legend>
           <div class="f">
-            <span class="f__l" id="lbl-service"><span data-en="Type of service">Type de service</span> <span class="req" aria-hidden="true">*</span></span>
+            <span class="f__l" id="lbl-service"><span>Type de service</span> <span class="req" aria-hidden="true">*</span></span>
             <div class="choice" role="radiogroup" aria-labelledby="lbl-service" aria-describedby="err-service" data-choice>
-              <label><input type="radio" name="Service" value="Déménagement" data-code="dem" required checked><span data-en="Moving">Déménagement</span></label>
-              <label><input type="radio" name="Service" value="Désencombrement" data-code="deb"><span data-en="Junk removal">Désencombrement</span></label>
-              <label><input type="radio" name="Service" value="Petite livraison" data-code="liv"><span data-en="Small delivery">Petite livraison</span></label>
+              <label><input type="radio" name="Service" value="Déménagement" data-code="dem" required checked><span>Déménagement</span></label>
+              <label><input type="radio" name="Service" value="Désencombrement" data-code="deb"><span>Désencombrement</span></label>
+              <label><input type="radio" name="Service" value="Petite livraison" data-code="liv"><span>Petite livraison</span></label>
             </div>
-            <p class="err" id="err-service" hidden><svg class="ico"><use href="#i-alert"/></svg><span data-en="Choose a service.">Choisissez un service.</span></p>
+            <p class="err" id="err-service" hidden><svg class="ico"><use href="#i-alert"/></svg><span>Choisissez un service.</span></p>
             <div class="form__estim" data-estimation hidden>
-              <p><span class="form__estim-k" data-en="Your estimate, added to the request">Votre estimation, jointe à la demande</span> <span class="form__estim-v num" data-estimation-texte></span></p>
-              <button class="form__estim-x" type="button" data-estimation-retirer data-en="Remove">Retirer</button>
+              <p><span class="form__estim-k">Votre estimation, jointe à la demande</span> <span class="form__estim-v num" data-estimation-texte></span></p>
+              <button class="form__estim-x" type="button" data-estimation-retirer>Retirer</button>
             </div>
           </div>
           <div class="f">
-            <label for="f-nom"><span data-en="Your name">Votre nom</span> <span class="req" aria-hidden="true">*</span></label>
+            <label for="f-nom"><span>Votre nom</span> <span class="req" aria-hidden="true">*</span></label>
             <input class="input" id="f-nom" name="Nom" autocomplete="name" required placeholder="Marie Tremblay" aria-describedby="err-nom">
-            <p class="err" id="err-nom" hidden><svg class="ico"><use href="#i-alert"/></svg><span data-en="Enter your name.">Écrivez votre nom.</span></p>
+            <p class="err" id="err-nom" hidden><svg class="ico"><use href="#i-alert"/></svg><span>Écrivez votre nom.</span></p>
           </div>
           <div class="row2">
             <div class="f">
-              <label for="f-tel"><span data-en="Phone">Téléphone</span> <span class="req" aria-hidden="true">*</span></label>
+              <label for="f-tel"><span>Téléphone</span> <span class="req" aria-hidden="true">*</span></label>
               <input class="input num" id="f-tel" name="Téléphone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="(819) 555-0000" aria-describedby="err-tel" data-phone>
-              <p class="err" id="err-tel" hidden><svg class="ico"><use href="#i-alert"/></svg><span data-en="Some digits are missing: we need 10.">Il manque des chiffres&nbsp;: il en faut 10.</span></p>
+              <p class="err" id="err-tel" hidden><svg class="ico"><use href="#i-alert"/></svg><span>Il manque des chiffres&nbsp;: il en faut 10.</span></p>
             </div>
             <div class="f">
-              <label for="f-mail"><span data-en="Email">Courriel</span> <span class="opt" data-en="(optional)">(optionnel)</span></label>
-              <input class="input" id="f-mail" name="Courriel" type="email" autocomplete="email" placeholder="marie@exemple.com" data-en-placeholder="marie@example.com" aria-describedby="err-mail" data-email>
-              <p class="err" id="err-mail" hidden><svg class="ico"><use href="#i-alert"/></svg><span data-en="Check the email address.">Vérifiez l’adresse courriel.</span></p>
+              <label for="f-mail"><span>Courriel</span> <span class="opt">(optionnel)</span></label>
+              <input class="input" id="f-mail" name="Courriel" type="email" autocomplete="email" placeholder="marie@exemple.com" aria-describedby="err-mail" data-email>
+              <p class="err" id="err-mail" hidden><svg class="ico"><use href="#i-alert"/></svg><span>Vérifiez l’adresse courriel.</span></p>
             </div>
           </div>
         </fieldset>
 
         <!-- Étape 2 -->
         <fieldset class="step" data-step="1">
-          <legend data-en="The job">Les détails</legend>
+          <legend>Les détails</legend>
 
           <fieldset class="svc-group" data-group="dem">
-            <p class="svc-group__t" data-en="For a move">Pour un déménagement</p>
+            <p class="svc-group__t">Pour un déménagement</p>
             <div class="addr">
-              <p class="addr__t" data-en="Moving from">Départ</p>
+              <p class="addr__t">Départ</p>
               <div class="f">
-                <label for="f-dep"><span data-en="Starting address">Adresse de départ</span> <span class="req" aria-hidden="true">*</span></label>
+                <label for="f-dep"><span>Adresse de départ</span> <span class="req" aria-hidden="true">*</span></label>
                 <input class="input" id="f-dep" name="Adresse départ" autocomplete="street-address" data-requis placeholder="123, rue Principale" aria-describedby="err-dep">
-                <p class="err" id="err-dep" hidden><svg class="ico"><use href="#i-alert"/></svg><span data-en="Enter the starting address.">Écrivez l’adresse de départ.</span></p>
+                <p class="err" id="err-dep" hidden><svg class="ico"><use href="#i-alert"/></svg><span>Écrivez l’adresse de départ.</span></p>
               </div>
               <div class="row2">
-                <div class="f"><label for="f-dep-type" data-en="Type">Type</label>
-                  <select class="input" id="f-dep-type" name="Type départ"><option value="Maison" data-en="House">Maison</option><option value="Appartement" data-en="Apartment">Appartement</option><option value="Bureau" data-en="Office">Bureau</option><option value="Autre" data-en="Other">Autre</option></select></div>
-                <div class="f"><label for="f-dep-etage" data-en="Floor">Étage</label>
-                  <select class="input" id="f-dep-etage" name="Étage départ"><option value="Rez-de-chaussée" data-en="Ground floor">Rez-de-chaussée</option><option value="1er étage" data-en="1st floor">1er étage</option><option value="2e étage" data-en="2nd floor">2e étage</option><option value="3e+" data-en="3rd floor or higher">3e étage ou plus</option></select></div>
+                <div class="f"><label for="f-dep-type">Type</label>
+                  <select class="input" id="f-dep-type" name="Type départ"><option value="Maison">Maison</option><option value="Appartement">Appartement</option><option value="Bureau">Bureau</option><option value="Autre">Autre</option></select></div>
+                <div class="f"><label for="f-dep-etage">Étage</label>
+                  <select class="input" id="f-dep-etage" name="Étage départ"><option value="Rez-de-chaussée">Rez-de-chaussée</option><option value="1er étage">1er étage</option><option value="2e étage">2e étage</option><option value="3e+">3e étage ou plus</option></select></div>
               </div>
             </div>
             <div class="addr">
-              <p class="addr__t" data-en="Moving to">Destination</p>
+              <p class="addr__t">Destination</p>
               <div class="f">
-                <label for="f-dest"><span data-en="Destination address">Adresse de destination</span> <span class="req" aria-hidden="true">*</span></label>
+                <label for="f-dest"><span>Adresse de destination</span> <span class="req" aria-hidden="true">*</span></label>
                 <input class="input" id="f-dest" name="Adresse destination" data-requis placeholder="456, avenue des Pins" aria-describedby="err-dest">
-                <p class="err" id="err-dest" hidden><svg class="ico"><use href="#i-alert"/></svg><span data-en="Enter the destination address.">Écrivez l’adresse de destination.</span></p>
+                <p class="err" id="err-dest" hidden><svg class="ico"><use href="#i-alert"/></svg><span>Écrivez l’adresse de destination.</span></p>
               </div>
               <div class="row2">
-                <div class="f"><label for="f-dest-type" data-en="Type">Type</label>
-                  <select class="input" id="f-dest-type" name="Type destination"><option value="Maison" data-en="House">Maison</option><option value="Appartement" data-en="Apartment">Appartement</option><option value="Bureau" data-en="Office">Bureau</option><option value="Autre" data-en="Other">Autre</option></select></div>
-                <div class="f"><label for="f-dest-etage" data-en="Floor">Étage</label>
-                  <select class="input" id="f-dest-etage" name="Étage destination"><option value="Rez-de-chaussée" data-en="Ground floor">Rez-de-chaussée</option><option value="1er étage" data-en="1st floor">1er étage</option><option value="2e étage" data-en="2nd floor">2e étage</option><option value="3e+" data-en="3rd floor or higher">3e étage ou plus</option></select></div>
+                <div class="f"><label for="f-dest-type">Type</label>
+                  <select class="input" id="f-dest-type" name="Type destination"><option value="Maison">Maison</option><option value="Appartement">Appartement</option><option value="Bureau">Bureau</option><option value="Autre">Autre</option></select></div>
+                <div class="f"><label for="f-dest-etage">Étage</label>
+                  <select class="input" id="f-dest-etage" name="Étage destination"><option value="Rez-de-chaussée">Rez-de-chaussée</option><option value="1er étage">1er étage</option><option value="2e étage">2e étage</option><option value="3e+">3e étage ou plus</option></select></div>
               </div>
             </div>
             <div class="addr">
               <div class="row2">
-                <div class="f"><label for="f-boites" data-en="Number of boxes">Nombre de boîtes</label>
-                  <select class="input" id="f-boites" name="Nombre de boîtes"><option value="Non précisé" data-en="Not sure yet">Je ne sais pas</option><option value="Moins de 10 boîtes" data-en="Fewer than 10 boxes">Moins de 10 boîtes</option><option value="10–25 boîtes" data-en="10–25 boxes">10–25 boîtes</option><option value="25–50 boîtes" data-en="25–50 boxes">25–50 boîtes</option><option value="50+ boîtes" data-en="50+ boxes">50 boîtes ou plus</option></select></div>
-                <div class="f"><label for="f-meubles"><span data-en="Main furniture">Meubles principaux</span> <span class="opt" data-en="(optional)">(optionnel)</span></label>
-                  <input class="input" id="f-meubles" name="Meubles principaux" placeholder="Sofa, lit, réfrigérateur…" data-en-placeholder="Sofa, bed, fridge…"></div>
+                <div class="f"><label for="f-boites">Nombre de boîtes</label>
+                  <select class="input" id="f-boites" name="Nombre de boîtes"><option value="Non précisé">Je ne sais pas</option><option value="Moins de 10 boîtes">Moins de 10 boîtes</option><option value="10–25 boîtes">10–25 boîtes</option><option value="25–50 boîtes">25–50 boîtes</option><option value="50+ boîtes">50 boîtes ou plus</option></select></div>
+                <div class="f"><label for="f-meubles"><span>Meubles principaux</span> <span class="opt">(optionnel)</span></label>
+                  <input class="input" id="f-meubles" name="Meubles principaux" placeholder="Sofa, lit, réfrigérateur…"></div>
               </div>
             </div>
           </fieldset>
 
           <fieldset class="svc-group" data-group="deb">
-            <p class="svc-group__t" data-en="For a junk removal">Pour un désencombrement</p>
+            <p class="svc-group__t">Pour un désencombrement</p>
             <div class="f">
-              <label for="f-ram"><span data-en="Pickup address">Adresse de ramassage</span> <span class="req" aria-hidden="true">*</span></label>
+              <label for="f-ram"><span>Adresse de ramassage</span> <span class="req" aria-hidden="true">*</span></label>
               <input class="input" id="f-ram" name="Adresse ramassage" autocomplete="street-address" data-requis placeholder="123, rue Principale" aria-describedby="err-ram">
-              <p class="err" id="err-ram" hidden><svg class="ico"><use href="#i-alert"/></svg><span data-en="Enter the pickup address.">Écrivez l’adresse de ramassage.</span></p>
+              <p class="err" id="err-ram" hidden><svg class="ico"><use href="#i-alert"/></svg><span>Écrivez l’adresse de ramassage.</span></p>
             </div>
             <div class="f">
-              <label for="f-quoi"><span data-en="What are we picking up?">Qu’est-ce qu’on vient chercher&#8239;?</span> <span class="req" aria-hidden="true">*</span></label>
-              <textarea class="input" id="f-quoi" name="Items à ramasser" data-requis placeholder="Sofa, réfrigérateur, débris de rénovation, vieux électros…" data-en-placeholder="Sofa, fridge, renovation debris, old appliances…" aria-describedby="err-quoi"></textarea>
-              <p class="err" id="err-quoi" hidden><svg class="ico"><use href="#i-alert"/></svg><span data-en="Tell us in a few words what needs to go.">Décrivez en quelques mots ce qu’il faut ramasser.</span></p>
+              <label for="f-quoi"><span>Qu’est-ce qu’on vient chercher&#8239;?</span> <span class="req" aria-hidden="true">*</span></label>
+              <textarea class="input" id="f-quoi" name="Items à ramasser" data-requis placeholder="Sofa, réfrigérateur, débris de rénovation, vieux électros…" aria-describedby="err-quoi"></textarea>
+              <p class="err" id="err-quoi" hidden><svg class="ico"><use href="#i-alert"/></svg><span>Décrivez en quelques mots ce qu’il faut ramasser.</span></p>
             </div>
           </fieldset>
 
           <fieldset class="svc-group" data-group="liv">
-            <p class="svc-group__t" data-en="For a small delivery">Pour une petite livraison</p>
+            <p class="svc-group__t">Pour une petite livraison</p>
             <div class="f">
-              <label for="f-pick"><span data-en="Where do we pick up the item?">Où aller chercher l’article&#8239;?</span> <span class="req" aria-hidden="true">*</span></label>
-              <input class="input" id="f-pick" name="Ramassage chez" data-requis placeholder="IKEA, Marketplace…" data-en-placeholder="IKEA, Marketplace seller…" aria-describedby="err-pick">
-              <p class="err" id="err-pick" hidden><svg class="ico"><use href="#i-alert"/></svg><span data-en="Tell us where to pick up the item.">Écrivez où aller chercher l’article.</span></p>
+              <label for="f-pick"><span>Où aller chercher l’article&#8239;?</span> <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" id="f-pick" name="Ramassage chez" data-requis placeholder="IKEA, Marketplace…" aria-describedby="err-pick">
+              <p class="err" id="err-pick" hidden><svg class="ico"><use href="#i-alert"/></svg><span>Écrivez où aller chercher l’article.</span></p>
             </div>
             <div class="f">
-              <label for="f-item"><span data-en="What are we delivering?">Quoi livrer&#8239;?</span> <span class="req" aria-hidden="true">*</span></label>
-              <input class="input" id="f-item" name="Item à livrer" data-requis placeholder="Bibliothèque, sofa…" data-en-placeholder="Bookcase, sofa…" aria-describedby="err-item">
-              <p class="err" id="err-item" hidden><svg class="ico"><use href="#i-alert"/></svg><span data-en="Tell us what to deliver.">Dites-nous ce qu’il faut livrer.</span></p>
+              <label for="f-item"><span>Quoi livrer&#8239;?</span> <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" id="f-item" name="Item à livrer" data-requis placeholder="Bibliothèque, sofa…" aria-describedby="err-item">
+              <p class="err" id="err-item" hidden><svg class="ico"><use href="#i-alert"/></svg><span>Dites-nous ce qu’il faut livrer.</span></p>
             </div>
             <div class="row2">
               <div class="f">
-                <label for="f-livr"><span data-en="Delivery address">Adresse de livraison</span> <span class="req" aria-hidden="true">*</span></label>
+                <label for="f-livr"><span>Adresse de livraison</span> <span class="req" aria-hidden="true">*</span></label>
                 <input class="input" id="f-livr" name="Adresse livraison" autocomplete="street-address" data-requis placeholder="123, rue Principale" aria-describedby="err-livr">
-                <p class="err" id="err-livr" hidden><svg class="ico"><use href="#i-alert"/></svg><span data-en="Enter the delivery address.">Écrivez l’adresse de livraison.</span></p>
+                <p class="err" id="err-livr" hidden><svg class="ico"><use href="#i-alert"/></svg><span>Écrivez l’adresse de livraison.</span></p>
               </div>
-              <div class="f"><label for="f-livr-etage" data-en="Delivery floor">Étage de livraison</label>
-                <select class="input" id="f-livr-etage" name="Étage livraison"><option value="Rez-de-chaussée" data-en="Ground floor">Rez-de-chaussée</option><option value="1er étage" data-en="1st floor">1er étage</option><option value="2e étage" data-en="2nd floor">2e étage</option><option value="3e+" data-en="3rd floor or higher">3e étage ou plus</option></select></div>
+              <div class="f"><label for="f-livr-etage">Étage de livraison</label>
+                <select class="input" id="f-livr-etage" name="Étage livraison"><option value="Rez-de-chaussée">Rez-de-chaussée</option><option value="1er étage">1er étage</option><option value="2e étage">2e étage</option><option value="3e+">3e étage ou plus</option></select></div>
             </div>
           </fieldset>
         </fieldset>
 
         <!-- Étape 3 -->
         <fieldset class="step" data-step="2">
-          <legend data-en="The date">La date</legend>
+          <legend>La date</legend>
           <div class="row2">
-            <div class="f"><label for="f-date" data-en="Preferred date">Date souhaitée</label><input class="input num" id="f-date" name="Date souhaitée" type="date" aria-describedby="err-date">
-              <p class="err" id="err-date" hidden><svg class="ico"><use href="#i-alert"/></svg><span data-en="Choose a valid date, today or later.">Choisissez une date valide, aujourd’hui ou plus tard.</span></p></div>
-            <div class="f"><label for="f-heure" data-en="Time">Heure</label>
-              <select class="input" id="f-heure" name="Heure"><option value="Flexible" selected>Flexible</option><option value="Matin (7h–10h)" data-en="7 to 10 a.m.">7&nbsp;h à 10&nbsp;h</option><option value="Avant-midi (10h–12h)" data-en="10 a.m. to noon">10&nbsp;h à 12&nbsp;h</option><option value="Après-midi (12h–17h)" data-en="Noon to 5 p.m.">12&nbsp;h à 17&nbsp;h</option><option value="Soir (17h–20h)" data-en="5 to 8 p.m.">17&nbsp;h à 20&nbsp;h</option></select></div>
+            <div class="f"><label for="f-date">Date souhaitée</label><input class="input num" id="f-date" name="Date souhaitée" type="date" aria-describedby="err-date">
+              <p class="err" id="err-date" hidden><svg class="ico"><use href="#i-alert"/></svg><span>Choisissez une date valide, aujourd’hui ou plus tard.</span></p></div>
+            <div class="f"><label for="f-heure">Heure</label>
+              <select class="input" id="f-heure" name="Heure"><option value="Flexible" selected>Flexible</option><option value="Matin (7h–10h)">7&nbsp;h à 10&nbsp;h</option><option value="Avant-midi (10h–12h)">10&nbsp;h à 12&nbsp;h</option><option value="Après-midi (12h–17h)">12&nbsp;h à 17&nbsp;h</option><option value="Soir (17h–20h)">17&nbsp;h à 20&nbsp;h</option></select></div>
           </div>
-          <div class="f"><label for="f-notes"><span>Notes</span> <span class="opt" data-en="(optional)">(optionnel)</span></label><textarea class="input" id="f-notes" name="Notes" placeholder="Accès difficile, objets fragiles, animaux…" data-en-placeholder="Difficult access, fragile items, pets…"></textarea></div>
+          <div class="f"><label for="f-notes"><span>Notes</span> <span class="opt">(optionnel)</span></label><textarea class="input" id="f-notes" name="Notes" placeholder="Accès difficile, objets fragiles, animaux…"></textarea></div>
         </fieldset>
 
         <div class="form__nav">
-          <button class="btn btn--text" type="button" data-back hidden data-en="Back">Retour</button>
+          <button class="btn btn--text" type="button" data-back hidden>Retour</button>
           <button class="btn btn--primary" type="submit" data-next>Envoyer la demande</button>
         </div>
-        <p class="form__fail" data-fail role="alert" hidden><span data-en="The request could not be sent. Try again, or call us at">L’envoi n’a pas fonctionné. Réessayez, ou appelez-nous au</span> <a class="num" href="tel:4388738605">(438)&nbsp;873-8605</a>.</p>
-        <p class="form__fail" data-incertain role="alert" hidden><span data-en="We can’t confirm that your request was received. Please call Mobilo at">Nous ne pouvons pas confirmer que votre demande est bien arrivée. Appelez Mobilo au</span> <a class="num" href="tel:4388738605">(438)&nbsp;873-8605</a> <span data-en="before sending it again.">avant de la renvoyer.</span></p>
-        <p class="form__fine"><span data-en="We reply within 24&nbsp;hours, no commitment. No spam.">Réponse en 24&nbsp;h, sans engagement. Pas de pourriel.</span> <a class="tl" href="confidentialite.html" data-en="Privacy policy">Confidentialité</a></p>
+        <p class="form__fail" data-fail role="alert" hidden><span>L’envoi n’a pas fonctionné. Réessayez, ou appelez-nous au</span> <a class="num" href="tel:4388738605">(438)&nbsp;873-8605</a>.</p>
+        <p class="form__fail" data-incertain role="alert" hidden><span>Nous ne pouvons pas confirmer que votre demande est bien arrivée. Appelez Mobilo au</span> <a class="num" href="tel:4388738605">(438)&nbsp;873-8605</a> <span>avant de la renvoyer.</span></p>
+        <p class="form__fine"><span>Réponse en 24&nbsp;h, sans engagement. Pas de pourriel.</span> <a class="tl" href="confidentialite.html">Confidentialité</a></p>
       </form>
 
       <div class="done" data-done hidden tabindex="-1" role="status">
         <span class="done__check"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-        <h3 data-en="Request sent!">Demande envoyée&#8239;!</h3>
-        <p data-en="We’ll contact you within 24&nbsp;hours. Thank you for choosing Mobilo.">On vous contacte dans les 24&nbsp;h. Merci de nous faire confiance.</p>
-        <button class="btn btn--ghost" type="button" data-again data-en="Send another request">Faire une autre demande</button>
+        <h3>Demande envoyée&#8239;!</h3>
+        <p>On vous contacte dans les 24&nbsp;h. Merci de nous faire confiance.</p>
+        <button class="btn btn--ghost" type="button" data-again>Faire une autre demande</button>
       </div>
     </div>
   </div>
@@ -415,43 +428,43 @@
   <div class="wrap">
     <div class="end__grid">
       <div>
-        <h2 class="end__title" id="end-title" data-en="Ready to move?">Prêt à déménager&#8239;?</h2>
-        <p class="end__sub" data-en="We handle everything. Call us or fill out the form.">On s’occupe de tout. Appelez-nous ou remplissez le formulaire.</p>
+        <h2 class="end__title" id="end-title">Prêt à déménager&#8239;?</h2>
+        <p class="end__sub">On s’occupe de tout. Appelez-nous ou remplissez le formulaire.</p>
         <div class="end__actions" data-cta-watch>
-          <a class="btn btn--line" href="tel:4388738605"><svg class="ico"><use href="#i-phone"/></svg><span data-en="Call now">Appeler maintenant</span></a>
-          <a class="btn btn--lime" href="#contact" data-en="Free quote">Devis gratuit</a>
+          <a class="btn btn--line" href="tel:4388738605"><svg class="ico"><use href="#i-phone"/></svg><span>Appeler maintenant</span></a>
+          <a class="btn btn--lime" href="#contact">Devis gratuit</a>
         </div>
       </div>
       <ul class="end__contact">
-        <li><span class="end__k" data-en="Phone">Téléphone</span><a class="end__v num" href="tel:4388738605">(438)&nbsp;873-8605</a></li>
-        <li><span class="end__k" data-en="Email">Courriel</span><a class="end__v" href="mailto:mobilomoving.co@gmail.com">mobilomoving.co@gmail.com</a></li>
+        <li><span class="end__k">Téléphone</span><a class="end__v num" href="tel:4388738605">(438)&nbsp;873-8605</a></li>
+        <li><span class="end__k">Courriel</span><a class="end__v" href="mailto:mobilomoving.co@gmail.com">mobilomoving.co@gmail.com</a></li>
         <li><span class="end__k">Instagram</span><a class="end__v" href="https://instagram.com/mobilo.co" target="_blank" rel="noopener">@mobilo.co</a></li>
       </ul>
     </div>
-    <nav class="end__pages" aria-label="Pages du site" data-en-aria-label="Site pages">
+    <nav class="end__pages" aria-label="Pages du site">
       <ul class="end__nav">
-        <li><a href="index.html#hero" data-en="Home">Accueil</a></li>
-        <li><a href="demenagements.html" data-en="Moving">Déménagements</a></li>
-        <li><a href="desencombrement.html" data-en="Junk removal">Désencombrement</a></li>
-        <li><a href="petites-livraisons.html" data-en="Small deliveries">Petites livraisons</a></li>
-        <li><a href="index.html#zones" data-en="Service areas">Zones desservies</a></li>
+        <li><a href="index.html#hero">Accueil</a></li>
+        <li><a href="demenagements.html">Déménagements</a></li>
+        <li><a href="desencombrement.html">Désencombrement</a></li>
+        <li><a href="petites-livraisons.html">Petites livraisons</a></li>
+        <li><a href="index.html#zones">Zones desservies</a></li>
         <li><a href="index.html#faq">FAQ</a></li>
-        <li><a href="confidentialite.html" data-en="Privacy">Confidentialité</a></li>
+        <li><a href="confidentialite.html">Confidentialité</a></li>
       </ul>
     </nav>
     <div class="end__foot">
-      <a class="end__brand" href="index.html#hero" aria-label="Mobilo, retour à l’accueil" data-en-aria-label="Mobilo, back to the home page">
+      <a class="end__brand" href="index.html#hero" aria-label="Mobilo, retour à l’accueil">
         <span class="brand" aria-hidden="true"><svg class="logo" viewBox="32.31 -2.63 412.57 242.04" aria-hidden="true" focusable="false"><g class="logo__mk"><g class="logo__traits"><path class="logo__t" d="M48.2 7H301.5L295 35.4H238.5L219 17.1H45.9Z"/><path class="logo__t" d="M64.05 46.1H293.8L287.4 75H225.4L205.6 56.4H61.75Z"/><path class="logo__t" d="M79.9 85.9H285.5L279.2 114.8H211.2L191.8 96.1H77.6Z"/><path class="logo__t" d="M95.75 125H276.9L270.4 154.4H198.2L177.9 135.8H93.45Z"/></g><path class="logo__cam" fill-rule="evenodd" d="M317.8 161.9C318.8 161.5 319.1 161.1 319.9 158.5C324.4 145.2 338.1 134.9 351.3 134.9C352.6 135 356 135.2 356.6 135.4C361.2 136.6 364.2 138.2 367.1 141.1C371.6 145.6 374 152.9 373.1 159.3C372.8 161 373 161.6 373.9 161.9C374.9 162.3 416.7 162.2 417.7 161.8C421.2 160.4 422.8 158 423.9 151.8C424.1 150.9 424.4 149.6 424.6 148.9C424.7 148.2 425 147.1 425.1 146.4C425.5 144.2 426.1 141.6 426.4 140.6C427.7 135.2 426.7 132.8 422.8 131.8C420.7 131.2 420.6 130.8 421.3 127.5C421.4 126.8 421.7 125.3 421.9 124C422.2 122.8 422.4 121.6 422.5 121.4C422.6 121.1 423.3 118.1 423.9 114.9C424.1 113.8 424.4 112.3 424.6 111.6C424.7 110.8 425 109.5 425.1 108.6C425.3 107.7 425.5 106.4 425.6 105.8C425.8 104.7 425.7 104.1 425.3 102.2C425.2 101.7 425.1 101 425.1 100.5C425.1 98 423.6 93.6 421.5 90.1C421.1 89.4 420.4 88.1 420 87.3C419.7 86.6 419 85.3 418.5 84.6C418.1 83.9 417.4 82.5 416.9 81.6C416.5 80.8 415.8 79.5 415.4 78.9C415.1 78.2 414.4 77.1 414 76.3C413.6 75.5 412.9 74.2 412.4 73.4C412 72.6 411.4 71.5 411.1 71C410.8 70.4 410.3 69.5 410 69C409.7 68.5 409 67.2 408.5 66.3C408 65.3 407.3 64 406.9 63.4C406.6 62.7 406 61.7 405.7 61.1C405.4 60.5 404.8 59.4 404.3 58.7C403.9 57.9 403.2 56.7 402.8 55.9C402.4 55.1 401.8 53.9 401.3 53.2C400.9 52.4 400.2 51.1 399.7 50.2C399.3 49.3 398.6 48.1 398.3 47.6C397.9 47 397.3 45.9 396.9 45.1C396.5 44.3 395.9 43.3 395.7 43C395.5 42.6 394.9 41.6 394.4 40.7C394 39.8 393.4 38.7 393.1 38.2C392.8 37.7 392.2 36.8 391.9 36.1C389.1 31.2 384.6 28 379.6 27.3C378.7 27.2 377.7 27.1 377.3 27C375.3 26.7 319.1 26.9 317.3 27.2C310.7 28.4 308.4 31.4 306.4 41.2C305.9 43.8 305.3 46.6 305.1 47.5C304.9 48.3 304.4 50.5 304.1 52.4C303.7 54.3 303.2 56.5 303 57.4C302.8 58.3 302.3 60.6 301.9 62.6C301.5 64.5 301.1 66.5 301 67C300.9 67.5 300.3 70.1 299.8 72.7C299.3 75.3 298.7 78.3 298.4 79.3C297.8 81.9 296.9 86.3 295.7 92.3C295.1 95.1 294.5 98.1 294.3 98.8C294.2 99.6 293.8 101.1 293.6 102.1C293.4 103.2 293.1 104.8 292.8 105.6C292.6 106.5 292.3 108.1 292.1 109.3C291.1 114.2 290.8 115.5 290.4 117.6C290.1 118.8 289.7 120.7 289.5 121.7C289.3 122.7 288.9 124.3 288.7 125.1C288.5 126 288.2 127.6 288 128.6C287.3 132.4 286.9 134.5 286.4 136.6C285.7 139.5 285.2 142.1 284.9 143.8C284.8 144.5 284.5 145.5 284.4 146.1C284.1 147.1 283.7 149.3 283.1 152.4C282 157.6 284.3 161.3 288.9 162C289.9 162.2 317.4 162.1 317.8 161.9ZM321.6 94.4C319.5 93.9 317.9 91.2 318.4 88.9C318.7 87.1 319.2 84.9 319.5 83.5C319.8 82 320.3 80 321.1 75.5C321.3 74.5 321.6 73.2 321.7 72.7C321.9 72.1 322.2 70.7 322.4 69.5C323.2 65.7 323.8 62.8 323.9 62.2C324 61.8 324.2 60.7 324.4 59.8C324.9 57.9 325.5 54.7 326.1 51.7C327.6 43.6 329.1 40.8 332.6 39.9C333.8 39.5 373.9 39.5 375 39.8C378.2 40.8 381 43.5 383.2 47.8C383.7 48.8 384.5 50.2 384.8 50.8C385.2 51.4 385.9 52.7 386.4 53.6C386.8 54.5 387.5 55.8 387.9 56.4C388.2 57 389 58.3 389.5 59.2C390 60.2 390.7 61.6 391.1 62.3C391.5 62.9 392.1 64 392.4 64.6C392.8 65.3 393.4 66.4 393.8 67.2C394.3 67.9 394.9 69.1 395.3 69.9C395.7 70.7 396.4 71.9 396.8 72.7C397.3 73.4 397.8 74.4 398.1 75C398.4 75.5 398.9 76.5 399.3 77.1C405.2 86.7 405 92.7 398.9 94.3C397.9 94.5 322.7 94.6 321.6 94.4Z"/></g><g class="logo__mot"><path class="logo__l" fill-rule="evenodd" d="M80.53 212.08C80.53 201.29 80.73 193.99 81.01 193.99C81.58 193.99 82.03 195.21 88.74 214.74L94.04 230.15L98.68 230.16L103.32 230.16L109.58 212.08C113.02 202.13 116.03 193.99 116.27 193.99C116.51 193.99 116.71 202.13 116.71 212.08L116.71 230.16L121.8 230.16L126.9 230.16L126.9 202.71L126.9 175.25L120.91 175.22C117.62 175.2 114.49 175.36 113.96 175.58C113.24 175.87 111.36 180.75 106.31 195.51C102.62 206.26 99.39 215.13 99.12 215.22C98.84 215.31 95.64 206.64 92 195.95C88.36 185.27 85.07 176.22 84.7 175.83C84.2 175.32 82.34 175.14 77.44 175.14L70.85 175.14L70.85 202.65L70.85 230.16L75.69 230.16L80.53 230.16L80.53 212.08Z"/><path class="logo__l" fill-rule="evenodd" d="M173.52 230.07C182.37 228.15 188.8 221.21 190.89 211.31C192.04 205.89 191.63 195.49 190.09 190.97C186.27 179.75 176.71 173.86 163.84 174.79C151.56 175.68 143.63 183.01 141.35 195.59C140.46 200.51 140.7 208.44 141.89 212.77C145.7 226.73 157.96 233.44 173.52 230.07ZM161.13 220.53C155.95 218.74 153.28 214.68 152.33 207.15C151.97 204.24 151.98 201.61 152.37 198.42C153.54 188.76 157.82 184.31 165.93 184.31C170.75 184.31 173.13 185.16 175.85 187.88C178.89 190.91 179.9 193.82 180.25 200.68C180.88 212.6 177.49 219.34 170.06 220.97C166.6 221.72 164.25 221.61 161.13 220.53Z"/><path class="logo__l" fill-rule="evenodd" d="M238.38 228.91C241.59 227.78 245.27 224.69 246.65 221.97C248.75 217.86 248.83 211.15 246.83 206.94C245.76 204.67 242.52 201.89 239.67 200.81L237.45 199.96L240.47 197.1C243.11 194.6 243.56 193.88 244.12 191.31C244.94 187.57 244.16 183.74 241.99 180.74C240.07 178.09 236.05 176.15 231.4 175.64C227.08 175.16 208.38 175 206.67 175.43L205.36 175.76L205.36 203L205.36 230.23L220.52 230.05C233.74 229.89 236.02 229.75 238.38 228.91ZM216.57 213.29L216.57 205.07L224.36 205.28C231.34 205.47 232.35 205.61 234.01 206.64C236.44 208.14 237.74 211.35 237.27 214.72C236.52 220.24 234.06 221.48 223.83 221.49L216.57 221.5L216.57 213.29ZM216.57 190.38L216.57 183.72L223.7 183.89C230.65 184.05 230.85 184.09 232.19 185.42C233.24 186.47 233.6 187.42 233.77 189.5C234.04 192.93 233.34 194.74 231.23 196.03C229.8 196.9 228.66 197.04 223.07 197.04L216.57 197.05L216.57 190.38Z"/><path class="logo__l" fill-rule="evenodd" d="M272.11 202.96C272.11 178.62 272.02 175.72 271.3 175.45C270.26 175.05 263.26 175.05 262.22 175.45C261.49 175.72 261.41 178.62 261.41 202.96L261.41 230.16L266.76 230.16L272.11 230.16L272.11 202.96Z"/><path class="logo__l" fill-rule="evenodd" d="M324.08 225.58L324.08 220.99L311.86 220.99L299.63 220.99L299.5 198.19L299.37 175.39L294.02 175.39L288.67 175.39L288.54 202.78L288.4 230.16L306.24 230.16L324.08 230.16L324.08 225.58Z"/><path class="logo__l" fill-rule="evenodd" d="M365.09 230.06C374.02 228.11 380.36 221.26 382.47 211.31C383.62 205.89 383.21 195.49 381.67 190.97C377.84 179.75 368.28 173.86 355.42 174.79C343.13 175.68 335.21 183.01 332.92 195.59C332.04 200.47 332.29 208.36 333.47 212.77C337.21 226.7 349.57 233.45 365.09 230.06ZM352.7 220.57C347.43 218.68 344.78 214.57 343.91 206.92C343.27 201.28 344.05 194.8 345.8 191.1C347.93 186.59 351.86 184.31 357.5 184.31C362.33 184.31 364.7 185.16 367.44 187.89C370.95 191.39 371.72 194.1 371.7 202.91C371.69 209.13 371.54 210.41 370.52 212.98C369.87 214.59 368.81 216.55 368.17 217.32C365.16 220.89 357.89 222.42 352.7 220.57Z"/></g></svg></span>
-        <small data-en="Moving &amp; Junk Removal">Déménagement &amp; Désencombrement</small>
+        <small>Déménagement &amp; Désencombrement</small>
       </a>
-      <p class="end__copy">© 2026 Mobilo Moving&nbsp;· Gatineau&nbsp;· Ottawa&nbsp;· Outaouais&nbsp;· <span data-en="Website by">Site par</span> <a href="https://agenceuio.ca" target="_blank" rel="noopener">Agence UIO</a></p>
+      <p class="end__copy">© 2026 Mobilo Moving&nbsp;· Gatineau&nbsp;· Ottawa&nbsp;· Outaouais&nbsp;· <span>Site par</span> <a href="https://agenceuio.ca" target="_blank" rel="noopener">Agence UIO</a></p>
     </div>
   </div>
 </footer>
 
 <div class="callbar" data-callbar>
-  <a class="btn btn--ghost" href="tel:4388738605"><svg class="ico"><use href="#i-phone"/></svg><span data-en="Call">Appeler</span></a>
-  <a class="btn btn--primary" href="#contact" data-en="Free quote">Devis gratuit</a>
+  <a class="btn btn--ghost" href="tel:4388738605"><svg class="ico"><use href="#i-phone"/></svg><span>Appeler</span></a>
+  <a class="btn btn--primary" href="#contact">Devis gratuit</a>
 </div>
 
 <!-- Google tag (gtag.js) -->

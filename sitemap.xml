@@ -4,32 +4,82 @@
 
   <url>
     <loc>https://themobilo.com/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://themobilo.com/"/>
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://themobilo.com/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://themobilo.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themobilo.com/"/>
+  </url>
+
+  <url>
+    <loc>https://themobilo.com/en/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://themobilo.com/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://themobilo.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themobilo.com/"/>
   </url>
 
   <url>
     <loc>https://themobilo.com/demenagements.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://themobilo.com/demenagements.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://themobilo.com/en/moving.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themobilo.com/demenagements.html"/>
+  </url>
+
+  <url>
+    <loc>https://themobilo.com/en/moving.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://themobilo.com/demenagements.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://themobilo.com/en/moving.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themobilo.com/demenagements.html"/>
   </url>
 
   <url>
     <loc>https://themobilo.com/desencombrement.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://themobilo.com/desencombrement.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://themobilo.com/en/junk-removal.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themobilo.com/desencombrement.html"/>
+  </url>
+
+  <url>
+    <loc>https://themobilo.com/en/junk-removal.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://themobilo.com/desencombrement.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://themobilo.com/en/junk-removal.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themobilo.com/desencombrement.html"/>
   </url>
 
   <url>
     <loc>https://themobilo.com/petites-livraisons.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://themobilo.com/petites-livraisons.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://themobilo.com/en/small-deliveries.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themobilo.com/petites-livraisons.html"/>
+  </url>
+
+  <url>
+    <loc>https://themobilo.com/en/small-deliveries.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://themobilo.com/petites-livraisons.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://themobilo.com/en/small-deliveries.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://themobilo.com/petites-livraisons.html"/>
   </url>
 
 </urlset>

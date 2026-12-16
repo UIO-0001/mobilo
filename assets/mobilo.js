@@ -12,71 +12,31 @@
   const NB = '\u00A0';
 
   /* ---------- Langue ----------
-     Le français est dans la page. L'anglais est dans les attributs data-en (texte) et data-en-… (attributs).
-     Le bouton EN / FR échange les deux, sans recharger la page. */
+     Chaque langue a ses pages : le français à la racine, l'anglais dans en/ (pages faites par _src/construire.py).
+     La langue de la page est dans <html data-langue>, et la page de l'autre langue dans data-autre.
+     Le bouton EN / FR est un vrai lien vers l'autre page ; il retient aussi le choix du visiteur
+     (la tête des pages françaises s'en sert pour aller tout de suite en anglais, voir _src/gabarits/tete.html). */
   const Lang = (() => {
-    const ATTRS = ['aria-label', 'placeholder', 'alt', 'content', 'style', 'title'];
-    const defaut = (navigator.language || 'fr').toLowerCase().indexOf('en') === 0 ? 'en' : 'fr';
-    const suivis = [];
-    let cur = root.getAttribute('data-langue') === 'en' ? 'en' : 'fr';
-    let touche = false;
-    const echanger = to => {
-      $$('[data-en]').forEach(el => {
-        const titre = el.tagName === 'TITLE';
-        if (el.__fr === undefined) el.__fr = titre ? el.textContent : el.innerHTML;
-        const v = to === 'en' ? el.getAttribute('data-en') : el.__fr;
-        if (titre) document.title = v; else el.innerHTML = v;
-      });
-      ATTRS.forEach(a => $$('[data-en-' + a + ']').forEach(el => {
-        const k = '__fr_' + a;
-        if (el[k] === undefined) el[k] = el.getAttribute(a) || '';
-        el.setAttribute(a, to === 'en' ? el.getAttribute('data-en-' + a) : el[k]);
-      }));
-    };
-    // les liens vers les autres pages gardent la langue choisie
-    const liens = () => $$('a[href]').forEach(a => {
-      if (a.__href === undefined) a.__href = a.getAttribute('href');
-      const m = /^([a-z-]+\.html)(#.*)?$/.exec(a.__href);
-      if (m) a.setAttribute('href', m[1] + (cur === defaut ? '' : '?lang=' + cur) + (m[2] || ''));
-    });
-    const boutons = () => $$('[data-lang]').forEach(b => {
-      b.textContent = cur === 'en' ? 'FR' : 'EN';
-      b.lang = cur === 'en' ? 'fr' : 'en';
-      b.setAttribute('aria-label', cur === 'en' ? 'Version française' : 'English version');
-    });
-    const regler = (to, parVisiteur) => {
-      const change = to !== cur;
-      cur = to;
-      root.lang = to === 'en' ? 'en-CA' : 'fr-CA';
-      root.setAttribute('data-langue', to);
-      if (to === 'en' || touche) echanger(to);
-      touche = touche || to === 'en';
-      liens();
-      boutons();
-      if (parVisiteur) {
-        try { localStorage.setItem('mobilo-langue', to); } catch (_) {}
-        try {
-          const u = new URL(location.href);
-          if (to === defaut) u.searchParams.delete('lang'); else u.searchParams.set('lang', to);
-          history.replaceState(null, '', u.pathname + u.search + u.hash);
-        } catch (_) {}
-      }
-      if (change) suivis.forEach(f => f(to));
-    };
+    const cur = root.getAttribute('data-langue') === 'en' ? 'en' : 'fr';
     return {
       get cur() { return cur; },
-      suivre(f) { suivis.push(f); },
-      regler,
+      // la langue ne change plus sur place : on change de page (gardé pour les modules qui s'y abonnent)
+      suivre() {},
       demarrer() {
-        regler(cur, false);
-        root.classList.remove('en-attente');
-        $$('[data-lang]').forEach(b => b.addEventListener('click', () => {
-          regler(cur === 'en' ? 'fr' : 'en', true);
-          dispatchEvent(new Event('resize'));
+        if (!window.mobiloAilleurs) root.classList.remove('en-attente');
+        $$('[data-lang]').forEach(b => b.addEventListener('click', e => {
+          const vers = cur === 'en' ? 'fr' : 'en';
+          try { localStorage.setItem('mobilo-langue', vers); } catch (_) {}
+          const href = b.getAttribute('href');
+          if (!href || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          e.preventDefault();
+          location.href = href + location.hash;
         }));
       }
     };
   })();
+  // le chemin des fichiers du site depuis cette page (« ../ » pour les pages anglaises de en/)
+  const BASE = root.getAttribute('data-base') || '';
   const t = (fr, en) => (Lang.cur === 'en' ? en : fr);
   Lang.demarrer();
 
@@ -635,7 +595,7 @@
       demande = true;
       io.disconnect();
       const s = document.createElement('script');
-      s.src = 'assets/remorque3d.js';
+      s.src = BASE + 'assets/remorque3d.js';
       s.async = true;
       s.onload = brancher;
       s.onerror = sans3D;
@@ -1523,7 +1483,7 @@
       en: { ouvrir: 'Chat with Mobilo', fermer: 'Close chat', salut: 'Got a question? Write to me here, I answer right away.', devis: 'Need help with your quote? Just ask me.' }
     };
     const mot = k => MOTS[Lang.cur === 'en' ? 'en' : 'fr'][k];
-    const IMAGE = 'img/carton-clavardage.webp', CASES = 26;
+    const IMAGE = BASE + 'img/carton-clavardage.webp', CASES = 26;
     // les poses : 0 fermé ; 1 à 4 « toc » (les rabats se soulèvent un peu) ; 5 à 22 il s'ouvre d'un coup (les rabats, puis
     // la bulle sort et rebondit) ; 22 ouvert ; 23 à 25 les trois points de la bulle écrivent.
     const FERME = 0, TOC = 4, OUVERT = 22, ECRIT = [23, 24, 25];
