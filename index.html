@@ -168,7 +168,7 @@
   if (l === 'en') { h.classList.add('en-attente'); setTimeout(function () { h.classList.remove('en-attente'); }, 1500); }
 })(document);
 </script>
-<script src="assets/mobilo.js?v=317e8ff3" defer></script>
+<script src="assets/mobilo.js?v=f600bf7e" defer></script>
 </head>
 <body>
 
@@ -325,7 +325,6 @@
           <h3 class="svc__title" id="svc-t1" data-en="Junk removal">Désencombrement</h3>
           <div class="svc__more"><div>
             <p class="svc__desc" data-en="Furniture, appliances, renovation debris, Marketplace purchases, old equipment. We pick up, load and leave the place clear.">Meubles, électros, débris de rénovation, achats Marketplace, vieil équipement. On ramasse, on charge et on vous laisse la place nette.</p>
-            <p class="svc__tip"><svg class="ico"><use href="#i-bulb"/></svg><span data-en="<strong>Ecocentre tip:</strong> if we go with you and you show a driver’s licence with a Gatineau address, you get 3&nbsp;free drop-offs per year. Conditions apply."><strong>Astuce écocentre&nbsp;:</strong> si on vous accompagne avec votre permis de conduire à une adresse de Gatineau, vous avez droit à 3&nbsp;dépôts gratuits par année. Conditions s’appliquent.</span></p>
             <a class="go svc__go" href="desencombrement.html" data-en="See our junk removal service">Voir le désencombrement</a>
           </div></div>
         </article>
@@ -347,10 +346,10 @@
             </div>
             <dl class="ladder spec__right num">
               <div><dt data-en="1 item">1 meuble</dt><dd data-en="$100">100&nbsp;$</dd></div>
-              <div><dt><span class="long" data-en="¼ trailer">¼ de remorque</span><span class="short">¼</span></dt><dd data-en="$250">250&nbsp;$</dd></div>
-              <div><dt><span class="long" data-en="½ trailer">½ remorque</span><span class="short">½</span></dt><dd data-en="$450">450&nbsp;$</dd></div>
-              <div><dt><span class="long" data-en="¾ trailer">¾ de remorque</span><span class="short">¾</span></dt><dd data-en="$550">550&nbsp;$</dd></div>
-              <div><dt><span class="long" data-en="Full trailer">Remorque pleine</span><span class="short" data-en="Full">Pleine</span></dt><dd data-en="$640">640&nbsp;$</dd></div>
+              <div><dt><span class="long" data-en="¼ trailer">¼ de remorque</span><span class="short">¼</span></dt><dd data-en="$300">300&nbsp;$</dd></div>
+              <div><dt><span class="long" data-en="½ trailer">½ remorque</span><span class="short">½</span></dt><dd data-en="$550">550&nbsp;$</dd></div>
+              <div><dt><span class="long" data-en="¾ trailer">¾ de remorque</span><span class="short">¾</span></dt><dd data-en="$750">750&nbsp;$</dd></div>
+              <div><dt><span class="long" data-en="Full trailer">Remorque pleine</span><span class="short" data-en="Full">Pleine</span></dt><dd data-en="$950">950&nbsp;$</dd></div>
             </dl>
           </div>
         </div>
@@ -451,26 +450,12 @@
       <legend class="sr" data-en="Service">Service</legend>
       <div class="seg seg--type" data-seg>
         <span class="seg__thumb" aria-hidden="true"></span>
-        <label><input type="radio" name="type" value="dem" checked><span data-en="Moving">Déménagement</span></label>
-        <label><input type="radio" name="type" value="deb"><span data-en="Junk removal">Désencombrement</span></label>
+        <label><input type="radio" name="type" value="deb" checked><span data-en="Junk removal">Désencombrement</span></label>
         <label><input type="radio" name="type" value="liv"><span data-en="Small delivery">Petite livraison</span></label>
       </div>
     </fieldset>
 
-    <div class="est__panel" data-panel="dem">
-      <fieldset class="field">
-        <legend data-en="Home size">Taille du logement</legend>
-        <div class="seg seg--wrap" data-seg>
-          <span class="seg__thumb" aria-hidden="true"></span>
-          <label><input type="radio" name="taille" value="0"><span>Studio / 1½</span></label>
-          <label><input type="radio" name="taille" value="1" checked><span>2½ / 3½</span></label>
-          <label><input type="radio" name="taille" value="2"><span>4½ / 5½</span></label>
-          <label><input type="radio" name="taille" value="3"><span data-en="6½ and up">6½ et plus</span></label>
-        </div>
-      </fieldset>
-    </div>
-
-    <div class="est__panel" data-panel="deb" hidden>
+    <div class="est__panel" data-panel="deb">
       <div class="stage">
         <div class="rig" data-rig style="--f:.5">
           <svg class="rig__svg" viewBox="0 0 600 256" aria-hidden="true" focusable="false">
@@ -712,7 +697,7 @@
       </fieldset>
     </div>
 
-    <div class="field" data-km>
+    <div class="field" data-km hidden>
       <label class="flabel" for="km">Distance</label>
       <div class="km">
         <input class="range" type="range" id="km-range" min="0" max="100" step="1" value="15" aria-label="Distance en kilomètres" data-en-aria-label="Distance in kilometres" style="--p:15%">
@@ -728,23 +713,14 @@
       <span class="est__titre" data-en="Estimate">Estimation</span>
       <time class="est__date num" data-est-date></time>
     </div>
-    <p class="est__service" data-est-service>Déménagement</p>
+    <p class="est__service" data-est-service>Désencombrement</p>
     <dl class="est__calc num" data-calc></dl>
     <div class="est__total">
       <p class="est__label" data-en="Estimated total">Total estimé</p>
-      <p class="est__price num" data-price aria-hidden="true">445&nbsp;$ – 795&nbsp;$</p>
-      <p class="sr" aria-live="polite" data-price-live>445&nbsp;$ – 795&nbsp;$</p>
+      <p class="est__price num" data-price aria-hidden="true">550&nbsp;$</p>
+      <p class="sr" aria-live="polite" data-price-live>550&nbsp;$</p>
     </div>
-    <div class="est__inclus" data-inclus="dem">
-      <p data-en="Included">Inclus</p>
-      <ul>
-        <li data-en="2&nbsp;movers and the truck">2&nbsp;déménageurs et le camion</li>
-        <li data-en="Furniture wrapped and protected">Meubles emballés et protégés</li>
-        <li data-en="Loading and unloading">Chargement et déchargement</li>
-        <li data-en="Disassembly and reassembly (beds, wardrobes, tables)">Démontage et remontage (lits, armoires, tables)</li>
-      </ul>
-    </div>
-    <div class="est__inclus" data-inclus="deb" hidden>
+    <div class="est__inclus" data-inclus="deb">
       <p data-en="Included">Inclus</p>
       <ul>
         <li data-en="We pick up and load everything">On ramasse et on charge tout</li>

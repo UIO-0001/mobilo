@@ -4,13 +4,13 @@
       <legend class="sr" data-en="Service">Service</legend>
       <div class="seg seg--type" data-seg>
         <span class="seg__thumb" aria-hidden="true"></span>
-        <label><input type="radio" name="type" value="dem" checked><span data-en="Moving">Déménagement</span></label>
-        <label><input type="radio" name="type" value="deb"><span data-en="Junk removal">Désencombrement</span></label>
+{{#sauf sans_dem}}        <label><input type="radio" name="type" value="dem" checked><span data-en="Moving">Déménagement</span></label>
+{{/sauf sans_dem}}        <label><input type="radio" name="type" value="deb"{{#si sans_dem}} checked{{/si sans_dem}}><span data-en="Junk removal">Désencombrement</span></label>
         <label><input type="radio" name="type" value="liv"><span data-en="Small delivery">Petite livraison</span></label>
       </div>
     </fieldset>
 
-{{/sauf type_fixe}}{{#sauf type_fixe=deb}}{{#sauf type_fixe=liv}}    <div class="est__panel" data-panel="dem">
+{{/sauf type_fixe}}{{#sauf sans_dem}}{{#sauf type_fixe=deb}}{{#sauf type_fixe=liv}}    <div class="est__panel" data-panel="dem">
       <fieldset class="field">
         <legend data-en="Home size">Taille du logement</legend>
         <div class="seg seg--wrap" data-seg>
@@ -23,7 +23,7 @@
       </fieldset>
     </div>
 
-{{/sauf type_fixe=liv}}{{/sauf type_fixe=deb}}{{#sauf type_fixe=dem}}{{#sauf type_fixe=liv}}    <div class="est__panel" data-panel="deb"{{#sauf type_fixe}} hidden{{/sauf type_fixe}}>
+{{/sauf type_fixe=liv}}{{/sauf type_fixe=deb}}{{/sauf sans_dem}}{{#sauf type_fixe=dem}}{{#sauf type_fixe=liv}}    <div class="est__panel" data-panel="deb"{{#sauf type_fixe}}{{#sauf sans_dem}} hidden{{/sauf sans_dem}}{{/sauf type_fixe}}>
       <div class="stage">
         <div class="rig" data-rig style="--f:.5">
           {{> remorque}}
@@ -57,7 +57,7 @@
       </fieldset>
     </div>
 
-{{/sauf type_fixe=deb}}{{/sauf type_fixe=dem}}{{#sauf type_fixe=deb}}    <div class="field" data-km>
+{{/sauf type_fixe=deb}}{{/sauf type_fixe=dem}}{{#sauf type_fixe=deb}}    <div class="field" data-km{{#si sans_dem}} hidden{{/si sans_dem}}>
       <label class="flabel" for="km">Distance</label>
       <div class="km">
         <input class="range" type="range" id="km-range" min="0" max="100" step="1" value="15" aria-label="Distance en kilomètres" data-en-aria-label="Distance in kilometres" style="--p:15%">
@@ -73,14 +73,14 @@
       <span class="est__titre" data-en="Estimate">Estimation</span>
       <time class="est__date num" data-est-date></time>
     </div>
-    <p class="est__service" data-est-service>{{#sauf type_fixe}}Déménagement{{/sauf type_fixe}}{{#si type_fixe=dem}}Déménagement{{/si type_fixe=dem}}{{#si type_fixe=deb}}Désencombrement{{/si type_fixe=deb}}{{#si type_fixe=liv}}Petite livraison{{/si type_fixe=liv}}</p>
+    <p class="est__service" data-est-service>{{#sauf type_fixe}}{{#sauf sans_dem}}Déménagement{{/sauf sans_dem}}{{#si sans_dem}}Désencombrement{{/si sans_dem}}{{/sauf type_fixe}}{{#si type_fixe=dem}}Déménagement{{/si type_fixe=dem}}{{#si type_fixe=deb}}Désencombrement{{/si type_fixe=deb}}{{#si type_fixe=liv}}Petite livraison{{/si type_fixe=liv}}</p>
     <dl class="est__calc num" data-calc></dl>
     <div class="est__total">
       <p class="est__label" data-en="Estimated total">Total estimé</p>
       <p class="est__price num" data-price aria-hidden="true">{{est_prix}}</p>
       <p class="sr" aria-live="polite" data-price-live>{{est_prix}}</p>
     </div>
-{{#sauf type_fixe=deb}}{{#sauf type_fixe=liv}}    <div class="est__inclus" data-inclus="dem">
+{{#sauf sans_dem}}{{#sauf type_fixe=deb}}{{#sauf type_fixe=liv}}    <div class="est__inclus" data-inclus="dem">
       <p data-en="Included">Inclus</p>
       <ul>
         <li data-en="2&nbsp;movers and the truck">2&nbsp;déménageurs et le camion</li>
@@ -89,7 +89,7 @@
         <li data-en="Disassembly and reassembly (beds, wardrobes, tables)">Démontage et remontage (lits, armoires, tables)</li>
       </ul>
     </div>
-{{/sauf type_fixe=liv}}{{/sauf type_fixe=deb}}{{#sauf type_fixe=dem}}{{#sauf type_fixe=liv}}    <div class="est__inclus" data-inclus="deb"{{#sauf type_fixe}} hidden{{/sauf type_fixe}}>
+{{/sauf type_fixe=liv}}{{/sauf type_fixe=deb}}{{/sauf sans_dem}}{{#sauf type_fixe=dem}}{{#sauf type_fixe=liv}}    <div class="est__inclus" data-inclus="deb"{{#sauf type_fixe}}{{#sauf sans_dem}} hidden{{/sauf sans_dem}}{{/sauf type_fixe}}>
       <p data-en="Included">Inclus</p>
       <ul>
         <li data-en="We pick up and load everything">On ramasse et on charge tout</li>

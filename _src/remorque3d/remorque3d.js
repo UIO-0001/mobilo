@@ -558,12 +558,21 @@ function construireCharge(M) {
   mettre(carton(M, 1.8, 1.6, 1.8), 1, -3.75, 1.55, 0, 0.1);
   mettre(carton(M, 1.5, 1.3, 1.5), 1, -3.75, 1.55, 1.6, -0.2);
   mettre(sac(M, 0.75, 12), 1, -6.25, -1.75, 1.8);
+  // (Mobilo, 15 déc. : la remorque doit avoir l'air plus remplie à chaque niveau) un sac de plus, d'autres par-dessus
+  mettre(sac(M, 0.7, 13), 1, -5.75, 0.2, 0);
+  mettre(sac(M, 0.8, 14), 1, -4.1, -0.25, 1.25);
+  mettre(carton(M, 1.3, 1.1, 1.3), 1, -3.75, 1.55, 2.9, 0.25);
+  mettre(carton(M, 1.0, 0.9, 1.0), 1, -3.8, 1.5, 4.0, -0.2);
+  mettre(carton(M, 1.3, 1.1, 1.2), 1, -4.1, -0.25, 2.45, 0.15);
   // ½ : le canapé, la poubelle, d'autres sacs et cartons
   mettre(canape(M), 2, -0.15, -1.85, 0, 0);
   mettre(sac(M, 0.95, 21), 2, 0.0, 0.2, 0);
   mettre(poubelle(M), 2, -1.7, 1.75, 0);
   mettre(carton(M, 1.2, 1.2, 1.2), 2, -1.7, 1.75, 3.05, 0.3);
   mettre(sac(M, 0.85, 22), 2, -2.0, -1.6, 1.7);
+  mettre(carton(M, 1.6, 1.3, 1.5), 2, 0.0, -1.7, 1.76, -0.12);
+  mettre(carton(M, 1.2, 1.0, 1.2), 2, 0.05, -1.75, 3.06, 0.3);
+  mettre(sac(M, 0.8, 23), 2, 0.0, 0.2, 1.4);
   // ¾ : tout le plancher est couvert : la commode, la laveuse, un carton sur le canapé, puis l'arrière (pneus, cartons, sacs)
   mettre(commode(M), 3, 2.1, 1.75, 0, -0.08);
   mettre(laveuse(M), 3, 4.3, -1.95, 0, 0.12);
@@ -574,11 +583,22 @@ function construireCharge(M) {
   mettre(carton(M, 1.7, 1.6, 1.7), 3, 6.8, -2.3, 0, -0.15);
   mettre(carton(M, 1.5, 1.3, 1.5), 3, 6.8, -2.3, 1.6, 0.2);
   mettre(sac(M, 0.72, 33), 3, 6.6, 2.0, 1.8);
+  mettre(sac(M, 0.85, 35), 3, 6.75, -0.3, 1.5);
+  mettre(carton(M, 1.3, 1.1, 1.3), 3, 6.8, -2.3, 2.9, -0.3);
   // pleine : on empile jusqu'en haut : le matelas couché par-dessus, les planches, le tapis roulé, un dernier sac sur les planches
   mettre(matelas(M), 4, 3.0, 0.0, 3.0, 0.05, 0, -0.03);
   mettre(planches(M, 5, 7.2), 4, 3.6, 1.2, 3.8, 0.06);
   mettre(tapis(M), 4, 3.6, -1.6, 3.8, 0.1);
   mettre(sac(M, 0.95, 34), 4, 1.6, 1.25, 4.6);
+  // … et ça dépasse des côtés partout : des cartons et des sacs sur le matelas, sur les planches et sur les piles de l'avant
+  mettre(carton(M, 1.3, 1.0, 1.0), 4, 2.0, -0.6, 3.8, 0.08);
+  mettre(carton(M, 1.2, 1.0, 1.0), 4, 4.6, -0.6, 3.8, -0.1);
+  mettre(sac(M, 1.0, 36), 4, 4.5, 1.3, 4.6);
+  mettre(sac(M, 0.6, 37), 4, -3.8, 1.5, 4.9);
+  mettre(sac(M, 0.85, 38), 4, -6.3, -1.8, 2.9);
+  mettre(sac(M, 0.9, 39), 4, -1.7, 1.75, 4.25);
+  mettre(sac(M, 0.8, 41), 4, -2.0, -1.6, 2.95);
+  mettre(sac(M, 0.8, 42), 4, 6.8, -2.3, 4.0);
   return L;
 }
 
