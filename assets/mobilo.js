@@ -665,7 +665,7 @@
   const est = $('[data-est]');
   if (est) {
     const BASE = [[300, 500], [400, 750], [700, 1200], [875, null]];
-    const VOL = [100, 250, 450, 550, 640];
+    const VOL = [100, 300, 550, 750, 950];
     const ITEMS = [140, 160, 175];
     const KM_DEM = 3, KM_LIV = 2, KM_INCLUS = 25, LONGUE = 100;
     const tailles = () => ['Studio / 1½', '2½ / 3½', '4½ / 5½', t('6½ et plus', '6½ and up')];

@@ -40,7 +40,7 @@
   if (l === 'en') { h.classList.add('en-attente'); setTimeout(function () { h.classList.remove('en-attente'); }, 1500); }
 })(document);
 </script>
-<script src="assets/mobilo.js?v=317e8ff3" defer></script>
+<script src="assets/mobilo.js?v=f600bf7e" defer></script>
 </head>
 <body>
 
@@ -77,7 +77,7 @@
       <li><a href="demenagements.html" class="is-current" aria-current="page" data-en="Moving">Déménagements</a></li>
       <li><a href="desencombrement.html" data-en="Junk removal">Désencombrement</a></li>
       <li><a href="petites-livraisons.html" data-en="Small deliveries">Petites livraisons</a></li>
-      <li><a href="#calculator" data-en="Pricing">Prix</a></li>
+      <li><a href="#tarifs" data-en="Pricing">Prix</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="nav__right">
@@ -98,7 +98,7 @@
       <li><a href="demenagements.html" aria-current="page"><span data-en="Moving">Déménagements</span><svg class="ico"><use href="#i-chev-r"/></svg></a></li>
       <li><a href="desencombrement.html"><span data-en="Junk removal">Désencombrement</span><svg class="ico"><use href="#i-chev-r"/></svg></a></li>
       <li><a href="petites-livraisons.html"><span data-en="Small deliveries">Petites livraisons</span><svg class="ico"><use href="#i-chev-r"/></svg></a></li>
-      <li><a href="#calculator"><span data-en="Pricing">Prix</span><svg class="ico"><use href="#i-chev-r"/></svg></a></li>
+      <li><a href="#tarifs"><span data-en="Pricing">Prix</span><svg class="ico"><use href="#i-chev-r"/></svg></a></li>
       <li><a href="#contact"><span>Contact</span><svg class="ico"><use href="#i-chev-r"/></svg></a></li>
     </ul>
   </nav>
@@ -146,7 +146,7 @@
           <div><dt data-en="Schedule">Horaire</dt><dd data-en="7&nbsp;days a week">7&nbsp;jours sur&nbsp;7</dd></div>
           <div><dt data-en="Over 100&nbsp;km">Plus de 100&nbsp;km</dt><dd data-en="on request">sur demande</dd></div>
         </dl>
-        <a class="tl tl--w" href="#calculator" data-en="Estimate my move">Calculer mon déménagement</a>
+        <a class="tl tl--w" href="#contact" data-en="Get my estimate">Obtenir mon estimé</a>
       </div>
     </div>
   </div>
@@ -219,69 +219,8 @@
 </section>
 
 
-<!-- ============ Estimateur ============ -->
-<section class="sec brume" id="calculator" aria-labelledby="prix-title">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 class="h2" id="prix-title" data-en="Calculate your move.">Calculez votre déménagement.</h2>
-      <p class="lead" data-en="Choose the size of your home and the distance: the price shows right away.">Choisissez la taille du logement et la distance&nbsp;: le prix s’affiche tout de suite.</p>
-    </div>
-    <div class="est" data-est data-type="dem">
-  <form class="est__controls" aria-label="Estimateur de prix" data-en-aria-label="Price estimator" onsubmit="return false">
-    <div class="est__panel" data-panel="dem">
-      <fieldset class="field">
-        <legend data-en="Home size">Taille du logement</legend>
-        <div class="seg seg--wrap" data-seg>
-          <span class="seg__thumb" aria-hidden="true"></span>
-          <label><input type="radio" name="taille" value="0"><span>Studio / 1½</span></label>
-          <label><input type="radio" name="taille" value="1" checked><span>2½ / 3½</span></label>
-          <label><input type="radio" name="taille" value="2"><span>4½ / 5½</span></label>
-          <label><input type="radio" name="taille" value="3"><span data-en="6½ and up">6½ et plus</span></label>
-        </div>
-      </fieldset>
-    </div>
-
-    <div class="field" data-km>
-      <label class="flabel" for="km">Distance</label>
-      <div class="km">
-        <input class="range" type="range" id="km-range" min="0" max="100" step="1" value="15" aria-label="Distance en kilomètres" data-en-aria-label="Distance in kilometres" style="--p:15%">
-        <div class="kmbox"><input id="km" type="number" inputmode="numeric" min="0" max="500" step="1" value="15" aria-describedby="km-hint"><span>km</span></div>
-      </div>
-      <p class="hint" id="km-hint" data-km-hint></p>
-    </div>
-  </form>
-
-  <div class="est__result" aria-label="Votre estimation" data-en-aria-label="Your estimate" role="group">
-    <div class="est__tete">
-      <span class="est__marque"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-camion"/></svg>Mobilo</span>
-      <span class="est__titre" data-en="Estimate">Estimation</span>
-      <time class="est__date num" data-est-date></time>
-    </div>
-    <p class="est__service" data-est-service>Déménagement</p>
-    <dl class="est__calc num" data-calc></dl>
-    <div class="est__total">
-      <p class="est__label" data-en="Estimated total">Total estimé</p>
-      <p class="est__price num" data-price aria-hidden="true">445&nbsp;$ – 795&nbsp;$</p>
-      <p class="sr" aria-live="polite" data-price-live>445&nbsp;$ – 795&nbsp;$</p>
-    </div>
-    <div class="est__inclus" data-inclus="dem">
-      <p data-en="Included">Inclus</p>
-      <ul>
-        <li data-en="2&nbsp;movers and the truck">2&nbsp;déménageurs et le camion</li>
-        <li data-en="Furniture wrapped and protected">Meubles emballés et protégés</li>
-        <li data-en="Loading and unloading">Chargement et déchargement</li>
-        <li data-en="Disassembly and reassembly (beds, wardrobes, tables)">Démontage et remontage (lits, armoires, tables)</li>
-      </ul>
-    </div>
-    <p class="est__fine" data-en="Approximate estimate, taxes not included. Final price confirmed at booking.">Estimation approximative, taxes en sus. Prix final confirmé à la réservation.</p>
-    <a class="btn btn--primary est__cta" href="#contact" data-est-cta data-en="Get my real quote">Obtenir mon vrai devis</a>
-  </div>
-</div>
-  </div>
-</section>
-
 <!-- ============ En action ============ -->
-<section class="sec blanc" id="galerie" aria-labelledby="gal-title">
+<section class="sec brume" id="galerie" aria-labelledby="gal-title">
   <div class="wrap">
     <div class="sec-head sec-head--row">
       <h2 class="h2" id="gal-title" data-en="In action.">En action.</h2>
@@ -297,7 +236,7 @@
   </div>
 </section>
 
-<section class="sec devis" id="contact" aria-labelledby="devis-title">
+<section class="sec devis devis--blanc" id="contact" aria-labelledby="devis-title">
   <div class="wrap duo">
     <div class="duo__intro">
       <h2 class="h2" id="devis-title" data-en="Get your free quote.">Demandez votre devis gratuit.</h2>

@@ -10,7 +10,7 @@
       <li><a href="demenagements.html"{{#si page=demenagements}} class="is-current" aria-current="page"{{/si page=demenagements}} data-en="Moving">Déménagements</a></li>
       <li><a href="desencombrement.html"{{#si page=desencombrement}} class="is-current" aria-current="page"{{/si page=desencombrement}} data-en="Junk removal">Désencombrement</a></li>
       <li><a href="petites-livraisons.html"{{#si page=petites-livraisons}} class="is-current" aria-current="page"{{/si page=petites-livraisons}} data-en="Small deliveries">Petites livraisons</a></li>
-      <li><a href="{{ancre}}#calculator" data-en="Pricing">Prix</a></li>
+      <li><a href="{{#si page=demenagements}}#tarifs{{/si page=demenagements}}{{#sauf page=demenagements}}{{ancre}}#calculator{{/sauf page=demenagements}}" data-en="Pricing">Prix</a></li>
       <li><a href="{{ancre}}#contact">Contact</a></li>
     </ul>
     <div class="nav__right">
@@ -31,7 +31,7 @@
       <li><a href="demenagements.html"{{#si page=demenagements}} aria-current="page"{{/si page=demenagements}}><span data-en="Moving">Déménagements</span><svg class="ico"><use href="#i-chev-r"/></svg></a></li>
       <li><a href="desencombrement.html"{{#si page=desencombrement}} aria-current="page"{{/si page=desencombrement}}><span data-en="Junk removal">Désencombrement</span><svg class="ico"><use href="#i-chev-r"/></svg></a></li>
       <li><a href="petites-livraisons.html"{{#si page=petites-livraisons}} aria-current="page"{{/si page=petites-livraisons}}><span data-en="Small deliveries">Petites livraisons</span><svg class="ico"><use href="#i-chev-r"/></svg></a></li>
-      <li><a href="{{ancre}}#calculator"><span data-en="Pricing">Prix</span><svg class="ico"><use href="#i-chev-r"/></svg></a></li>
+      <li><a href="{{#si page=demenagements}}#tarifs{{/si page=demenagements}}{{#sauf page=demenagements}}{{ancre}}#calculator{{/sauf page=demenagements}}"><span data-en="Pricing">Prix</span><svg class="ico"><use href="#i-chev-r"/></svg></a></li>
       <li><a href="{{ancre}}#contact"><span>Contact</span><svg class="ico"><use href="#i-chev-r"/></svg></a></li>
     </ul>
   </nav>
