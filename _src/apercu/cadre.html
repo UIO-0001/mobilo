@@ -87,6 +87,9 @@ button,select{font:inherit;color:inherit}
   var ANCRES = { index: 'accueil', demenagements: 'demenagements', desencombrement: 'desencombrement', 'petites-livraisons': 'petites-livraisons' };
   var TITRES = { index: 'Page d’accueil', demenagements: 'Page Déménagements', desencombrement: 'Page Désencombrement', 'petites-livraisons': 'Page Petites livraisons' };
   var courante = 'index';
+  // la langue suit la page montrée : après « EN » dans la page, les onglets ouvrent les pages anglaises (site/en/)
+  var ANGLAIS = { index: 'index', demenagements: 'moving', desencombrement: 'junk-removal', 'petites-livraisons': 'small-deliveries' };
+  var langue = 'fr';
   var tous = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
   var pageDe = function (ancre) { for (var p in ANCRES) if (ANCRES[p] === ancre) return p; return null; };
 
@@ -103,7 +106,7 @@ button,select{font:inherit;color:inherit}
   var montrer = function (page) {
     if (!TITRES[page]) return;
     marquer(page);
-    cadre.src = 'site/' + page + '.html';
+    cadre.src = 'site/' + (langue === 'en' ? 'en/' + ANGLAIS[page] : page) + '.html';
   };
 
   tous('[data-page]').forEach(function (b) {
@@ -122,6 +125,7 @@ button,select{font:inherit;color:inherit}
 
   window.addEventListener('message', function (e) {
     if (e.source !== cadre.contentWindow || !e.data || typeof e.data.mobiloApercu !== 'string') return;
+    if (e.data.langue === 'en' || e.data.langue === 'fr') langue = e.data.langue;
     if (TITRES[e.data.mobiloApercu] && e.data.mobiloApercu !== courante) marquer(e.data.mobiloApercu);
   });
   window.addEventListener('hashchange', function () {

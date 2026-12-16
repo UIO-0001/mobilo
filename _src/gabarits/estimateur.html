@@ -73,7 +73,7 @@
       <span class="est__titre" data-en="Estimate">Estimation</span>
       <time class="est__date num" data-est-date></time>
     </div>
-    <p class="est__service" data-est-service>{{#sauf type_fixe}}{{#sauf sans_dem}}Déménagement{{/sauf sans_dem}}{{#si sans_dem}}Désencombrement{{/si sans_dem}}{{/sauf type_fixe}}{{#si type_fixe=dem}}Déménagement{{/si type_fixe=dem}}{{#si type_fixe=deb}}Désencombrement{{/si type_fixe=deb}}{{#si type_fixe=liv}}Petite livraison{{/si type_fixe=liv}}</p>
+    <p class="est__service" data-est-service>{{#sauf en}}{{#sauf type_fixe}}{{#sauf sans_dem}}Déménagement{{/sauf sans_dem}}{{#si sans_dem}}Désencombrement{{/si sans_dem}}{{/sauf type_fixe}}{{#si type_fixe=dem}}Déménagement{{/si type_fixe=dem}}{{#si type_fixe=deb}}Désencombrement{{/si type_fixe=deb}}{{#si type_fixe=liv}}Petite livraison{{/si type_fixe=liv}}{{/sauf en}}{{#si en}}{{#sauf type_fixe}}{{#sauf sans_dem}}Moving{{/sauf sans_dem}}{{#si sans_dem}}Junk removal{{/si sans_dem}}{{/sauf type_fixe}}{{#si type_fixe=dem}}Moving{{/si type_fixe=dem}}{{#si type_fixe=deb}}Junk removal{{/si type_fixe=deb}}{{#si type_fixe=liv}}Small delivery{{/si type_fixe=liv}}{{/si en}}</p>
     <dl class="est__calc num" data-calc></dl>
     <div class="est__total">
       <p class="est__label" data-en="Estimated total">Total estimé</p>

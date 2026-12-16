@@ -138,7 +138,7 @@ input,textarea{caret-color:var(--green)}
 .nav.is-light .nav__links a::after{background:var(--green)}
 .nav__right{display:flex;align-items:center;gap:4px;margin-left:auto}
 .lang,.nav__tel,.menu-btn{color:inherit;transition:background-color .2s}
-.lang{height:44px;min-width:44px;padding:0 10px;border:0;border-radius:var(--r-btn);background:transparent;font-size:.875rem;font-weight:600}
+.lang{display:inline-flex;align-items:center;justify-content:center;height:44px;min-width:44px;padding:0 10px;border:0;border-radius:var(--r-btn);background:transparent;font-size:.875rem;font-weight:600}
 .nav__tel{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;min-width:44px;padding:0 12px;border-radius:var(--r-btn);font-size:.9375rem;font-weight:600}
 .nav__tel .ico{width:18px;height:18px;color:var(--lime)}
 .nav.is-light .nav__tel .ico{color:var(--green)}

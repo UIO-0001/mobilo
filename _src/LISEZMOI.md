@@ -1,6 +1,6 @@
 # Sources du site de Mobilo (themobilo.com)
 
-Les quatre pages à la racine du dépôt (`index.html`, `demenagements.html`, `desencombrement.html`, `petites-livraisons.html`) sont **générées**. On ne les modifie pas à la main : on change les sources de ce dossier, puis on relance le script.
+Les quatre pages à la racine du dépôt (`index.html`, `demenagements.html`, `desencombrement.html`, `petites-livraisons.html`), leurs versions anglaises dans `en/` (`en/index.html`, `en/moving.html`, `en/junk-removal.html`, `en/small-deliveries.html`, `en/privacy.html`) et `sitemap.xml` sont **générés**. On ne les modifie pas à la main : on change les sources de ce dossier, puis on relance le script.
 
 ## Construire les pages
 
@@ -24,6 +24,7 @@ Les pages vont alors dans `site/` et le cadre à onglets (`_src/apercu/cadre.htm
 |---|---|
 | le texte d'une page | `_src/pages/<page>.html` |
 | la barre du haut, le pied de page, le formulaire, l'estimateur, les avis | `_src/gabarits/` |
+| le nom anglais d'une page, la date du plan du site | `_src/construire.py` (`ANGLAIS`, `DATE_PLAN`) |
 | le titre, la description et les données pour Google d'une page | `_src/tetes/<page>.html` |
 | les couleurs, les coins, les espacements | `assets/mobilo.css` (les réglages généraux sont au tout début) |
 | les prix de l'estimateur | `assets/mobilo.js`, section « Estimateur », et les prix écrits dans les pages |
@@ -36,7 +37,11 @@ Dans un gabarit : `{{> nom cle="valeur"}}` inclut `_src/gabarits/nom.html`, `{{c
 
 ## Les deux langues
 
-Le français est écrit dans la page. L'anglais est dans l'attribut `data-en` du même élément, et dans `data-en-alt`, `data-en-aria-label`, `data-en-placeholder`… pour les attributs. Tout nouveau texte a besoin des deux. L'adresse `?lang=en` ouvre directement la page en anglais.
+Dans les sources, le français est écrit dans la page et l'anglais est dans l'attribut `data-en` du même élément, et dans `data-en-alt`, `data-en-aria-label`, `data-en-placeholder`, `data-en-content`, `data-en-style`, `data-en-lang`… pour les attributs. Tout nouveau texte a besoin des deux. Dans un gabarit, `{{#si en}}…{{/si en}}` et `{{#sauf en}}…{{/sauf en}}` choisissent un bloc selon la langue (ex. les données pour Google de l'accueil).
+
+Le script fait de chaque page deux vraies pages, chacune entière dans sa langue dès le HTML : le français à la racine, l'anglais dans `en/`, avec des noms anglais (`ANGLAIS` dans `construire.py`). Les attributs `data-en…` n'y restent pas. Chaque page donne son adresse (`canonical`) et celle de l'autre langue (`hreflang`), et `sitemap.xml` les liste toutes : Google et les IA trouvent ainsi la version anglaise (les recherches d'Ottawa) et la version française, chacune dans sa langue.
+
+Le bouton EN / FR de la barre est un vrai lien vers la même page dans l'autre langue ; il retient le choix du visiteur. Sur une page française, un visiteur qui a choisi l'anglais, dont l'adresse dit `?lang=en` (l'ancienne adresse anglaise) ou dont le navigateur est en anglais et qui n'a rien choisi va tout de suite à la page anglaise (`_src/gabarits/tete.html`). Un robot (Google, Bing, les IA) ou un navigateur automatisé n'est jamais renvoyé : il lit la page demandée. Une page anglaise reste en anglais.
 
 ## Le formulaire de devis
 
