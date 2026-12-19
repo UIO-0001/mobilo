@@ -805,7 +805,7 @@
         <li><a href="index.html#zones">Zones desservies</a></li>
         <li><a href="index.html#faq">FAQ</a></li>
         <li><a href="confidentialite.html">Confidentialité</a></li>
-        <li><a href="#temoins-choix" data-temoins-ouvrir>Témoins</a></li>
+        <li><a href="#temoins-choix" data-temoins-ouvrir>Cookies</a></li>
       </ul>
     </nav>
     <div class="end__foot">
@@ -830,9 +830,9 @@
 .temoins .btn{--h:44px;width:100%;padding:0 12px;font-size:1rem}
 @media (min-width:760px){.temoins{left:24px;right:auto;bottom:24px;max-width:400px}}
 </style>
-<!-- Choix des témoins (Loi 25) : Google Analytics ne se charge qu’après « Accepter ». Le choix reste dans ce navigateur. -->
-<div class="temoins" id="temoins-choix" role="region" aria-label="Témoins" hidden>
-  <p class="temoins__texte">Pouvons-nous compter votre visite avec Google Analytics&nbsp;? Il utilise des témoins. <a class="tl" href="confidentialite.html#temoins">En savoir plus</a></p>
+<!-- Choix des cookies (Loi 25) : Google Analytics ne se charge qu’après « Accepter ». Le choix reste dans ce navigateur. -->
+<div class="temoins" id="temoins-choix" role="region" aria-label="Cookies" hidden>
+  <p class="temoins__texte">Pouvons-nous compter votre visite avec Google Analytics&nbsp;? Il utilise des cookies. <a class="tl" href="confidentialite.html#temoins">En savoir plus</a></p>
   <div class="temoins__boutons">
     <button class="btn btn--ghost" type="button" data-temoins="non">Refuser</button>
     <button class="btn btn--primary" type="button" data-temoins="oui">Accepter</button>
@@ -857,7 +857,7 @@
     document.head.appendChild(s);
   }
   function effacer() {
-    // Refus après un « Accepter » : les témoins _ga de Google Analytics sont effacés
+    // Refus après un « Accepter » : les cookies _ga de Google Analytics sont effacés
     document.cookie.split(';').forEach(function (c) {
       var nom = c.split('=')[0].trim();
       if (nom.indexOf('_ga') !== 0) return;
@@ -880,7 +880,7 @@
     if (v === 'oui') charger();
     else if (avant === 'oui' || window.gtag) { effacer(); if (window.gtag) location.reload(); }
   });
-  // « Témoins » du pied de page et « Changer mon choix » de la politique : le bandeau revient
+  // « Cookies » du pied de page et « Changer mon choix » de la politique : le bandeau revient
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-temoins-ouvrir]');
     if (!a) return;

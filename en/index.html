@@ -1251,7 +1251,7 @@
 .temoins .btn{--h:44px;width:100%;padding:0 12px;font-size:1rem}
 @media (min-width:760px){.temoins{left:24px;right:auto;bottom:24px;max-width:400px}}
 </style>
-<!-- Choix des témoins (Loi 25) : Google Analytics ne se charge qu’après « Accepter ». Le choix reste dans ce navigateur. -->
+<!-- Choix des cookies (Loi 25) : Google Analytics ne se charge qu’après « Accepter ». Le choix reste dans ce navigateur. -->
 <div class="temoins" id="temoins-choix" role="region" aria-label="Cookies" hidden>
   <p class="temoins__texte">Can we count your visit with Google Analytics? It uses cookies. <a class='tl' href='privacy.html#temoins'>Learn more</a></p>
   <div class="temoins__boutons">
@@ -1278,7 +1278,7 @@
     document.head.appendChild(s);
   }
   function effacer() {
-    // Refus après un « Accepter » : les témoins _ga de Google Analytics sont effacés
+    // Refus après un « Accepter » : les cookies _ga de Google Analytics sont effacés
     document.cookie.split(';').forEach(function (c) {
       var nom = c.split('=')[0].trim();
       if (nom.indexOf('_ga') !== 0) return;
@@ -1301,7 +1301,7 @@
     if (v === 'oui') charger();
     else if (avant === 'oui' || window.gtag) { effacer(); if (window.gtag) location.reload(); }
   });
-  // « Témoins » du pied de page et « Changer mon choix » de la politique : le bandeau revient
+  // « Cookies » du pied de page et « Changer mon choix » de la politique : le bandeau revient
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-temoins-ouvrir]');
     if (!a) return;
