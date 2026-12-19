@@ -1184,6 +1184,7 @@
         <li><a href="#zones">Zones desservies</a></li>
         <li><a href="#faq">FAQ</a></li>
         <li><a href="confidentialite.html">Confidentialité</a></li>
+        <li><a href="#temoins-choix" data-temoins-ouvrir>Cookies</a></li>
       </ul>
     </nav>
     <div class="end__foot">
@@ -1200,22 +1201,82 @@
   <a class="btn btn--ghost" href="tel:4388738605"><svg class="ico"><use href="#i-phone"/></svg><span>Appeler</span></a>
   <a class="btn btn--primary" href="#contact">Devis gratuit</a>
 </div>
-
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-BMEDW6XCYP"></script>
+<style>
+.temoins{position:fixed;z-index:60;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));display:grid;gap:12px;padding:16px;border-radius:var(--r-panel);background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line-2),0 18px 40px -16px rgba(15,27,19,.35);font-size:.9375rem;line-height:1.5}
+.temoins[hidden]{display:none}
+.temoins__texte{margin:0}
+.temoins__boutons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.temoins .btn{--h:44px;width:100%;padding:0 12px;font-size:1rem}
+@media (min-width:760px){.temoins{left:24px;right:auto;bottom:24px;max-width:400px}}
+</style>
+<!-- Choix des cookies (Loi 25) : Google Analytics ne se charge qu’après « Accepter ». Le choix reste dans ce navigateur. -->
+<div class="temoins" id="temoins-choix" role="region" aria-label="Cookies" hidden>
+  <p class="temoins__texte">Ce site utilise des cookies. <a class="tl" href="confidentialite.html#temoins">En savoir plus</a></p>
+  <div class="temoins__boutons">
+    <button class="btn btn--ghost" type="button" data-temoins="non">Refuser</button>
+    <button class="btn btn--primary" type="button" data-temoins="oui">Accepter</button>
+  </div>
+</div>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-BMEDW6XCYP');
-  // Clics « Appeler » et « Courriel » : comptés comme événements dans Google Analytics (Agence UIO)
+(function () {
+  var CLE = 'mobilo-temoins';
+  var bandeau = document.getElementById('temoins-choix');
+  function lire() { try { return localStorage.getItem(CLE); } catch (e) { return null; } }
+  function ecrire(v) { try { localStorage.setItem(CLE, v); } catch (e) {} }
+  function charger() {
+    if (window.gtag) return;
+    // Google tag (gtag.js)
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', 'G-BMEDW6XCYP');
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-BMEDW6XCYP';
+    document.head.appendChild(s);
+  }
+  function effacer() {
+    // Refus après un « Accepter » : les cookies _ga de Google Analytics sont effacés
+    document.cookie.split(';').forEach(function (c) {
+      var nom = c.split('=')[0].trim();
+      if (nom.indexOf('_ga') !== 0) return;
+      ['', '; domain=' + location.hostname, '; domain=.' + location.hostname.replace(/^www\./, '')].forEach(function (d) {
+        document.cookie = nom + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+      });
+    });
+  }
+  function montrer() { bandeau.hidden = false; }
+  var choix = lire();
+  if (choix === 'oui') charger();
+  else if (choix !== 'non') montrer();
+  bandeau.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-temoins]');
+    if (!b) return;
+    var v = b.getAttribute('data-temoins');
+    var avant = lire();
+    ecrire(v);
+    bandeau.hidden = true;
+    if (v === 'oui') charger();
+    else if (avant === 'oui' || window.gtag) { effacer(); if (window.gtag) location.reload(); }
+  });
+  // « Cookies » du pied de page et « Changer mon choix » de la politique : le bandeau revient
   document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-temoins-ouvrir]');
+    if (!a) return;
+    e.preventDefault();
+    montrer();
+    var bouton = bandeau.querySelector('[data-temoins="oui"]');
+    if (bouton) bouton.focus();
+  });
+  // Clics « Appeler » et « Courriel » : comptés comme événements dans Google Analytics (Agence UIO), seulement après « Accepter »
+  document.addEventListener('click', function (e) {
+    if (!window.gtag) return;
     var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
     if (!a) return;
     gtag('event', a.getAttribute('href').indexOf('tel:') === 0 ? 'clic_appel' : 'clic_courriel', { page_location: location.href, transport_type: 'beacon' });
   }, true);
+})();
 </script>
 <script src="https://uio-backend.onrender.com/chatbot.js?client=mobilo" defer></script>
-
 </body>
 </html>
