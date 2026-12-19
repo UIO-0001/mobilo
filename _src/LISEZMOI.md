@@ -47,7 +47,7 @@ Le bouton EN / FR de la barre est un vrai lien vers la même page dans l'autre l
 
 - La demande part par courriel chez Mobilo avec Formspree (adresse dans `_src/construire.py`).
 - Une copie va dans « Vos demandes » de l'espace client (Agence UIO). Elle ne bloque jamais l'envoi.
-- Les noms des champs et leur ordre sont ceux que Mobilo reçoit depuis le début : ne pas les changer (`demande()` dans `assets/mobilo.js`).
+- Les noms des champs et leur ordre sont ceux que Mobilo reçoit : ne pas les changer sans lui (`demande()` dans `assets/mobilo.js`). Déménagement (revu à sa demande le 15 déc.) : pour chaque adresse, le type de logement et le nombre de pièces, puis l’étage et l’ascenseur seulement pour un appartement.
 - Pour essayer le formulaire sans rien envoyer, utiliser la copie de démonstration (`--apercu`).
 
 ## La remorque en 3D (désencombrement)

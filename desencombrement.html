@@ -21,12 +21,128 @@
 <meta property="og:image" content="https://themobilo.com/mobilo-og.jpg">
 <meta property="og:locale" content="fr_CA">
 <meta property="og:locale:alternate" content="en_CA">
+
+<!-- ═══ SCHEMA.ORG JSON-LD — Service ═══ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "https://themobilo.com/desencombrement.html#service",
+  "name": "Désencombrement et enlèvement de débris",
+  "serviceType": "Désencombrement",
+  "description": "Enlèvement de meubles, d’électroménagers et de débris de rénovation, résidentiel et commercial. Prix selon le volume dans la remorque, taxes en sus.",
+  "url": "https://themobilo.com/desencombrement.html",
+  "inLanguage": "fr-CA",
+  "provider": {
+    "@id": "https://themobilo.com/#entreprise"
+  },
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Gatineau"
+    },
+    {
+      "@type": "City",
+      "name": "Ottawa"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Outaouais"
+    }
+  ],
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "1 meuble",
+      "price": "100",
+      "priceCurrency": "CAD",
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "price": "100",
+        "priceCurrency": "CAD",
+        "valueAddedTaxIncluded": false
+      }
+    },
+    {
+      "@type": "Offer",
+      "name": "¼ de remorque",
+      "price": "300",
+      "priceCurrency": "CAD",
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "price": "300",
+        "priceCurrency": "CAD",
+        "valueAddedTaxIncluded": false
+      }
+    },
+    {
+      "@type": "Offer",
+      "name": "½ remorque",
+      "price": "550",
+      "priceCurrency": "CAD",
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "price": "550",
+        "priceCurrency": "CAD",
+        "valueAddedTaxIncluded": false
+      }
+    },
+    {
+      "@type": "Offer",
+      "name": "¾ de remorque",
+      "price": "750",
+      "priceCurrency": "CAD",
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "price": "750",
+        "priceCurrency": "CAD",
+        "valueAddedTaxIncluded": false
+      }
+    },
+    {
+      "@type": "Offer",
+      "name": "Remorque pleine",
+      "price": "950",
+      "priceCurrency": "CAD",
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "price": "950",
+        "priceCurrency": "CAD",
+        "valueAddedTaxIncluded": false
+      }
+    }
+  ]
+}
+</script>
+
+<!-- ═══ SCHEMA FIL D’ARIANE ═══ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://themobilo.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Désencombrement",
+      "item": "https://themobilo.com/desencombrement.html"
+    }
+  ]
+}
+</script>
+
 <meta name="theme-color" content="#16301F">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" href="favicon-192.png">
 <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/mobilo.css?v=d312d2ed">
+<link rel="stylesheet" href="assets/mobilo.css?v=b997adb7">
 <script>
 /* Langue : chaque langue a ses propres pages (le français à la racine, l'anglais dans en/), pour que Google et les IA
    trouvent les deux. Un robot reçoit toujours la page demandée. Sur une page française, un visiteur qui a choisi l'anglais
@@ -53,7 +169,7 @@
   }
 })(window, document);
 </script>
-<script src="assets/mobilo.js?v=aa03d47c" defer></script>
+<script src="assets/mobilo.js?v=434bef08" defer></script>
 </head>
 <body>
 
@@ -74,6 +190,11 @@
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8.5 6.2v11.6l9.3-5.8z"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
   <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.8v5M12 16.3v.1"/></symbol>
+  <symbol id="i-rem-0" viewBox="0 0 44 21"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75" d="M3 4.5h30v10H3z"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75" d="M33 12.5h8"/><circle fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75" cx="14" cy="17" r="2.5"/><rect style="fill:var(--rem-c,#4A8551)" x="6" y="9.5" width="4" height="4" rx=".5"/></symbol>
+  <symbol id="i-rem-1" viewBox="0 0 44 21"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75" d="M3 4.5h30v10H3z"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75" d="M33 12.5h8"/><circle fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75" cx="14" cy="17" r="2.5"/><rect style="fill:var(--rem-c,#4A8551)" x="5" y="6.5" width="6.5" height="7" rx=".6"/></symbol>
+  <symbol id="i-rem-2" viewBox="0 0 44 21"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75" d="M3 4.5h30v10H3z"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75" d="M33 12.5h8"/><circle fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75" cx="14" cy="17" r="2.5"/><rect style="fill:var(--rem-c,#4A8551)" x="5" y="6.5" width="13" height="7" rx=".6"/></symbol>
+  <symbol id="i-rem-3" viewBox="0 0 44 21"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75" d="M3 4.5h30v10H3z"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75" d="M33 12.5h8"/><circle fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75" cx="14" cy="17" r="2.5"/><rect style="fill:var(--rem-c,#4A8551)" x="5" y="6.5" width="19.5" height="7" rx=".6"/></symbol>
+  <symbol id="i-rem-4" viewBox="0 0 44 21"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75" d="M3 4.5h30v10H3z"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75" d="M33 12.5h8"/><circle fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75" cx="14" cy="17" r="2.5"/><rect style="fill:var(--rem-c,#4A8551)" x="5" y="6.5" width="26" height="7" rx=".6"/></symbol>
 </svg>
 
 <a class="skip" href="#main">Aller au contenu</a>
@@ -159,12 +280,13 @@
         <p class="t-k">Prix selon le volume dans la remorque</p>
         <p class="t-p num"><small class="from">Dès</small>100&nbsp;$</p>
         <dl class="prices num">
-          <div><dt>1 meuble</dt><dd>100&nbsp;$</dd></div>
-          <div><dt>¼ de remorque</dt><dd>300&nbsp;$</dd></div>
-          <div><dt>½ remorque</dt><dd>550&nbsp;$</dd></div>
-          <div><dt>¾ de remorque</dt><dd>750&nbsp;$</dd></div>
-          <div><dt>Remorque pleine</dt><dd>950&nbsp;$</dd></div>
+          <div><dt><svg class="rem" aria-hidden="true"><use href="#i-rem-0"/></svg><span>1 meuble</span></dt><dd>100&nbsp;$</dd></div>
+          <div><dt><svg class="rem" aria-hidden="true"><use href="#i-rem-1"/></svg><span>¼ de remorque</span></dt><dd>300&nbsp;$</dd></div>
+          <div><dt><svg class="rem" aria-hidden="true"><use href="#i-rem-2"/></svg><span>½ remorque</span></dt><dd>550&nbsp;$</dd></div>
+          <div><dt><svg class="rem" aria-hidden="true"><use href="#i-rem-3"/></svg><span>¾ de remorque</span></dt><dd>750&nbsp;$</dd></div>
+          <div><dt><svg class="rem" aria-hidden="true"><use href="#i-rem-4"/></svg><span>Remorque pleine</span></dt><dd>950&nbsp;$</dd></div>
         </dl>
+        <p class="t-taxes">Taxes en sus (TPS&nbsp;+&nbsp;TVQ).</p>
         <a class="tl tl--w" href="#calculator">Remplir la remorque</a>
       </div>
     </div>
@@ -539,7 +661,7 @@
 
           <fieldset class="svc-group" data-group="dem">
             <p class="svc-group__t">Pour un déménagement</p>
-            <div class="addr">
+            <div class="addr" data-logement>
               <p class="addr__t">Départ</p>
               <div class="f">
                 <label for="f-dep"><span>Adresse de départ</span> <span class="req" aria-hidden="true">*</span></label>
@@ -547,13 +669,21 @@
                 <p class="err" id="err-dep" hidden><svg class="ico"><use href="#i-alert"/></svg><span>Écrivez l’adresse de départ.</span></p>
               </div>
               <div class="row2">
-                <div class="f"><label for="f-dep-type">Type</label>
-                  <select class="input" id="f-dep-type" name="Type départ"><option value="Maison">Maison</option><option value="Appartement">Appartement</option><option value="Bureau">Bureau</option><option value="Autre">Autre</option></select></div>
+                <div class="f"><label for="f-dep-type">Type de logement</label>
+                  <select class="input" id="f-dep-type" name="Type départ" data-type-logement><option value="Maison">Maison</option><option value="Appartement">Appartement ou condo</option><option value="Bureau">Bureau</option><option value="Autre">Autre</option></select></div>
+                <div class="f"><label for="f-dep-pieces"><span>Nombre de pièces</span> <span class="req" aria-hidden="true">*</span></label>
+                  <select class="input" id="f-dep-pieces" name="Pièces départ" data-requis aria-describedby="err-dep-pieces"><option value="">Choisir</option><option value="1½ (studio)">1½ (studio)</option><option value="2½">2½</option><option value="3½ (1 chambre)">3½ (1 chambre)</option><option value="4½ (2 chambres)">4½ (2 chambres)</option><option value="5½ (3 chambres)">5½ (3 chambres)</option><option value="6½ (4 chambres)">6½ (4 chambres)</option><option value="7½ ou plus">7½ ou plus</option></select>
+                  <p class="err" id="err-dep-pieces" hidden><svg class="ico"><use href="#i-alert"/></svg><span>Choisissez le nombre de pièces.</span></p></div>
+              </div>
+              <div class="row2" data-appart hidden>
                 <div class="f"><label for="f-dep-etage">Étage</label>
-                  <select class="input" id="f-dep-etage" name="Étage départ"><option value="Rez-de-chaussée">Rez-de-chaussée</option><option value="1er étage">1er étage</option><option value="2e étage">2e étage</option><option value="3e+">3e étage ou plus</option></select></div>
+                  <select class="input" id="f-dep-etage" name="Étage départ"><option value="Rez-de-chaussée">Rez-de-chaussée</option><option value="1er étage">1er étage</option><option value="2e étage">2e étage</option><option value="3e étage">3e étage</option><option value="4e étage ou plus">4e étage ou plus</option></select></div>
+                <div class="f"><label for="f-dep-asc"><span>Ascenseur</span> <span class="req" aria-hidden="true">*</span></label>
+                  <select class="input" id="f-dep-asc" name="Ascenseur départ" data-requis aria-describedby="err-dep-asc"><option value="">Choisir</option><option value="Oui">Oui</option><option value="Non">Non</option></select>
+                  <p class="err" id="err-dep-asc" hidden><svg class="ico"><use href="#i-alert"/></svg><span>Y a-t-il un ascenseur&#8239;?</span></p></div>
               </div>
             </div>
-            <div class="addr">
+            <div class="addr" data-logement>
               <p class="addr__t">Destination</p>
               <div class="f">
                 <label for="f-dest"><span>Adresse de destination</span> <span class="req" aria-hidden="true">*</span></label>
@@ -561,18 +691,18 @@
                 <p class="err" id="err-dest" hidden><svg class="ico"><use href="#i-alert"/></svg><span>Écrivez l’adresse de destination.</span></p>
               </div>
               <div class="row2">
-                <div class="f"><label for="f-dest-type">Type</label>
-                  <select class="input" id="f-dest-type" name="Type destination"><option value="Maison">Maison</option><option value="Appartement">Appartement</option><option value="Bureau">Bureau</option><option value="Autre">Autre</option></select></div>
-                <div class="f"><label for="f-dest-etage">Étage</label>
-                  <select class="input" id="f-dest-etage" name="Étage destination"><option value="Rez-de-chaussée">Rez-de-chaussée</option><option value="1er étage">1er étage</option><option value="2e étage">2e étage</option><option value="3e+">3e étage ou plus</option></select></div>
+                <div class="f"><label for="f-dest-type">Type de logement</label>
+                  <select class="input" id="f-dest-type" name="Type destination" data-type-logement><option value="Maison">Maison</option><option value="Appartement">Appartement ou condo</option><option value="Bureau">Bureau</option><option value="Autre">Autre</option></select></div>
+                <div class="f"><label for="f-dest-pieces"><span>Nombre de pièces</span> <span class="req" aria-hidden="true">*</span></label>
+                  <select class="input" id="f-dest-pieces" name="Pièces destination" data-requis aria-describedby="err-dest-pieces"><option value="">Choisir</option><option value="1½ (studio)">1½ (studio)</option><option value="2½">2½</option><option value="3½ (1 chambre)">3½ (1 chambre)</option><option value="4½ (2 chambres)">4½ (2 chambres)</option><option value="5½ (3 chambres)">5½ (3 chambres)</option><option value="6½ (4 chambres)">6½ (4 chambres)</option><option value="7½ ou plus">7½ ou plus</option></select>
+                  <p class="err" id="err-dest-pieces" hidden><svg class="ico"><use href="#i-alert"/></svg><span>Choisissez le nombre de pièces.</span></p></div>
               </div>
-            </div>
-            <div class="addr">
-              <div class="row2">
-                <div class="f"><label for="f-boites">Nombre de boîtes</label>
-                  <select class="input" id="f-boites" name="Nombre de boîtes"><option value="Non précisé">Je ne sais pas</option><option value="Moins de 10 boîtes">Moins de 10 boîtes</option><option value="10–25 boîtes">10–25 boîtes</option><option value="25–50 boîtes">25–50 boîtes</option><option value="50+ boîtes">50 boîtes ou plus</option></select></div>
-                <div class="f"><label for="f-meubles"><span>Meubles principaux</span> <span class="opt">(optionnel)</span></label>
-                  <input class="input" id="f-meubles" name="Meubles principaux" placeholder="Sofa, lit, réfrigérateur…"></div>
+              <div class="row2" data-appart hidden>
+                <div class="f"><label for="f-dest-etage">Étage</label>
+                  <select class="input" id="f-dest-etage" name="Étage destination"><option value="Rez-de-chaussée">Rez-de-chaussée</option><option value="1er étage">1er étage</option><option value="2e étage">2e étage</option><option value="3e étage">3e étage</option><option value="4e étage ou plus">4e étage ou plus</option></select></div>
+                <div class="f"><label for="f-dest-asc"><span>Ascenseur</span> <span class="req" aria-hidden="true">*</span></label>
+                  <select class="input" id="f-dest-asc" name="Ascenseur destination" data-requis aria-describedby="err-dest-asc"><option value="">Choisir</option><option value="Oui">Oui</option><option value="Non">Non</option></select>
+                  <p class="err" id="err-dest-asc" hidden><svg class="ico"><use href="#i-alert"/></svg><span>Y a-t-il un ascenseur&#8239;?</span></p></div>
               </div>
             </div>
           </fieldset>

@@ -1093,6 +1093,21 @@
     f.noValidate = true;
 
     const service = () => { const r = $('input[name="Service"]:checked', f); return r ? r.dataset.code : ''; };
+    // les champs vérifiés : les cases à écrire, et les listes obligatoires (pièces, ascenseur)
+    const CHAMPS = 'input.input, textarea.input, select.input[data-requis]';
+    // Déménagement : l'étage et l'ascenseur seulement pour un appartement (demande de Mobilo, 15 déc.)
+    const logements = $$('[data-logement]', f).map(bloc => {
+      const typeEl = $('[data-type-logement]', bloc);
+      const appart = $('[data-appart]', bloc);
+      const maj = () => {
+        const oui = typeEl.value === 'Appartement';
+        appart.hidden = !oui;
+        $$('select', appart).forEach(el => { el.disabled = !oui; if (!oui) setErr(el, false); });
+      };
+      typeEl.addEventListener('change', maj);
+      return maj;
+    });
+    const majLogements = () => logements.forEach(m => m());
     const setGroups = () => {
       const v = service();
       groups.forEach(g => { g.disabled = g.dataset.group !== v; });
@@ -1151,7 +1166,7 @@
         $('#err-service', f).hidden = ok;
         if (!ok) firstBad = $('input[name="Service"]', f);
       }
-      $$('input.input, textarea.input', steps[n]).forEach(el => {
+      $$(CHAMPS, steps[n]).forEach(el => {
         if (el.matches(':disabled')) return;
         const ok = check(el);
         setErr(el, !ok);
@@ -1161,7 +1176,7 @@
       return !firstBad;
     };
     // la même vérification, sans rien montrer : pour relire les étapes d'avant juste avant l'envoi
-    const valide = n => (n !== 0 || !!service()) && $$('input.input, textarea.input', steps[n]).every(el => el.matches(':disabled') || check(el));
+    const valide = n => (n !== 0 || !!service()) && $$(CHAMPS, steps[n]).every(el => el.matches(':disabled') || check(el));
     // L'estimation de l'estimateur, jointe à la demande quand on arrive par « Obtenir mon vrai devis » ; seulement tant que
     // le service du formulaire est celui de l'estimateur (« Retirer » la détache)
     const estimBox = $('[data-estimation]', f);
@@ -1175,7 +1190,8 @@
       if (estimTexte.textContent !== texte) estimTexte.textContent = texte;
     };
     const val = id => { const el = $('#' + id, f); return el ? el.value.trim() : ''; };
-    // Les noms des champs et leur ordre sont ceux que Mobilo reçoit depuis le début : ne pas les changer.
+    // Les noms des champs et leur ordre sont ceux que Mobilo reçoit : ne pas les changer sans lui (déménagement revu à sa
+    // demande le 15 déc. : pièces, étage et ascenseur au lieu des boîtes et des meubles).
     const demande = () => {
       const code = service();
       const en = Lang.cur === 'en';
@@ -1199,14 +1215,17 @@
         d['Adresse livraison'] = val('f-livr');
         d['Étage livraison'] = val('f-livr-etage');
       } else {
-        d['Adresse départ'] = val('f-dep');
-        d['Type départ'] = val('f-dep-type');
-        d['Étage départ'] = val('f-dep-etage');
-        d['Adresse destination'] = val('f-dest');
-        d['Type destination'] = val('f-dest-type');
-        d['Étage destination'] = val('f-dest-etage');
-        d['Nombre de boîtes'] = val('f-boites') || 'Non précisé';
-        d['Meubles principaux'] = val('f-meubles') || '—';
+        // pour chaque adresse : le type de logement, le nombre de pièces, puis l'étage et l'ascenseur d'un appartement
+        // (Mobilo, 15 déc. : plus de nombre de boîtes ni de liste de meubles)
+        [['f-dep', 'départ'], ['f-dest', 'destination']].forEach(([id, ou]) => {
+          d[ou === 'départ' ? 'Adresse départ' : 'Adresse destination'] = val(id);
+          d['Type ' + ou] = val(id + '-type');
+          d['Pièces ' + ou] = val(id + '-pieces') || 'Non précisé';
+          if (val(id + '-type') === 'Appartement') {
+            d['Étage ' + ou] = val(id + '-etage');
+            d['Ascenseur ' + ou] = val(id + '-asc') || 'Non précisé';
+          }
+        });
       }
       d['Date souhaitée'] = val('f-date') || '—';
       d['Heure'] = val('f-heure') || 'Flexible';
@@ -1300,6 +1319,7 @@
       $$('[aria-invalid]', f).forEach(el => el.setAttribute('aria-invalid', 'false'));
       $$('.err', f).forEach(e => { e.hidden = true; });
       setGroups();
+      majLogements();
       lie = false;
       montrerEstimation();
       done.hidden = true;
@@ -1326,6 +1346,7 @@
     if (dateEl) { dateMin(); dateEl.addEventListener('focus', dateMin); }
     Lang.suivre(libelles);
     setGroups();
+    majLogements();
     show(0, false);
   }
 

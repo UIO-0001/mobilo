@@ -13,3 +13,109 @@
 <meta property="og:image" content="https://themobilo.com/mobilo-og.jpg">
 <meta property="og:locale" content="fr_CA" data-en-content="en_CA">
 <meta property="og:locale:alternate" content="en_CA" data-en-content="fr_CA">
+
+{{#sauf en}}<!-- ═══ SCHEMA.ORG JSON-LD — Service ═══ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "{{url}}#service",
+  "name": "Déménagement résidentiel et commercial",
+  "serviceType": "Déménagement",
+  "description": "Déménagement résidentiel et commercial à Gatineau, Ottawa et en Outaouais, local et longue distance. Estimation gratuite, réponse en 24 h.",
+  "url": "{{url}}",
+  "inLanguage": "fr-CA",
+  "provider": {
+    "@id": "https://themobilo.com/#entreprise"
+  },
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Gatineau"
+    },
+    {
+      "@type": "City",
+      "name": "Ottawa"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Outaouais"
+    }
+  ]
+}
+</script>
+
+<!-- ═══ SCHEMA FIL D’ARIANE ═══ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://themobilo.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Déménagements",
+      "item": "{{url}}"
+    }
+  ]
+}
+</script>
+{{/sauf en}}{{#si en}}<!-- ═══ SCHEMA.ORG JSON-LD — Service, version anglaise ═══ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "{{url}}#service",
+  "name": "Residential and commercial moving",
+  "serviceType": "Moving",
+  "description": "Residential and commercial moving in Gatineau, Ottawa and the Outaouais, local and long distance. Free estimate, reply within 24 hours.",
+  "url": "{{url}}",
+  "inLanguage": "en-CA",
+  "provider": {
+    "@id": "https://themobilo.com/#entreprise"
+  },
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Gatineau"
+    },
+    {
+      "@type": "City",
+      "name": "Ottawa"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Outaouais"
+    }
+  ]
+}
+</script>
+
+<!-- ═══ SCHEMA FIL D’ARIANE ═══ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://themobilo.com/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Moving",
+      "item": "{{url}}"
+    }
+  ]
+}
+</script>
+{{/si en}}
