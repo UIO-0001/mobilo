@@ -288,6 +288,8 @@ def verifier(nom, html, apercu, langue='fr'):
             assert 'data-envoi' not in html and 'formspree' not in html, nom + ' : cette page n’a pas de formulaire'
         assert html.count(MESURE) == 1, nom + ' : Google Analytics absent'
         assert html.count('googletagmanager.com/gtag/js?id=G-BMEDW6XCYP') == 1, nom + ' : Google Analytics absent'
+        assert '<script async src="https://www.googletagmanager.com' not in html, nom + ' : Google Analytics chargé avant le choix des témoins (Loi 25)'
+        assert 'id="temoins-choix"' in html, nom + ' : bandeau des témoins absent'
         assert 'chatbot.js?client=mobilo' in html, nom + ' : clavardage absent'
     assert ('href="privacy.html"' if en else 'href="confidentialite.html"') in html, nom + ' : lien vers la politique de confidentialité absent'
     assert html.count('<h1') == 1, nom + ' : il faut un seul <h1>'
