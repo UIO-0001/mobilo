@@ -63,7 +63,7 @@
 
           <fieldset class="svc-group" data-group="dem">
             <p class="svc-group__t" data-en="For a move">Pour un déménagement</p>
-            <div class="addr">
+            <div class="addr" data-logement>
               <p class="addr__t" data-en="Moving from">Départ</p>
               <div class="f">
                 <label for="f-dep"><span data-en="Starting address">Adresse de départ</span> <span class="req" aria-hidden="true">*</span></label>
@@ -71,13 +71,21 @@
                 <p class="err" id="err-dep" hidden><svg class="ico"><use href="#i-alert"/></svg><span data-en="Enter the starting address.">Écrivez l’adresse de départ.</span></p>
               </div>
               <div class="row2">
-                <div class="f"><label for="f-dep-type" data-en="Type">Type</label>
-                  <select class="input" id="f-dep-type" name="Type départ"><option value="Maison" data-en="House">Maison</option><option value="Appartement" data-en="Apartment">Appartement</option><option value="Bureau" data-en="Office">Bureau</option><option value="Autre" data-en="Other">Autre</option></select></div>
+                <div class="f"><label for="f-dep-type" data-en="Type of home">Type de logement</label>
+                  <select class="input" id="f-dep-type" name="Type départ" data-type-logement><option value="Maison" data-en="House">Maison</option><option value="Appartement" data-en="Apartment or condo">Appartement ou condo</option><option value="Bureau" data-en="Office">Bureau</option><option value="Autre" data-en="Other">Autre</option></select></div>
+                <div class="f"><label for="f-dep-pieces"><span data-en="Number of rooms">Nombre de pièces</span> <span class="req" aria-hidden="true">*</span></label>
+                  <select class="input" id="f-dep-pieces" name="Pièces départ" data-requis aria-describedby="err-dep-pieces"><option value="" data-en="Choose">Choisir</option><option value="1½ (studio)" data-en="Studio (1½)">1½ (studio)</option><option value="2½" data-en="2½">2½</option><option value="3½ (1 chambre)" data-en="1 bedroom (3½)">3½ (1 chambre)</option><option value="4½ (2 chambres)" data-en="2 bedrooms (4½)">4½ (2 chambres)</option><option value="5½ (3 chambres)" data-en="3 bedrooms (5½)">5½ (3 chambres)</option><option value="6½ (4 chambres)" data-en="4 bedrooms (6½)">6½ (4 chambres)</option><option value="7½ ou plus" data-en="5 bedrooms or more (7½+)">7½ ou plus</option></select>
+                  <p class="err" id="err-dep-pieces" hidden><svg class="ico"><use href="#i-alert"/></svg><span data-en="Choose the number of rooms.">Choisissez le nombre de pièces.</span></p></div>
+              </div>
+              <div class="row2" data-appart hidden>
                 <div class="f"><label for="f-dep-etage" data-en="Floor">Étage</label>
-                  <select class="input" id="f-dep-etage" name="Étage départ"><option value="Rez-de-chaussée" data-en="Ground floor">Rez-de-chaussée</option><option value="1er étage" data-en="1st floor">1er étage</option><option value="2e étage" data-en="2nd floor">2e étage</option><option value="3e+" data-en="3rd floor or higher">3e étage ou plus</option></select></div>
+                  <select class="input" id="f-dep-etage" name="Étage départ"><option value="Rez-de-chaussée" data-en="Ground floor">Rez-de-chaussée</option><option value="1er étage" data-en="1st floor">1er étage</option><option value="2e étage" data-en="2nd floor">2e étage</option><option value="3e étage" data-en="3rd floor">3e étage</option><option value="4e étage ou plus" data-en="4th floor or higher">4e étage ou plus</option></select></div>
+                <div class="f"><label for="f-dep-asc"><span data-en="Elevator">Ascenseur</span> <span class="req" aria-hidden="true">*</span></label>
+                  <select class="input" id="f-dep-asc" name="Ascenseur départ" data-requis aria-describedby="err-dep-asc"><option value="" data-en="Choose">Choisir</option><option value="Oui" data-en="Yes">Oui</option><option value="Non" data-en="No">Non</option></select>
+                  <p class="err" id="err-dep-asc" hidden><svg class="ico"><use href="#i-alert"/></svg><span data-en="Is there an elevator?">Y a-t-il un ascenseur&#8239;?</span></p></div>
               </div>
             </div>
-            <div class="addr">
+            <div class="addr" data-logement>
               <p class="addr__t" data-en="Moving to">Destination</p>
               <div class="f">
                 <label for="f-dest"><span data-en="Destination address">Adresse de destination</span> <span class="req" aria-hidden="true">*</span></label>
@@ -85,18 +93,18 @@
                 <p class="err" id="err-dest" hidden><svg class="ico"><use href="#i-alert"/></svg><span data-en="Enter the destination address.">Écrivez l’adresse de destination.</span></p>
               </div>
               <div class="row2">
-                <div class="f"><label for="f-dest-type" data-en="Type">Type</label>
-                  <select class="input" id="f-dest-type" name="Type destination"><option value="Maison" data-en="House">Maison</option><option value="Appartement" data-en="Apartment">Appartement</option><option value="Bureau" data-en="Office">Bureau</option><option value="Autre" data-en="Other">Autre</option></select></div>
-                <div class="f"><label for="f-dest-etage" data-en="Floor">Étage</label>
-                  <select class="input" id="f-dest-etage" name="Étage destination"><option value="Rez-de-chaussée" data-en="Ground floor">Rez-de-chaussée</option><option value="1er étage" data-en="1st floor">1er étage</option><option value="2e étage" data-en="2nd floor">2e étage</option><option value="3e+" data-en="3rd floor or higher">3e étage ou plus</option></select></div>
+                <div class="f"><label for="f-dest-type" data-en="Type of home">Type de logement</label>
+                  <select class="input" id="f-dest-type" name="Type destination" data-type-logement><option value="Maison" data-en="House">Maison</option><option value="Appartement" data-en="Apartment or condo">Appartement ou condo</option><option value="Bureau" data-en="Office">Bureau</option><option value="Autre" data-en="Other">Autre</option></select></div>
+                <div class="f"><label for="f-dest-pieces"><span data-en="Number of rooms">Nombre de pièces</span> <span class="req" aria-hidden="true">*</span></label>
+                  <select class="input" id="f-dest-pieces" name="Pièces destination" data-requis aria-describedby="err-dest-pieces"><option value="" data-en="Choose">Choisir</option><option value="1½ (studio)" data-en="Studio (1½)">1½ (studio)</option><option value="2½" data-en="2½">2½</option><option value="3½ (1 chambre)" data-en="1 bedroom (3½)">3½ (1 chambre)</option><option value="4½ (2 chambres)" data-en="2 bedrooms (4½)">4½ (2 chambres)</option><option value="5½ (3 chambres)" data-en="3 bedrooms (5½)">5½ (3 chambres)</option><option value="6½ (4 chambres)" data-en="4 bedrooms (6½)">6½ (4 chambres)</option><option value="7½ ou plus" data-en="5 bedrooms or more (7½+)">7½ ou plus</option></select>
+                  <p class="err" id="err-dest-pieces" hidden><svg class="ico"><use href="#i-alert"/></svg><span data-en="Choose the number of rooms.">Choisissez le nombre de pièces.</span></p></div>
               </div>
-            </div>
-            <div class="addr">
-              <div class="row2">
-                <div class="f"><label for="f-boites" data-en="Number of boxes">Nombre de boîtes</label>
-                  <select class="input" id="f-boites" name="Nombre de boîtes"><option value="Non précisé" data-en="Not sure yet">Je ne sais pas</option><option value="Moins de 10 boîtes" data-en="Fewer than 10 boxes">Moins de 10 boîtes</option><option value="10–25 boîtes" data-en="10–25 boxes">10–25 boîtes</option><option value="25–50 boîtes" data-en="25–50 boxes">25–50 boîtes</option><option value="50+ boîtes" data-en="50+ boxes">50 boîtes ou plus</option></select></div>
-                <div class="f"><label for="f-meubles"><span data-en="Main furniture">Meubles principaux</span> <span class="opt" data-en="(optional)">(optionnel)</span></label>
-                  <input class="input" id="f-meubles" name="Meubles principaux" placeholder="Sofa, lit, réfrigérateur…" data-en-placeholder="Sofa, bed, fridge…"></div>
+              <div class="row2" data-appart hidden>
+                <div class="f"><label for="f-dest-etage" data-en="Floor">Étage</label>
+                  <select class="input" id="f-dest-etage" name="Étage destination"><option value="Rez-de-chaussée" data-en="Ground floor">Rez-de-chaussée</option><option value="1er étage" data-en="1st floor">1er étage</option><option value="2e étage" data-en="2nd floor">2e étage</option><option value="3e étage" data-en="3rd floor">3e étage</option><option value="4e étage ou plus" data-en="4th floor or higher">4e étage ou plus</option></select></div>
+                <div class="f"><label for="f-dest-asc"><span data-en="Elevator">Ascenseur</span> <span class="req" aria-hidden="true">*</span></label>
+                  <select class="input" id="f-dest-asc" name="Ascenseur destination" data-requis aria-describedby="err-dest-asc"><option value="" data-en="Choose">Choisir</option><option value="Oui" data-en="Yes">Oui</option><option value="Non" data-en="No">Non</option></select>
+                  <p class="err" id="err-dest-asc" hidden><svg class="ico"><use href="#i-alert"/></svg><span data-en="Is there an elevator?">Y a-t-il un ascenseur&#8239;?</span></p></div>
               </div>
             </div>
           </fieldset>

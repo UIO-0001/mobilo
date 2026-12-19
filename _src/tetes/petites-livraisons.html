@@ -13,3 +13,221 @@
 <meta property="og:image" content="https://themobilo.com/mobilo-og.jpg">
 <meta property="og:locale" content="fr_CA" data-en-content="en_CA">
 <meta property="og:locale:alternate" content="en_CA" data-en-content="fr_CA">
+
+{{#sauf en}}<!-- ═══ SCHEMA.ORG JSON-LD — Service ═══ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "{{url}}#service",
+  "name": "Petites livraisons",
+  "serviceType": "Livraison",
+  "description": "Livraison d’achats IKEA, Facebook Marketplace et d’articles encombrants. 25 km de livraison inclus, puis 2 $ par km, taxes en sus.",
+  "url": "{{url}}",
+  "inLanguage": "fr-CA",
+  "provider": {
+    "@id": "https://themobilo.com/#entreprise"
+  },
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Gatineau"
+    },
+    {
+      "@type": "City",
+      "name": "Ottawa"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Outaouais"
+    }
+  ],
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "1 article",
+      "price": "140",
+      "priceCurrency": "CAD",
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "price": "140",
+        "priceCurrency": "CAD",
+        "valueAddedTaxIncluded": false
+      },
+      "description": "25 km de livraison inclus"
+    },
+    {
+      "@type": "Offer",
+      "name": "2 articles",
+      "price": "160",
+      "priceCurrency": "CAD",
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "price": "160",
+        "priceCurrency": "CAD",
+        "valueAddedTaxIncluded": false
+      },
+      "description": "25 km de livraison inclus"
+    },
+    {
+      "@type": "Offer",
+      "name": "3 articles",
+      "price": "175",
+      "priceCurrency": "CAD",
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "price": "175",
+        "priceCurrency": "CAD",
+        "valueAddedTaxIncluded": false
+      },
+      "description": "25 km de livraison inclus"
+    },
+    {
+      "@type": "Offer",
+      "name": "Au-delà de 25 km",
+      "description": "2 $ par kilomètre au-delà des 25 km inclus",
+      "priceCurrency": "CAD",
+      "price": "2",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "price": "2",
+        "priceCurrency": "CAD",
+        "unitCode": "KMT",
+        "unitText": "km",
+        "valueAddedTaxIncluded": false
+      }
+    }
+  ]
+}
+</script>
+
+<!-- ═══ SCHEMA FIL D’ARIANE ═══ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://themobilo.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Petites livraisons",
+      "item": "{{url}}"
+    }
+  ]
+}
+</script>
+{{/sauf en}}{{#si en}}<!-- ═══ SCHEMA.ORG JSON-LD — Service, version anglaise ═══ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "{{url}}#service",
+  "name": "Small deliveries",
+  "serviceType": "Delivery",
+  "description": "Delivery of IKEA, Facebook Marketplace and bulky items. 25 km of delivery included, then $2 per km, taxes not included.",
+  "url": "{{url}}",
+  "inLanguage": "en-CA",
+  "provider": {
+    "@id": "https://themobilo.com/#entreprise"
+  },
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Gatineau"
+    },
+    {
+      "@type": "City",
+      "name": "Ottawa"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Outaouais"
+    }
+  ],
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "1 item",
+      "price": "140",
+      "priceCurrency": "CAD",
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "price": "140",
+        "priceCurrency": "CAD",
+        "valueAddedTaxIncluded": false
+      },
+      "description": "25 km of delivery included"
+    },
+    {
+      "@type": "Offer",
+      "name": "2 items",
+      "price": "160",
+      "priceCurrency": "CAD",
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "price": "160",
+        "priceCurrency": "CAD",
+        "valueAddedTaxIncluded": false
+      },
+      "description": "25 km of delivery included"
+    },
+    {
+      "@type": "Offer",
+      "name": "3 items",
+      "price": "175",
+      "priceCurrency": "CAD",
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "price": "175",
+        "priceCurrency": "CAD",
+        "valueAddedTaxIncluded": false
+      },
+      "description": "25 km of delivery included"
+    },
+    {
+      "@type": "Offer",
+      "name": "Beyond 25 km",
+      "description": "$2 per kilometre beyond the 25 km included",
+      "priceCurrency": "CAD",
+      "price": "2",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "price": "2",
+        "priceCurrency": "CAD",
+        "unitCode": "KMT",
+        "unitText": "km",
+        "valueAddedTaxIncluded": false
+      }
+    }
+  ]
+}
+</script>
+
+<!-- ═══ SCHEMA FIL D’ARIANE ═══ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://themobilo.com/en/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Small deliveries",
+      "item": "{{url}}"
+    }
+  ]
+}
+</script>
+{{/si en}}

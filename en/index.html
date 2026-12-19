@@ -40,6 +40,7 @@
 {
   "@context": "https://schema.org",
   "@type": "MovingCompany",
+  "@id": "https://themobilo.com/#entreprise",
   "name": "Mobilo",
   "alternateName": "Mobilo Moving",
   "url": "https://themobilo.com/en/",
@@ -118,15 +119,29 @@
   "openingHoursSpecification": [
     {
       "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-        "Sunday"
-      ],
+      "dayOfWeek": ["Monday"],
+      "opens": "08:00",
+      "closes": "23:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday"],
+      "opens": "08:00",
+      "closes": "22:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Saturday"],
+      "opens": "06:00",
+      "closes": "23:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Sunday"],
+      "opens": "08:00",
+      "closes": "22:00"
+    }
+  ],
       "opens": "07:00",
       "closes": "21:00"
     }
@@ -170,7 +185,7 @@
       "name": "How do I get a quote?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Call (438) 873-8605, write to mobilomoving.co@gmail.com or fill out the form on this page. We reply within 24 hours, free of charge and with no commitment."
+        "text": "Call (438) 873-8605, write to mobilomoving.co@gmail.com or fill out the form above. We reply within 24 hours, free of charge and with no commitment."
       }
     },
     {
@@ -214,7 +229,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png">
 <link rel="apple-touch-icon" href="../favicon-192.png">
 <link rel="preload" href="../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/mobilo.css?v=d312d2ed">
+<link rel="stylesheet" href="../assets/mobilo.css?v=b997adb7">
 <script>
 /* Langue : chaque langue a ses propres pages (le français à la racine, l'anglais dans en/), pour que Google et les IA
    trouvent les deux. Un robot reçoit toujours la page demandée. Sur une page française, un visiteur qui a choisi l'anglais
@@ -227,7 +242,7 @@
   try { if (w.WebGLRenderingContext && w.IntersectionObserver && !(n.connection && n.connection.saveData)) h.classList.add('r3d'); } catch (e) {}
 })(window, document);
 </script>
-<script src="../assets/mobilo.js?v=aa03d47c" defer></script>
+<script src="../assets/mobilo.js?v=434bef08" defer></script>
 </head>
 <body>
 
@@ -248,6 +263,11 @@
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8.5 6.2v11.6l9.3-5.8z"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
   <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.8v5M12 16.3v.1"/></symbol>
+  <symbol id="i-rem-0" viewBox="0 0 44 21"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75" d="M3 4.5h30v10H3z"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75" d="M33 12.5h8"/><circle fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75" cx="14" cy="17" r="2.5"/><rect style="fill:var(--rem-c,#4A8551)" x="6" y="9.5" width="4" height="4" rx=".5"/></symbol>
+  <symbol id="i-rem-1" viewBox="0 0 44 21"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75" d="M3 4.5h30v10H3z"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75" d="M33 12.5h8"/><circle fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75" cx="14" cy="17" r="2.5"/><rect style="fill:var(--rem-c,#4A8551)" x="5" y="6.5" width="6.5" height="7" rx=".6"/></symbol>
+  <symbol id="i-rem-2" viewBox="0 0 44 21"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75" d="M3 4.5h30v10H3z"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75" d="M33 12.5h8"/><circle fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75" cx="14" cy="17" r="2.5"/><rect style="fill:var(--rem-c,#4A8551)" x="5" y="6.5" width="13" height="7" rx=".6"/></symbol>
+  <symbol id="i-rem-3" viewBox="0 0 44 21"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75" d="M3 4.5h30v10H3z"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75" d="M33 12.5h8"/><circle fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75" cx="14" cy="17" r="2.5"/><rect style="fill:var(--rem-c,#4A8551)" x="5" y="6.5" width="19.5" height="7" rx=".6"/></symbol>
+  <symbol id="i-rem-4" viewBox="0 0 44 21"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75" d="M3 4.5h30v10H3z"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75" d="M33 12.5h8"/><circle fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:.75" cx="14" cy="17" r="2.5"/><rect style="fill:var(--rem-c,#4A8551)" x="5" y="6.5" width="26" height="7" rx=".6"/></symbol>
 </svg>
 
 <a class="skip" href="#main">Skip to content</a>
@@ -303,7 +323,7 @@
     <div class="hero__head">
       <h1 class="hero__title" id="hero-title" style="--tw:10.1"><span class='l l1'><span class='w'>We modernize</span><span class='speed' aria-hidden='true'><span class='mk'><svg viewBox='175 7 252 155.4'><path class='mk__traits' d='M51.3 7H301.5L295 35.4H238.5L219 17.1H49ZM67 46.1H293.8L287.4 75H225.4L205.6 56.4H64.7ZM82.8 85.9H285.5L279.2 114.8H211.2L191.8 96.1H80.5ZM98.8 125H276.9L270.4 154.4H198.2L177.9 135.8H96.5Z'/><use href='#i-cabine' x='175' y='7' width='252' height='155.4'/></svg></span></span></span> <span class='l l2'><span class='w'>moving.</span></span></h1>
       <div class="hero__row">
-        <p class="hero__sub">Moving, junk removal and small deliveries, 7 days a week. Posted prices, a careful team and a reply within 24 hours.</p>
+        <p class="hero__sub">Moving, junk removal and small deliveries, 7 days a week. Clear prices, a careful team and a reply within 24 hours.</p>
         <div class="hero__cta" data-cta-watch>
           <a class="btn btn--lime" href="#contact">Free quote</a>
           <a class="btn btn--line" href="tel:4388738605"><svg class="ico"><use href="#i-phone"/></svg><span><span>Call</span> <span class="num">(438)&nbsp;873-8605</span></span></a>
@@ -329,10 +349,11 @@
       </figure>
       <div class="tile tile--prix" style="--d:3">
         <dl class="prices num">
-          <div><dt>Moving</dt><dd>$120 an hour</dd></div>
+          <div><dt>Moving</dt><dd>free estimate</dd></div>
           <div><dt>Junk removal</dt><dd>from $100</dd></div>
           <div><dt>Small delivery</dt><dd>from $140</dd></div>
         </dl>
+        <p class="t-taxes">Taxes extra (GST + QST).</p>
         <a class="tl tl--w" href="#calculator">Estimate my price</a>
       </div>
     </div>
@@ -343,7 +364,7 @@
 <section class="svc-sec" id="services" aria-labelledby="svc-title">
   <header class="wrap svc__head">
     <h2 class="h2" id="svc-title">Three services. One team.</h2>
-    <p class="lead">Prices are posted up front, and the agreed price is the final price.</p>
+    <p class="lead">Junk removal and delivery prices are posted up front, moves get a free estimate, and the agreed price is the final price.</p>
   </header>
   <div class="svc" data-svc>
     <div class="svc__sticky">
@@ -364,8 +385,8 @@
           </div>
           <div class="svc__spec">
             <div class="spec__head">
-              <p class="spec__price num">$120<small>/ hour</small></p>
-              <p class="spec__note">2 movers and the truck, 2-hour minimum. Over 100 km: on request, free estimate and all-inclusive price.</p>
+              <p class="spec__price spec__price--mot">Free estimate</p>
+              <p class="spec__note">Local or long distance: tell us about your move and we send you a price within 24 hours. <a class='tl' href='moving.html#contact'>Get my estimate</a></p>
             </div>
             <ul class="checks spec__right">
               <li><span>Furniture wrapped and protected</span></li>
@@ -401,14 +422,14 @@
           <div class="svc__spec">
             <div class="spec__head">
               <p class="spec__price num"><small class='from'>From</small>$100</p>
-              <p class="spec__note">Price based on the volume in the trailer.</p>
+              <p class="spec__note">Price based on the volume in the trailer. Taxes extra (GST + QST).</p>
             </div>
             <dl class="ladder spec__right num">
-              <div><dt>1 item</dt><dd>$100</dd></div>
-              <div><dt><span class="long">¼ trailer</span><span class="short">¼</span></dt><dd>$300</dd></div>
-              <div><dt><span class="long">½ trailer</span><span class="short">½</span></dt><dd>$550</dd></div>
-              <div><dt><span class="long">¾ trailer</span><span class="short">¾</span></dt><dd>$750</dd></div>
-              <div><dt><span class="long">Full trailer</span><span class="short">Full</span></dt><dd>$950</dd></div>
+              <div><dt><svg class="rem" aria-hidden="true"><use href="#i-rem-0"/></svg><span>1 item</span></dt><dd>$100</dd></div>
+              <div><dt><svg class="rem" aria-hidden="true"><use href="#i-rem-1"/></svg><span class="long">¼ trailer</span><span class="short">¼</span></dt><dd>$300</dd></div>
+              <div><dt><svg class="rem" aria-hidden="true"><use href="#i-rem-2"/></svg><span class="long">½ trailer</span><span class="short">½</span></dt><dd>$550</dd></div>
+              <div><dt><svg class="rem" aria-hidden="true"><use href="#i-rem-3"/></svg><span class="long">¾ trailer</span><span class="short">¾</span></dt><dd>$750</dd></div>
+              <div><dt><svg class="rem" aria-hidden="true"><use href="#i-rem-4"/></svg><span class="long">Full trailer</span><span class="short">Full</span></dt><dd>$950</dd></div>
             </dl>
           </div>
         </div>
@@ -1020,7 +1041,7 @@
 
           <fieldset class="svc-group" data-group="dem">
             <p class="svc-group__t">For a move</p>
-            <div class="addr">
+            <div class="addr" data-logement>
               <p class="addr__t">Moving from</p>
               <div class="f">
                 <label for="f-dep"><span>Starting address</span> <span class="req" aria-hidden="true">*</span></label>
@@ -1028,13 +1049,21 @@
                 <p class="err" id="err-dep" hidden><svg class="ico"><use href="#i-alert"/></svg><span>Enter the starting address.</span></p>
               </div>
               <div class="row2">
-                <div class="f"><label for="f-dep-type">Type</label>
-                  <select class="input" id="f-dep-type" name="Type départ"><option value="Maison">House</option><option value="Appartement">Apartment</option><option value="Bureau">Office</option><option value="Autre">Other</option></select></div>
+                <div class="f"><label for="f-dep-type">Type of home</label>
+                  <select class="input" id="f-dep-type" name="Type départ" data-type-logement><option value="Maison">House</option><option value="Appartement">Apartment or condo</option><option value="Bureau">Office</option><option value="Autre">Other</option></select></div>
+                <div class="f"><label for="f-dep-pieces"><span>Number of rooms</span> <span class="req" aria-hidden="true">*</span></label>
+                  <select class="input" id="f-dep-pieces" name="Pièces départ" data-requis aria-describedby="err-dep-pieces"><option value="">Choose</option><option value="1½ (studio)">Studio (1½)</option><option value="2½">2½</option><option value="3½ (1 chambre)">1 bedroom (3½)</option><option value="4½ (2 chambres)">2 bedrooms (4½)</option><option value="5½ (3 chambres)">3 bedrooms (5½)</option><option value="6½ (4 chambres)">4 bedrooms (6½)</option><option value="7½ ou plus">5 bedrooms or more (7½+)</option></select>
+                  <p class="err" id="err-dep-pieces" hidden><svg class="ico"><use href="#i-alert"/></svg><span>Choose the number of rooms.</span></p></div>
+              </div>
+              <div class="row2" data-appart hidden>
                 <div class="f"><label for="f-dep-etage">Floor</label>
-                  <select class="input" id="f-dep-etage" name="Étage départ"><option value="Rez-de-chaussée">Ground floor</option><option value="1er étage">1st floor</option><option value="2e étage">2nd floor</option><option value="3e+">3rd floor or higher</option></select></div>
+                  <select class="input" id="f-dep-etage" name="Étage départ"><option value="Rez-de-chaussée">Ground floor</option><option value="1er étage">1st floor</option><option value="2e étage">2nd floor</option><option value="3e étage">3rd floor</option><option value="4e étage ou plus">4th floor or higher</option></select></div>
+                <div class="f"><label for="f-dep-asc"><span>Elevator</span> <span class="req" aria-hidden="true">*</span></label>
+                  <select class="input" id="f-dep-asc" name="Ascenseur départ" data-requis aria-describedby="err-dep-asc"><option value="">Choose</option><option value="Oui">Yes</option><option value="Non">No</option></select>
+                  <p class="err" id="err-dep-asc" hidden><svg class="ico"><use href="#i-alert"/></svg><span>Is there an elevator?</span></p></div>
               </div>
             </div>
-            <div class="addr">
+            <div class="addr" data-logement>
               <p class="addr__t">Moving to</p>
               <div class="f">
                 <label for="f-dest"><span>Destination address</span> <span class="req" aria-hidden="true">*</span></label>
@@ -1042,18 +1071,18 @@
                 <p class="err" id="err-dest" hidden><svg class="ico"><use href="#i-alert"/></svg><span>Enter the destination address.</span></p>
               </div>
               <div class="row2">
-                <div class="f"><label for="f-dest-type">Type</label>
-                  <select class="input" id="f-dest-type" name="Type destination"><option value="Maison">House</option><option value="Appartement">Apartment</option><option value="Bureau">Office</option><option value="Autre">Other</option></select></div>
-                <div class="f"><label for="f-dest-etage">Floor</label>
-                  <select class="input" id="f-dest-etage" name="Étage destination"><option value="Rez-de-chaussée">Ground floor</option><option value="1er étage">1st floor</option><option value="2e étage">2nd floor</option><option value="3e+">3rd floor or higher</option></select></div>
+                <div class="f"><label for="f-dest-type">Type of home</label>
+                  <select class="input" id="f-dest-type" name="Type destination" data-type-logement><option value="Maison">House</option><option value="Appartement">Apartment or condo</option><option value="Bureau">Office</option><option value="Autre">Other</option></select></div>
+                <div class="f"><label for="f-dest-pieces"><span>Number of rooms</span> <span class="req" aria-hidden="true">*</span></label>
+                  <select class="input" id="f-dest-pieces" name="Pièces destination" data-requis aria-describedby="err-dest-pieces"><option value="">Choose</option><option value="1½ (studio)">Studio (1½)</option><option value="2½">2½</option><option value="3½ (1 chambre)">1 bedroom (3½)</option><option value="4½ (2 chambres)">2 bedrooms (4½)</option><option value="5½ (3 chambres)">3 bedrooms (5½)</option><option value="6½ (4 chambres)">4 bedrooms (6½)</option><option value="7½ ou plus">5 bedrooms or more (7½+)</option></select>
+                  <p class="err" id="err-dest-pieces" hidden><svg class="ico"><use href="#i-alert"/></svg><span>Choose the number of rooms.</span></p></div>
               </div>
-            </div>
-            <div class="addr">
-              <div class="row2">
-                <div class="f"><label for="f-boites">Number of boxes</label>
-                  <select class="input" id="f-boites" name="Nombre de boîtes"><option value="Non précisé">Not sure yet</option><option value="Moins de 10 boîtes">Fewer than 10 boxes</option><option value="10–25 boîtes">10–25 boxes</option><option value="25–50 boîtes">25–50 boxes</option><option value="50+ boîtes">50+ boxes</option></select></div>
-                <div class="f"><label for="f-meubles"><span>Main furniture</span> <span class="opt">(optional)</span></label>
-                  <input class="input" id="f-meubles" name="Meubles principaux" placeholder="Sofa, bed, fridge…"></div>
+              <div class="row2" data-appart hidden>
+                <div class="f"><label for="f-dest-etage">Floor</label>
+                  <select class="input" id="f-dest-etage" name="Étage destination"><option value="Rez-de-chaussée">Ground floor</option><option value="1er étage">1st floor</option><option value="2e étage">2nd floor</option><option value="3e étage">3rd floor</option><option value="4e étage ou plus">4th floor or higher</option></select></div>
+                <div class="f"><label for="f-dest-asc"><span>Elevator</span> <span class="req" aria-hidden="true">*</span></label>
+                  <select class="input" id="f-dest-asc" name="Ascenseur destination" data-requis aria-describedby="err-dest-asc"><option value="">Choose</option><option value="Oui">Yes</option><option value="Non">No</option></select>
+                  <p class="err" id="err-dest-asc" hidden><svg class="ico"><use href="#i-alert"/></svg><span>Is there an elevator?</span></p></div>
               </div>
             </div>
           </fieldset>
