@@ -49,9 +49,10 @@
 .temoins__boutons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .temoins .btn{--h:44px;width:100%;padding:0 12px;font-size:1rem}
 @media (min-width:760px){.temoins{left:24px;right:auto;bottom:24px;max-width:400px}}
-/* Zoom du téléphone (moins de 300 px) : les boutons l'un sous l'autre, le bandeau ne dépasse jamais l'écran ;
+/* Zoom du téléphone (moins de 300 px) : le bandeau ne dépasse jamais l'écran, les boutons l'un sous l'autre sous 240 px ;
    téléphone couché : le texte et les boutons sur une ligne, pour cacher moins la page (test « 20 téléphones ») */
-@media (max-width:299.98px){.temoins{left:8px;right:8px;padding:12px;gap:10px;max-height:calc(100vh - var(--nav-h,64px) - 92px);overflow:auto}.temoins__boutons{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:299.98px){.temoins{left:8px;right:8px;padding:12px;gap:10px;max-height:calc(100vh - var(--nav-h,64px) - 92px);overflow:auto}.temoins .btn{--h:42px;padding:0 8px}}
+@media (max-width:239.98px){.temoins__boutons{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:759.98px) and (max-height:460px) and (min-width:480px){.temoins{grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:10px 12px}.temoins__boutons{grid-template-columns:auto auto}.temoins .btn{width:auto}}
 </style>
 <!-- Choix des cookies (Loi 25) : Google Analytics ne se charge qu’après « Accepter ». Le choix reste dans ce navigateur. -->

@@ -1062,24 +1062,43 @@ a:hover .logo path,a:focus-visible .logo path{fill:#5E9D66}
   .callbar{gap:6px;padding-left:8px;padding-right:8px}
   .callbar .btn{padding:0 8px;font-size:.9375rem}
   .btn .num,.tl.num{white-space:nowrap}
+  /* Estimateur : les choix et la distance passent à la ligne au lieu d'élargir la page */
+  .est__controls>*,.field,.seg{min-width:0}
+  .seg label{white-space:normal;text-align:center;line-height:1.2}
+  .km{flex-wrap:wrap}
+  /* Tuiles de l'accueil : la légende des photos, la note des avis et les prix passent à la ligne au lieu d'être coupés */
+  .cap{white-space:normal;height:auto;min-height:34px;padding-top:6px;padding-bottom:6px;max-width:100%;line-height:1.25}
+  .avis__top{flex-wrap:wrap}
+  .prices div{flex-wrap:wrap;gap:0 12px}
+  .prices dd{white-space:normal;margin-left:auto;text-align:right}
+  .choice{grid-template-columns:minmax(0,1fr)}
+  .choice label{-webkit-hyphens:auto;hyphens:auto}
+  .choice label>span{min-width:0;overflow-wrap:break-word}
+  /* Pied de page : le nom et la description passent à la ligne ; un courriel se coupe où il faut */
+  .end__brand{flex-wrap:wrap}
+  .end__brand>*{min-width:0}
+  .tl{overflow-wrap:anywhere}
   .temoins{-webkit-hyphens:manual;hyphens:manual}
   /* Les grands titres : un mot trop long se coupe avec un trait d'union, jamais hors de l'écran */
   h1,h2,h3,.h2,.end__title{-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}
   .rv-m,.rv-mi{max-width:100%}
   .end__title{font-size:min(2.375rem,calc((100vw - 24px) / 7))}
+  /* Avis : une carte n'est jamais plus large que l'écran ; la note passe sous les étoiles */
+  .review{width:calc(100vw - 2 * var(--gutter));padding:16px}
+  .rating{flex-wrap:wrap;gap:4px 10px}
 }
 @media (max-width:229.98px){
   body{-webkit-hyphens:auto;hyphens:auto}
   .brand{width:62px}
   .btn{padding:0 12px}
   /* Estimateur et formulaire : les choix passent l'un sous l'autre, les mots se coupent avec un trait d'union */
-  .est__controls>*,.field,.seg{min-width:0}
   .seg{flex-wrap:wrap}
-  .seg label{flex:1 1 100%;white-space:normal;text-align:center}
-  .km{flex-wrap:wrap}
-  .choice label>span{min-width:0;overflow-wrap:break-word}
-  /* Pied de page : le nom et la description passent à la ligne ; un courriel se coupe où il faut */
-  .end__brand{flex-wrap:wrap}
-  .end__brand>*{min-width:0}
-  .tl{overflow-wrap:anywhere}
+  .seg label{flex:1 1 100%}
+  .svc__spec{padding:14px}
+  /* Prix des services : « Dès » au-dessus du montant */
+  .tile--tarif{padding:16px}
+  .t-p small.from{display:block;margin:0 0 6px}
+  /* Barre d'appel : « Appeler » sans son icône, pour que le mot tienne sur une ligne */
+  .callbar{grid-template-columns:1fr 1fr}
+  .callbar .btn .ico{display:none}
 }
