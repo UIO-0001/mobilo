@@ -1092,6 +1092,108 @@
     let s = 0, occupe = false;
     f.noValidate = true;
 
+    // Suggestions d'adresses (Google, par uio-backend /adresses) : le client choisit son adresse dans une liste, avec la
+    // ville et le code postal ; sans réponse (Google, réseau), la case reste une case à écrire comme avant.
+    // Pourquoi : une adresse tapée sans ville (« 123, rue Principale ») était placée à Québec au lieu de Maniwaki.
+    const baseAdr = f.dataset.adresses;
+    if (baseAdr && window.fetch) {
+      const jeton = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2)).replace(/[^A-Za-z0-9-]/g, '');
+      $$('[data-adresse]', f).forEach((inp, n) => {
+        const champ = inp.closest('.f') || inp.parentNode;
+        champ.classList.add('f--adr');
+        const liste = document.createElement('ul');
+        liste.className = 'adr-liste';
+        liste.id = inp.id + '-sugg';
+        liste.setAttribute('role', 'listbox');
+        liste.setAttribute('aria-label', t('Adresses suggérées', 'Suggested addresses'));
+        liste.hidden = true;
+        inp.after(liste);
+        inp.setAttribute('role', 'combobox');
+        inp.setAttribute('aria-autocomplete', 'list');
+        inp.setAttribute('aria-expanded', 'false');
+        inp.setAttribute('aria-controls', liste.id);
+        inp.setAttribute('autocomplete', 'off');               // la liste de Google, pas celle du navigateur par-dessus
+        let session = jeton(), vues = [], actif = -1, minuterie = 0, ctrl = null, demande = 0;
+        const fermer = () => {
+          liste.hidden = true; inp.setAttribute('aria-expanded', 'false'); inp.removeAttribute('aria-activedescendant'); actif = -1;
+        };
+        const marquer = i => {
+          actif = i;
+          $$('[role="option"]', liste).forEach((li, k) => li.setAttribute('aria-selected', String(k === i)));
+          if (i >= 0) inp.setAttribute('aria-activedescendant', liste.id + '-' + i); else inp.removeAttribute('aria-activedescendant');
+        };
+        const montrer = () => {
+          liste.textContent = '';
+          vues.forEach((v, i) => {
+            const li = document.createElement('li');
+            li.id = liste.id + '-' + i;
+            li.setAttribute('role', 'option');
+            li.setAttribute('aria-selected', 'false');
+            const a = document.createElement('span'); a.className = 'adr-liste__p'; a.textContent = v.principal || v.texte;
+            li.append(a);
+            if (v.secondaire) { const b = document.createElement('span'); b.className = 'adr-liste__s'; b.textContent = v.secondaire; li.append(b); }
+            li.addEventListener('pointerdown', e => e.preventDefault());      // la case garde le focus
+            li.addEventListener('click', () => choisir(i));
+            liste.append(li);
+          });
+          const g = document.createElement('li');
+          g.className = 'adr-liste__g'; g.setAttribute('aria-hidden', 'true'); g.textContent = 'Google Maps';
+          liste.append(g);
+          liste.style.top = (inp.offsetTop + inp.offsetHeight) + 'px';   // juste sous la case, même avec un message d'erreur
+          liste.hidden = !vues.length;
+          inp.setAttribute('aria-expanded', String(!!vues.length));
+          marquer(-1);
+        };
+        const chercher = async () => {
+          const q = inp.value.trim();
+          if (q.length < 4 || inp.dataset.choisie === q) { vues = []; fermer(); return; }
+          if (ctrl) ctrl.abort();
+          ctrl = new AbortController();
+          const ici = ++demande;
+          try {
+            const r = await fetch(baseAdr + '/suggestions?c=' + encodeURIComponent(f.dataset.client || 'mobilo') + '&q=' + encodeURIComponent(q) + '&s=' + session, { credentials: 'omit', signal: ctrl.signal });
+            const d = r.ok ? await r.json() : {};
+            if (ici !== demande || document.activeElement !== inp) return;
+            vues = Array.isArray(d.suggestions) ? d.suggestions.slice(0, 5) : [];
+            montrer();
+          } catch (_) { if (ici === demande) { vues = []; fermer(); } }
+        };
+        const choisir = async i => {
+          const v = vues[i];
+          if (!v) return;
+          inp.value = v.texte;
+          inp.dataset.choisie = v.texte;
+          vues = []; fermer();
+          inp.dispatchEvent(new Event('input', { bubbles: true }));     // l'erreur « Écrivez l'adresse » s'en va
+          const s = session; session = jeton();
+          try {
+            const r = await fetch(baseAdr + '/choisir?c=' + encodeURIComponent(f.dataset.client || 'mobilo') + '&id=' + encodeURIComponent(v.id) + '&s=' + s, { credentials: 'omit' });
+            const d = r.ok ? await r.json() : {};
+            if (d.adresse && inp.value === v.texte) {
+              // un commerce (IKEA…) : son nom devant l'adresse ; une adresse : l'adresse complète, avec le code postal
+              const nom = (v.principal || '').trim();
+              const plein = nom && d.adresse.toLowerCase().indexOf(nom.toLowerCase()) === -1 ? nom + ', ' + d.adresse : d.adresse;
+              inp.value = plein; inp.dataset.choisie = plein;
+            }
+          } catch (_) {}
+        };
+        inp.addEventListener('input', () => {
+          if (inp.dataset.choisie && inp.value !== inp.dataset.choisie) delete inp.dataset.choisie;
+          clearTimeout(minuterie);
+          minuterie = setTimeout(chercher, 250);
+        });
+        inp.addEventListener('keydown', e => {
+          if (liste.hidden) return;
+          const nb = vues.length;
+          if (e.key === 'ArrowDown') { e.preventDefault(); marquer((actif + 1) % nb); }
+          else if (e.key === 'ArrowUp') { e.preventDefault(); marquer(actif <= 0 ? nb - 1 : actif - 1); }
+          else if (e.key === 'Enter' && actif >= 0) { e.preventDefault(); choisir(actif); }
+          else if (e.key === 'Escape') { e.preventDefault(); fermer(); }
+        });
+        inp.addEventListener('blur', () => setTimeout(fermer, 120));
+      });
+    }
+
     const service = () => { const r = $('input[name="Service"]:checked', f); return r ? r.dataset.code : ''; };
     // les champs vérifiés : les cases à écrire, et les listes obligatoires (pièces, ascenseur)
     const CHAMPS = 'input.input, textarea.input, select.input[data-requis]';

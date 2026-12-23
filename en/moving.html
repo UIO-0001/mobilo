@@ -80,7 +80,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png">
 <link rel="apple-touch-icon" href="../favicon-192.png">
 <link rel="preload" href="../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/mobilo.css?v=a2053f15">
+<link rel="stylesheet" href="../assets/mobilo.css?v=dc439ca9">
 <script>
 /* Langue : chaque langue a ses propres pages (le français à la racine, l'anglais dans en/), pour que Google et les IA
    trouvent les deux. Un robot reçoit toujours la page demandée. Sur une page française, un visiteur qui a choisi l'anglais
@@ -93,7 +93,7 @@
   try { if (w.WebGLRenderingContext && w.IntersectionObserver && !(n.connection && n.connection.saveData)) h.classList.add('r3d'); } catch (e) {}
 })(window, document);
 </script>
-<script src="../assets/mobilo.js?v=434bef08" defer></script>
+<script src="../assets/mobilo.js?v=40823da4" defer></script>
 </head>
 <body>
 
@@ -261,7 +261,7 @@
     </div>
 
     <div class="formbox">
-      <form id="devis-form" accept-charset="UTF-8" data-form data-service="dem" action="https://formspree.io/f/mvzdglgk" method="POST" data-envoi="https://formspree.io/f/mvzdglgk" data-copie="https://uio-backend.onrender.com/demandes/formulaire" data-client="mobilo">
+      <form id="devis-form" accept-charset="UTF-8" data-form data-service="dem" action="https://formspree.io/f/mvzdglgk" method="POST" data-envoi="https://formspree.io/f/mvzdglgk" data-copie="https://uio-backend.onrender.com/demandes/formulaire" data-client="mobilo" data-adresses="https://uio-backend.onrender.com/adresses">
         <input type="hidden" name="_subject" value="Nouvelle demande (site Mobilo)">
         <div class="piege" aria-hidden="true"><label>Ne pas remplir ce champ <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" data-piege></label></div>
 
@@ -318,7 +318,7 @@
               <p class="addr__t">Moving from</p>
               <div class="f">
                 <label for="f-dep"><span>Starting address</span> <span class="req" aria-hidden="true">*</span></label>
-                <input class="input" id="f-dep" name="Adresse départ" autocomplete="street-address" data-requis placeholder="123, rue Principale" aria-describedby="err-dep">
+                <input class="input" id="f-dep" data-adresse name="Adresse départ" autocomplete="street-address" data-requis placeholder="123 Main Street, city" aria-describedby="err-dep">
                 <p class="err" id="err-dep" hidden><svg class="ico"><use href="#i-alert"/></svg><span>Enter the starting address.</span></p>
               </div>
               <div class="row2">
@@ -340,7 +340,7 @@
               <p class="addr__t">Moving to</p>
               <div class="f">
                 <label for="f-dest"><span>Destination address</span> <span class="req" aria-hidden="true">*</span></label>
-                <input class="input" id="f-dest" name="Adresse destination" data-requis placeholder="456, avenue des Pins" aria-describedby="err-dest">
+                <input class="input" id="f-dest" data-adresse name="Adresse destination" autocomplete="street-address" data-requis placeholder="456 Pine Avenue, city" aria-describedby="err-dest">
                 <p class="err" id="err-dest" hidden><svg class="ico"><use href="#i-alert"/></svg><span>Enter the destination address.</span></p>
               </div>
               <div class="row2">
@@ -364,7 +364,7 @@
             <p class="svc-group__t">For a junk removal</p>
             <div class="f">
               <label for="f-ram"><span>Pickup address</span> <span class="req" aria-hidden="true">*</span></label>
-              <input class="input" id="f-ram" name="Adresse ramassage" autocomplete="street-address" data-requis placeholder="123, rue Principale" aria-describedby="err-ram">
+              <input class="input" id="f-ram" data-adresse name="Adresse ramassage" autocomplete="street-address" data-requis placeholder="123 Main Street, city" aria-describedby="err-ram">
               <p class="err" id="err-ram" hidden><svg class="ico"><use href="#i-alert"/></svg><span>Enter the pickup address.</span></p>
             </div>
             <div class="f">
@@ -389,7 +389,7 @@
             <div class="row2">
               <div class="f">
                 <label for="f-livr"><span>Delivery address</span> <span class="req" aria-hidden="true">*</span></label>
-                <input class="input" id="f-livr" name="Adresse livraison" autocomplete="street-address" data-requis placeholder="123, rue Principale" aria-describedby="err-livr">
+                <input class="input" id="f-livr" data-adresse name="Adresse livraison" autocomplete="street-address" data-requis placeholder="123 Main Street, city" aria-describedby="err-livr">
                 <p class="err" id="err-livr" hidden><svg class="ico"><use href="#i-alert"/></svg><span>Enter the delivery address.</span></p>
               </div>
               <div class="f"><label for="f-livr-etage">Delivery floor</label>

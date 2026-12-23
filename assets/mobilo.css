@@ -1102,3 +1102,13 @@ a:hover .logo path,a:focus-visible .logo path{fill:#5E9D66}
   .callbar{grid-template-columns:1fr 1fr}
   .callbar .btn .ico{display:none}
 }
+
+/* Suggestions d'adresses sous les cases d'adresse du formulaire (Google, par uio-backend /adresses) */
+.f--adr{position:relative}
+.adr-liste{position:absolute;z-index:30;left:0;right:0;top:52px;margin:4px 0 0;padding:4px 0;list-style:none;background:#fff;border-radius:var(--r-field);box-shadow:0 0 0 1px var(--line-2),var(--sh-2);max-height:min(320px,50vh);overflow:auto;overscroll-behavior:contain}
+.adr-liste[hidden]{display:none}
+.adr-liste [role="option"]{display:flex;flex-direction:column;gap:1px;padding:10px 14px;min-height:44px;justify-content:center;cursor:pointer;line-height:1.3}
+.adr-liste [role="option"][aria-selected="true"],.adr-liste [role="option"]:hover{background:#EEF3EF}
+.adr-liste__p{font-size:1rem;font-weight:600;color:var(--ink)}
+.adr-liste__s{font-size:.875rem;color:#56645A}
+.adr-liste__g{padding:6px 14px 4px;font-size:.75rem;color:#5F6368;text-align:right;border-top:1px solid #EEF1EE;margin-top:2px}
