@@ -1101,8 +1101,12 @@
     const baseAdr = f.dataset.adresses;
     if (baseAdr && window.fetch) {
       const jeton = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(36).slice(2)).replace(/[^A-Za-z0-9-]/g, '');
-      $$('[data-adresse]', f).forEach((inp, n) => {
-        const champ = inp.closest('.f') || inp.parentNode;
+      // la case dont la liste est ouverte (une seule à la fois) ; si la souris ou un doigt est appuyé, et quand la dernière fois
+      let ouverte = null, appui = false, tAppui = -Infinity;
+      [['pointerdown', true], ['pointerup', false], ['pointercancel', false], ['contextmenu', false]]
+        .forEach(([n, v]) => addEventListener(n, () => { appui = v; tAppui = performance.now(); }, true));
+      $$('[data-adresse]', f).forEach(inp => {
+        const champ = inp.closest('.f') || inp.parentNode, etape = inp.closest('.step');
         champ.classList.add('f--adr');
         const liste = document.createElement('ul');
         liste.className = 'adr-liste';
@@ -1119,11 +1123,43 @@
         let session = jeton(), vues = [], actif = -1, minuterie = 0, ctrl = null, demande = 0;
         const fermer = () => {
           liste.hidden = true; inp.setAttribute('aria-expanded', 'false'); inp.removeAttribute('aria-activedescendant'); actif = -1;
+          if (ouverte !== inp) return;
+          ouverte = null;
+          etape.style.paddingBottom = '';
+          root.classList.remove('adr-ouverte');
         };
         const marquer = i => {
           actif = i;
-          $$('[role="option"]', liste).forEach((li, k) => li.setAttribute('aria-selected', String(k === i)));
+          $$('[role="option"]', liste).forEach((li, k) => {
+            li.setAttribute('aria-selected', String(k === i));
+            if (k === i) li.scrollIntoView({ block: 'nearest', behavior: smooth() });
+          });
           if (i >= 0) inp.setAttribute('aria-activedescendant', liste.id + '-' + i); else inp.removeAttribute('aria-activedescendant');
+        };
+        // Sa place : juste sous la case (même avec un message d'erreur). Plus longue que le reste de l'étape, elle ne va jamais
+        // sur « Retour » et « Continuer » : l'étape s'allonge et les boutons descendent sous elle.
+        const placer = () => {
+          liste.classList.toggle('adr-liste--large', champ.offsetWidth >= 460);   // case large : la ville à côté de la rue
+          liste.style.top = (inp.offsetTop + inp.offsetHeight) + 'px';
+          const deja = parseFloat(etape.style.paddingBottom) || 0;
+          const trop = liste.getBoundingClientRect().bottom - (etape.getBoundingClientRect().bottom - deja);
+          etape.style.paddingBottom = trop > 0 ? Math.ceil(trop) + 'px' : '';
+        };
+        // Ouverte trop bas dans l'écran (ou derrière le clavier du téléphone) : la page monte juste assez pour la montrer en
+        // entier, sans que la case et son nom passent sous la barre du haut.
+        const amener = () => {
+          const vv = window.visualViewport;
+          if (vv && vv.scale > 1.05) return;                     // page agrandie avec les doigts : on ne bouge rien
+          const haut = Math.max(navH(), vv ? vv.offsetTop : 0), bas = vv ? vv.offsetTop + vv.height : innerHeight;
+          const dy = Math.min(liste.getBoundingClientRect().bottom + 16 - bas, champ.getBoundingClientRect().top - haut - 12);
+          if (dy > 8) scrollBy({ top: dy, behavior: smooth() });
+        };
+        // Case reprise (« Continuer » refusé, doigt dans la case) : le navigateur ramène lui-même la case et le clavier s'ouvre
+        // après coup. On attend que l'écran ne bouge plus (1,5 s au plus), sauf si la personne touche déjà la page.
+        const amenerApres = (vu = '', k = 0) => {
+          const vv = window.visualViewport, ici = [scrollY, vv ? vv.height : 0, vv ? vv.offsetTop : 0].join();
+          if (ouverte !== inp || appui) return;
+          if (ici === vu) amener(); else if (k < 8) setTimeout(amenerApres, 150, ici, k + 1);
         };
         const montrer = () => {
           liste.textContent = '';
@@ -1153,10 +1189,14 @@
           autre.addEventListener('pointerdown', e => e.preventDefault());
           autre.addEventListener('click', garder);
           liste.append(autre);
-          liste.style.top = (inp.offsetTop + inp.offsetHeight) + 'px';   // juste sous la case, même avec un message d'erreur
-          liste.hidden = !vues.length;
-          inp.setAttribute('aria-expanded', String(!!vues.length));
+          const nouvelle = liste.hidden;
+          liste.hidden = false;
+          inp.setAttribute('aria-expanded', 'true');
           marquer(-1);
+          ouverte = inp;
+          root.classList.add('adr-ouverte');                     // rien ne flotte par-dessus : le carton du clavardage s'efface
+          placer();
+          if (nouvelle) amener();
         };
         const liberer = () => { delete inp.dataset.achoisir; if (inp.value.trim()) setErr(inp, false); };
         const garder = () => { inp.dataset.choisie = inp.value; liberer(); vues = []; fermer(); };
@@ -1211,8 +1251,20 @@
           else if (e.key === 'Enter' && actif >= 0) { e.preventDefault(); if (actif < vues.length) choisir(actif); else garder(); }
           else if (e.key === 'Escape') { e.preventDefault(); fermer(); }
         });
-        inp.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== inp) fermer(); }, 120));
-        inp.addEventListener('focus', () => { if (inp.dataset.achoisir !== undefined && vues.length) montrer(); });
+        // La case quittée, la liste se ferme, mais pas pendant un clic : les boutons remonteraient sous la souris et le clic sur
+        // « Continuer » serait perdu (1,5 s au plus, si le bouton relevé n'est jamais annoncé).
+        // Le clavier du téléphone rangé (« OK ») : la case n'a plus le curseur mais on n'a rien touché d'autre, la liste reste.
+        const quitter = (k = 0) => {
+          if (document.activeElement === inp) return;
+          if (!k && document.activeElement === document.body && performance.now() - tAppui > 1000) return;
+          if (appui && k < 25) setTimeout(quitter, 60, k + 1); else fermer();
+        };
+        inp.addEventListener('blur', () => setTimeout(quitter, 120));
+        document.addEventListener('pointerdown', e => {
+          if (ouverte === inp && document.activeElement !== inp && !champ.contains(e.target)) setTimeout(quitter, 120);
+        });
+        inp.addEventListener('focus', () => { if (inp.dataset.achoisir !== undefined && vues.length) { montrer(); setTimeout(amenerApres, 250); } });
+        addEventListener('resize', () => { if (ouverte === inp) placer(); });
       });
     }
 
@@ -1724,7 +1776,7 @@
     };
     // Ses mots ne cachent jamais un bouton, un lien ni un champ de la page : un mot attend (15 s au plus) un arrêt du
     // défilement où la bulle tombe sur une place libre, et la bulle s'en va dès que la page bouge sous elle.
-    const INTERACTIF = 'a[href],button,input,select,textarea,label,summary,[role="button"],[role="slider"],[role="tab"],[tabindex]:not([tabindex="-1"])';
+    const INTERACTIF = 'a[href],button,input,select,textarea,label,summary,[role="button"],[role="slider"],[role="tab"],[role="listbox"],[tabindex]:not([tabindex="-1"])';
     let envie = null, defileT = 0, bulleY = 0;
     const libre = () => {
       const q = bulle.getBoundingClientRect(), y0 = q.top - 6, h = q.height + 12;
@@ -1746,7 +1798,7 @@
       bulle.textContent = mot(cle);
     };
     const taire = () => { clearTimeout(bulleT); if (bulle) bulle.classList.remove('is-vue'); if (btn) btn.classList.remove('is-parle', 'is-dit'); };
-    const occupe = () => !pret() || ouvert() || defileT || btn.classList.contains('is-parle') || (bulle && bulle.classList.contains('is-vue'));
+    const occupe = () => !pret() || ouvert() || defileT || root.classList.contains('adr-ouverte') || btn.classList.contains('is-parle') || (bulle && bulle.classList.contains('is-vue'));
     const tenter = () => {
       if (!envie || occupe()) return;
       if (Date.now() > envie.fin) { envie = null; return; }
