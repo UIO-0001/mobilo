@@ -10,7 +10,7 @@
     </div>
 
     <div class="formbox">
-      <form id="devis-form" accept-charset="UTF-8" data-form{{#si service_defaut}} data-service="{{service_defaut}}"{{/si service_defaut}}{{#sauf apercu}} action="{{formspree}}" method="POST" data-envoi="{{formspree}}" data-copie="https://uio-backend.onrender.com/demandes/formulaire" data-client="mobilo"{{/sauf apercu}}>
+      <form id="devis-form" accept-charset="UTF-8" data-form{{#si service_defaut}} data-service="{{service_defaut}}"{{/si service_defaut}}{{#sauf apercu}} action="{{formspree}}" method="POST" data-envoi="{{formspree}}" data-copie="https://uio-backend.onrender.com/demandes/formulaire" data-client="mobilo" data-adresses="https://uio-backend.onrender.com/adresses"{{/sauf apercu}}>
         <input type="hidden" name="_subject" value="Nouvelle demande (site Mobilo)">
         <div class="piege" aria-hidden="true"><label>Ne pas remplir ce champ <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" data-piege></label></div>
 
@@ -67,7 +67,7 @@
               <p class="addr__t" data-en="Moving from">Départ</p>
               <div class="f">
                 <label for="f-dep"><span data-en="Starting address">Adresse de départ</span> <span class="req" aria-hidden="true">*</span></label>
-                <input class="input" id="f-dep" name="Adresse départ" autocomplete="street-address" data-requis placeholder="123, rue Principale" aria-describedby="err-dep">
+                <input class="input" id="f-dep" data-adresse name="Adresse départ" autocomplete="street-address" data-requis placeholder="123, rue Principale, ville" data-en-placeholder="123 Main Street, city" aria-describedby="err-dep">
                 <p class="err" id="err-dep" hidden><svg class="ico"><use href="#i-alert"/></svg><span data-en="Enter the starting address.">Écrivez l’adresse de départ.</span></p>
               </div>
               <div class="row2">
@@ -89,7 +89,7 @@
               <p class="addr__t" data-en="Moving to">Destination</p>
               <div class="f">
                 <label for="f-dest"><span data-en="Destination address">Adresse de destination</span> <span class="req" aria-hidden="true">*</span></label>
-                <input class="input" id="f-dest" name="Adresse destination" data-requis placeholder="456, avenue des Pins" aria-describedby="err-dest">
+                <input class="input" id="f-dest" data-adresse name="Adresse destination" autocomplete="street-address" data-requis placeholder="456, avenue des Pins, ville" data-en-placeholder="456 Pine Avenue, city" aria-describedby="err-dest">
                 <p class="err" id="err-dest" hidden><svg class="ico"><use href="#i-alert"/></svg><span data-en="Enter the destination address.">Écrivez l’adresse de destination.</span></p>
               </div>
               <div class="row2">
@@ -113,7 +113,7 @@
             <p class="svc-group__t" data-en="For a junk removal">Pour un désencombrement</p>
             <div class="f">
               <label for="f-ram"><span data-en="Pickup address">Adresse de ramassage</span> <span class="req" aria-hidden="true">*</span></label>
-              <input class="input" id="f-ram" name="Adresse ramassage" autocomplete="street-address" data-requis placeholder="123, rue Principale" aria-describedby="err-ram">
+              <input class="input" id="f-ram" data-adresse name="Adresse ramassage" autocomplete="street-address" data-requis placeholder="123, rue Principale, ville" data-en-placeholder="123 Main Street, city" aria-describedby="err-ram">
               <p class="err" id="err-ram" hidden><svg class="ico"><use href="#i-alert"/></svg><span data-en="Enter the pickup address.">Écrivez l’adresse de ramassage.</span></p>
             </div>
             <div class="f">
@@ -138,7 +138,7 @@
             <div class="row2">
               <div class="f">
                 <label for="f-livr"><span data-en="Delivery address">Adresse de livraison</span> <span class="req" aria-hidden="true">*</span></label>
-                <input class="input" id="f-livr" name="Adresse livraison" autocomplete="street-address" data-requis placeholder="123, rue Principale" aria-describedby="err-livr">
+                <input class="input" id="f-livr" data-adresse name="Adresse livraison" autocomplete="street-address" data-requis placeholder="123, rue Principale, ville" data-en-placeholder="123 Main Street, city" aria-describedby="err-livr">
                 <p class="err" id="err-livr" hidden><svg class="ico"><use href="#i-alert"/></svg><span data-en="Enter the delivery address.">Écrivez l’adresse de livraison.</span></p>
               </div>
               <div class="f"><label for="f-livr-etage" data-en="Delivery floor">Étage de livraison</label>
