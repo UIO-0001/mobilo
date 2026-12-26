@@ -1094,6 +1094,9 @@
 
     // Suggestions d'adresses (Google, par uio-backend /adresses) : le client choisit son adresse dans une liste, avec la
     // ville et le code postal ; sans réponse (Google, réseau), la case reste une case à écrire comme avant.
+    // Le choix est obligatoire (Yacine, 25 déc. 2026) : data-achoisir bloque « Continuer » tant qu'une adresse de la liste, ou
+    // « Mon adresse n'est pas dans la liste » (construction neuve, rang de campagne), n'est pas choisie. Il s'enlève si Google
+    // ne trouve rien ou ne répond pas en 5 s : personne ne reste coincé.
     // Pourquoi : une adresse tapée sans ville (« 123, rue Principale ») était placée à Québec au lieu de Maniwaki.
     const baseAdr = f.dataset.adresses;
     if (baseAdr && window.fetch) {
@@ -1124,6 +1127,10 @@
         };
         const montrer = () => {
           liste.textContent = '';
+          const titre = document.createElement('li');
+          titre.className = 'adr-liste__t'; titre.setAttribute('role', 'presentation');
+          titre.textContent = t('Choisissez votre adresse', 'Choose your address');
+          liste.append(titre);
           vues.forEach((v, i) => {
             const li = document.createElement('li');
             li.id = liste.id + '-' + i;
@@ -1139,32 +1146,44 @@
           const g = document.createElement('li');
           g.className = 'adr-liste__g'; g.setAttribute('role', 'presentation'); g.setAttribute('translate', 'no'); g.textContent = 'Google Maps';
           liste.append(g);
+          const autre = document.createElement('li');
+          autre.id = liste.id + '-' + vues.length;
+          autre.className = 'adr-liste__a'; autre.setAttribute('role', 'option'); autre.setAttribute('aria-selected', 'false');
+          autre.textContent = t('Mon adresse n’est pas dans la liste', 'My address is not in the list');
+          autre.addEventListener('pointerdown', e => e.preventDefault());
+          autre.addEventListener('click', garder);
+          liste.append(autre);
           liste.style.top = (inp.offsetTop + inp.offsetHeight) + 'px';   // juste sous la case, même avec un message d'erreur
           liste.hidden = !vues.length;
           inp.setAttribute('aria-expanded', String(!!vues.length));
           marquer(-1);
         };
+        const liberer = () => { delete inp.dataset.achoisir; if (inp.value.trim()) setErr(inp, false); };
+        const garder = () => { inp.dataset.choisie = inp.value; liberer(); vues = []; fermer(); };
         const chercher = async () => {
           const q = inp.value.trim();
-          if (q.length < 4 || inp.dataset.choisie === q) { vues = []; fermer(); return; }
+          if (q.length < 4 || inp.dataset.choisie === inp.value) { vues = []; fermer(); return; }
           if (ctrl) ctrl.abort();
           ctrl = new AbortController();
-          const ici = ++demande;
+          const ici = ++demande, c = ctrl;
+          const trop = setTimeout(() => c.abort(), 5000);
           try {
             const r = await fetch(baseAdr + '/suggestions?c=' + encodeURIComponent(f.dataset.client || 'mobilo') + '&q=' + encodeURIComponent(q) + '&s=' + session, { credentials: 'omit', signal: ctrl.signal });
             const d = r.ok ? await r.json() : {};
-            if (ici !== demande || document.activeElement !== inp) return;
+            if (ici !== demande) return;
             vues = Array.isArray(d.suggestions) ? d.suggestions.slice(0, 5) : [];
-            montrer();
-          } catch (_) { if (ici === demande) { vues = []; fermer(); } }
+            if (!vues.length) { liberer(); fermer(); }
+            else if (document.activeElement === inp) montrer();
+          } catch (_) { if (ici === demande) { vues = []; liberer(); fermer(); } }
+          finally { clearTimeout(trop); }
         };
         const choisir = async i => {
           const v = vues[i];
           if (!v) return;
           inp.value = v.texte;
           inp.dataset.choisie = v.texte;
-          vues = []; fermer();
-          inp.dispatchEvent(new Event('input', { bubbles: true }));     // l'erreur « Écrivez l'adresse » s'en va
+          vues = []; fermer(); liberer();
+          inp.dispatchEvent(new Event('input', { bubbles: true }));
           const s = session; session = jeton();
           try {
             const r = await fetch(baseAdr + '/choisir?c=' + encodeURIComponent(f.dataset.client || 'mobilo') + '&id=' + encodeURIComponent(v.id) + '&s=' + s, { credentials: 'omit' });
@@ -1179,18 +1198,21 @@
         };
         inp.addEventListener('input', () => {
           if (inp.dataset.choisie && inp.value !== inp.dataset.choisie) delete inp.dataset.choisie;
+          demande++;                                             // une réponse à l'ancien texte ne compte plus
+          if (inp.value.trim().length >= 4 && !inp.dataset.choisie) inp.dataset.achoisir = ''; else delete inp.dataset.achoisir;
           clearTimeout(minuterie);
           minuterie = setTimeout(chercher, 250);
         });
         inp.addEventListener('keydown', e => {
           if (liste.hidden) return;
-          const nb = vues.length;
+          const nb = vues.length + 1;                            // les adresses, puis « pas dans la liste »
           if (e.key === 'ArrowDown') { e.preventDefault(); marquer((actif + 1) % nb); }
           else if (e.key === 'ArrowUp') { e.preventDefault(); marquer(actif <= 0 ? nb - 1 : actif - 1); }
-          else if (e.key === 'Enter' && actif >= 0) { e.preventDefault(); choisir(actif); }
+          else if (e.key === 'Enter' && actif >= 0) { e.preventDefault(); if (actif < vues.length) choisir(actif); else garder(); }
           else if (e.key === 'Escape') { e.preventDefault(); fermer(); }
         });
-        inp.addEventListener('blur', () => setTimeout(fermer, 120));
+        inp.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== inp) fermer(); }, 120));
+        inp.addEventListener('focus', () => { if (inp.dataset.achoisir !== undefined && vues.length) montrer(); });
       });
     }
 
@@ -1251,13 +1273,20 @@
     const dateMin = () => { const m = dateQuebec(); if (dateEl && dateEl.min !== m) dateEl.min = m; return m; };
     const setErr = (el, bad) => {
       el.setAttribute('aria-invalid', bad ? 'true' : 'false');
-      const e = errFor(el); if (e) e.hidden = !bad;
+      const e = errFor(el); if (!e) return;
+      e.hidden = !bad;
+      if (el.dataset.adresse !== undefined) {                    // vide, ou écrite sans être choisie dans la liste
+        const m = $('span', e);
+        if (!e.dataset.vide) e.dataset.vide = m.textContent;
+        m.textContent = el.value.trim() ? t('Choisissez votre adresse dans la liste.', 'Choose your address from the list.') : e.dataset.vide;
+      }
     };
     const check = el => {
       const v = el.value.trim();
       if (el.type === 'date') return !(el.validity && el.validity.badInput) && (!v || (/^\d{4}-\d{2}-\d{2}$/.test(v) && v >= dateMin()));
       if (el.dataset.phone !== undefined) return v.replace(/\D/g, '').length >= 10;
       if (el.dataset.email !== undefined) return !v || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+      if (el.dataset.achoisir !== undefined && v) return false;
       return !(el.required || el.dataset.requis !== undefined) || v.length > 0;
     };
     const validate = n => {
