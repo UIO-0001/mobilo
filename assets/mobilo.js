@@ -1137,7 +1137,7 @@
             liste.append(li);
           });
           const g = document.createElement('li');
-          g.className = 'adr-liste__g'; g.setAttribute('aria-hidden', 'true'); g.textContent = 'Google Maps';
+          g.className = 'adr-liste__g'; g.setAttribute('role', 'presentation'); g.setAttribute('translate', 'no'); g.textContent = 'Google Maps';
           liste.append(g);
           liste.style.top = (inp.offsetTop + inp.offsetHeight) + 'px';   // juste sous la case, même avec un message d'erreur
           liste.hidden = !vues.length;
@@ -1172,7 +1172,7 @@
             if (d.adresse && inp.value === v.texte) {
               // un commerce (IKEA…) : son nom devant l'adresse ; une adresse : l'adresse complète, avec le code postal
               const nom = (v.principal || '').trim();
-              const plein = nom && d.adresse.toLowerCase().indexOf(nom.toLowerCase()) === -1 ? nom + ', ' + d.adresse : d.adresse;
+              const plein = v.commerce && nom ? nom + ', ' + d.adresse : d.adresse;
               inp.value = plein; inp.dataset.choisie = plein;
             }
           } catch (_) {}

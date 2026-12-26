@@ -1111,4 +1111,5 @@ a:hover .logo path,a:focus-visible .logo path{fill:#5E9D66}
 .adr-liste [role="option"][aria-selected="true"],.adr-liste [role="option"]:hover{background:#EEF3EF}
 .adr-liste__p{font-size:1rem;font-weight:600;color:var(--ink)}
 .adr-liste__s{font-size:.875rem;color:#56645A}
-.adr-liste__g{padding:6px 14px 4px;font-size:.75rem;color:#5F6368;text-align:right;border-top:1px solid #EEF1EE;margin-top:2px}
+/* la mention exigée par Google : texte « Google Maps », gris #5E5E5E, 12 px au moins, jamais traduit */
+.adr-liste__g{padding:8px 14px 5px;font:400 .8125rem/1.3 Roboto,Arial,sans-serif;letter-spacing:normal;white-space:nowrap;color:#5E5E5E;text-align:right;border-top:1px solid #EEF1EE;margin-top:2px}
