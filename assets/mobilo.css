@@ -925,6 +925,11 @@ input[type="date"].input{-webkit-appearance:none;appearance:none;min-width:0}
   .ct-bulle{right:12px;bottom:calc(154px + env(safe-area-inset-bottom));font-size:.875rem}
   .ct-bulle::after{right:24px}
 }
+/* le bandeau des cookies (pied.html) : il s'efface pendant que la fenêtre du clavardage est ouverte ; menu ouvert : ni bandeau
+   ni carton sur ses boutons ; au zoom du téléphone, sans place pour deux, c'est le carton qui attend le choix */
+@media (max-width:819.98px){.chat-ouvert .temoins{opacity:0;visibility:hidden;pointer-events:none}}
+.menu.is-open ~ :is(.temoins,.ct-bulle,#uio-btn:not([aria-expanded="true"])){opacity:0;visibility:hidden;pointer-events:none}
+@media (max-width:239.98px){.temoins:not([hidden]) ~ :is(#uio-btn:not([aria-expanded="true"]),.ct-bulle){opacity:0;visibility:hidden;pointer-events:none}}
 /* de temps en temps, le carton fermé se secoue un peu : il bascule d'un côté puis de l'autre, de moins en moins
    (mobilo.js ajoute .ct-secoue, pendant que ses rabats se soulèvent) */
 @media (prefers-reduced-motion:no-preference){
