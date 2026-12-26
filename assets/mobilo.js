@@ -1798,7 +1798,9 @@
       bulle.textContent = mot(cle);
     };
     const taire = () => { clearTimeout(bulleT); if (bulle) bulle.classList.remove('is-vue'); if (btn) btn.classList.remove('is-parle', 'is-dit'); };
-    const occupe = () => !pret() || ouvert() || defileT || root.classList.contains('adr-ouverte') || btn.classList.contains('is-parle') || (bulle && bulle.classList.contains('is-vue'));
+    // téléphone : la bulle tomberait sur le bandeau des cookies ; elle parle une fois le choix fait
+    const temoins = $('#temoins-choix'), etroit = matchMedia('(max-width: 759.98px)');
+    const occupe = () => !pret() || ouvert() || defileT || root.classList.contains('adr-ouverte') || (temoins && !temoins.hidden && etroit.matches) || btn.classList.contains('is-parle') || (bulle && bulle.classList.contains('is-vue'));
     const tenter = () => {
       if (!envie || occupe()) return;
       if (Date.now() > envie.fin) { envie = null; return; }
@@ -1857,11 +1859,13 @@
         image.style.backgroundImage = 'url("' + src + '")';
         image.style.backgroundSize = CASES * 100 + '% 100%';
         b.classList.toggle('is-ouvert', ouvert());
+        root.classList.toggle('chat-ouvert', ouvert());
         etiquette();
         new MutationObserver(() => {
           const o = ouvert();
           if (o === b.classList.contains('is-ouvert')) return;
           b.classList.toggle('is-ouvert', o);
+          root.classList.toggle('chat-ouvert', o);
           etiquette();
           if (o) { envie = null; taire(); memoire('mobilo-carton-ouvert', '1'); }
           b.classList.remove('ct-secoue');
@@ -1881,6 +1885,11 @@
           });
         }
         addEventListener('scroll', defile, { passive: true });
+        if (temoins) new MutationObserver(() => {
+          if (!temoins.hidden || !envie) return;
+          envie.fin = Date.now() + 15000;
+          setTimeout(tenter, 2500);
+        }).observe(temoins, { attributes: true, attributeFilter: ['hidden'] });
         // une seule arrivée par visite, et pas si la fenêtre était restée ouverte d'une page à l'autre ;
         // moins de mouvement : il est déjà là, et dit bonjour au même moment
         if (premiere && !ouvert() && !reduce.matches) setTimeout(arriver, 2600);

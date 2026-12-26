@@ -80,7 +80,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" href="favicon-192.png">
 <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/mobilo.css?v=e84eefac">
+<link rel="stylesheet" href="assets/mobilo.css?v=1eb67244">
 <script>
 /* Langue : chaque langue a ses propres pages (le français à la racine, l'anglais dans en/), pour que Google et les IA
    trouvent les deux. Un robot reçoit toujours la page demandée. Sur une page française, un visiteur qui a choisi l'anglais
@@ -107,7 +107,7 @@
   }
 })(window, document);
 </script>
-<script src="assets/mobilo.js?v=92ef70c3" defer></script>
+<script src="assets/mobilo.js?v=58637119" defer></script>
 </head>
 <body>
 
@@ -490,17 +490,20 @@
   <a class="btn btn--primary" href="#contact">Devis gratuit</a>
 </div>
 <style>
-.temoins{position:fixed;z-index:60;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));display:grid;gap:12px;padding:16px;border-radius:var(--r-panel);background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line-2),0 18px 40px -16px rgba(15,27,19,.35);font-size:.9375rem;line-height:1.5}
+/* Téléphone : à droite du bandeau reste la place du carton du clavardage, qui cachait un coin de « Accepter » */
+.temoins{position:fixed;z-index:60;left:12px;right:88px;bottom:calc(76px + env(safe-area-inset-bottom));display:grid;gap:12px;padding:16px;border-radius:var(--r-panel);background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line-2),0 18px 40px -16px rgba(15,27,19,.35);font-size:.9375rem;line-height:1.5}
 .temoins[hidden]{display:none}
 .temoins__texte{margin:0}
+.temoins .tl{white-space:nowrap;padding:10px 0}
 .temoins__boutons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.temoins .btn{--h:44px;width:100%;padding:0 12px;font-size:1rem}
+.temoins .btn{--h:44px;width:100%;padding:0 8px;font-size:1rem}
 @media (min-width:760px){.temoins{left:24px;right:auto;bottom:24px;max-width:400px}}
-/* Zoom du téléphone (moins de 300 px) : le bandeau ne dépasse jamais l'écran, les boutons l'un sous l'autre sous 240 px ;
-   téléphone couché : le texte et les boutons sur une ligne, pour cacher moins la page (test « 20 téléphones ») */
-@media (max-width:299.98px){.temoins{left:8px;right:8px;padding:12px;gap:10px;max-height:calc(100vh - var(--nav-h,64px) - 92px);overflow:auto}.temoins .btn{--h:42px;padding:0 8px}}
-@media (max-width:239.98px){.temoins__boutons{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:759.98px) and (max-height:460px) and (min-width:480px){.temoins{grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:10px 12px}.temoins__boutons{grid-template-columns:auto auto}.temoins .btn{width:auto}}
+/* Zoom du téléphone (moins de 300 px) : le bandeau ne dépasse jamais l'écran, les boutons l'un sous l'autre sous 280 px ;
+   sous 240 px, plus de place pour deux : le carton attend le choix (mobilo.css) ; téléphone couché : le texte et les boutons sur une ligne, pour cacher moins la page (test « 20 téléphones ») */
+@media (max-width:299.98px){.temoins{left:8px;right:84px;padding:12px;gap:10px;max-height:calc(100vh - var(--nav-h,64px) - 92px);overflow:auto}.temoins .btn{--h:42px;padding:0 4px}}
+@media (max-width:279.98px){.temoins__boutons{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:239.98px){.temoins{right:8px}}
+@media (max-width:759.98px) and (max-height:460px) and (min-width:480px){.temoins{grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:10px 12px}.temoins__boutons{grid-template-columns:auto auto}.temoins .btn{width:auto;padding:0 12px}}
 </style>
 <!-- Choix des cookies (Loi 25) : Google Analytics ne se charge qu’après « Accepter ». Le choix reste dans ce navigateur. -->
 <div class="temoins" id="temoins-choix" role="region" aria-label="Cookies" hidden>
@@ -558,8 +561,9 @@
     if (!a) return;
     e.preventDefault();
     montrer();
-    var bouton = bandeau.querySelector('[data-temoins="oui"]');
-    if (bouton) bouton.focus();
+    // téléphone : la fenêtre du clavardage cache le bandeau, elle se ferme pour lui laisser la place
+    if (window.UIOChat && UIOChat.close && getComputedStyle(bandeau).visibility === 'hidden') UIOChat.close();
+    setTimeout(function () { bandeau.querySelector('[data-temoins="oui"]').focus(); }, 0);
   });
   // Clics « Appeler » et « Courriel » : comptés comme événements dans Google Analytics (Agence UIO), seulement après « Accepter »
   document.addEventListener('click', function (e) {
